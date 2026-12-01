@@ -179,6 +179,7 @@
     <script>
       const urlParams = new URLSearchParams(window.location.search);
       const quoteId = urlParams.get("id");
+      const installerToken = urlParams.get("token") || "";
       let quoteData = null;
 
       if (!quoteId) {
@@ -186,7 +187,12 @@
           "Invalid Link: Missing Quote ID";
         document.getElementById("loader").classList.add("hidden");
       } else {
-        fetch(`https://api.stilsein.co.za/api/installer/quote?id=${quoteId}`)
+        const tokenQuery = installerToken
+          ? `&token=${encodeURIComponent(installerToken)}`
+          : "";
+        fetch(
+          `https://api.stilsein.co.za/api/installer/quote?id=${quoteId}${tokenQuery}`,
+        )
           .then((res) => res.json())
           .then((data) => {
             if (data.status === "success") {
@@ -581,7 +587,11 @@
           fetch("https://api.stilsein.co.za/api/installer/quote", {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ quote_id: quoteId, nodes: updatedNodes }),
+            body: JSON.stringify({
+              quote_id: quoteId,
+              token: installerToken,
+              nodes: updatedNodes,
+            }),
           })
             .then((res) => {
               if (res.ok) {
