@@ -140,7 +140,7 @@
             PRIVACY <span class="text-stilsein-blue">POLICY</span>
           </h1>
           <p class="text-stilsein-muted tracking-widest text-sm uppercase">
-            Last Updated: October 2026
+            Last Updated: December 2026
           </p>
         </div>
 
@@ -155,12 +155,13 @@
                 1. Introduction
               </h2>
               <p>
-                StilSein Industries (Pty) Ltd ("we," "our," or "us") operates a
-                B2B Industrial IoT (Internet of Things) platform specifically
-                designed for the African agricultural sector. This Privacy
-                Policy explains how we collect, use, and safeguard your data
-                when you use the StilSein mobile application, website, and
-                associated hardware.
+                StilSein Industries (Pty) Ltd (CIPC Registration:
+                2026/801527/07, located at 23 Prospect Hill, Gqeberha, Eastern
+                Cape, 6001, South Africa) operates a B2B Industrial IoT platform
+                built for the African agricultural sector. This Privacy Policy
+                explains how we collect, use, store, and safeguard information
+                when you use the StilSein mobile and web applications, our
+                website, and connected field hardware.
               </p>
             </div>
 
@@ -169,13 +170,14 @@
                 2. Telemetry & Agricultural Data
               </h2>
               <p>
-                StilSein's primary function is the collection of non-personal
-                environmental telemetry (e.g., rainfall, pipe pressure, dam
-                levels, soil moisture). This hardware data is ingested via
-                encrypted LoRaWAN gateways, routed through Cloudflare Edge
-                security proxies, and stored within a dedicated PostgreSQL
-                database cluster protected by strict Row-Level Security (RLS)
-                policies to prevent unauthorized cross-tenant access.
+                StilSein's primary function is collecting environmental and
+                hydraulic telemetry from fixed field sensors, including rainfall
+                accumulation, pipeline pressure, dam and tank water levels,
+                sensor battery voltage, and LoRaWAN signal strength (RSSI).
+                Sensor payloads travel over encrypted LoRaWAN gateways, pass
+                through TLS 1.3 encrypted Cloudflare Workers endpoints, and are
+                stored inside a PostgreSQL database protected by strict
+                Row-Level Security (RLS) so each farm's records remain isolated.
               </p>
               <p
                 class="mt-2 text-white font-bold bg-white/5 p-3 rounded border-l-2 border-jakkals-orange"
@@ -188,22 +190,37 @@
 
             <div>
               <h2 class="text-xl font-bold text-stilsein-blue mb-3 font-garet">
-                3. Personal Information Collected
+                3. Information We Collect
               </h2>
               <p>
-                To provision your account and facilitate hardware installation,
-                we collect:
+                To provision your farm account, calibrate sensors, dispatch
+                alerts, and coordinate installations, we collect:
               </p>
               <ul class="list-disc pl-5 mt-2 space-y-1">
-                <li>Name and Surname</li>
-                <li>Contact Number and Email Address</li>
-                <li>Farm Name and Agricultural Operation Type</li>
+                <li>
+                  <strong>Farm & Account Holders:</strong> Name, surname, email
+                  address, phone number, farm name, agricultural operation type,
+                  power tariff profile, stationary gateway and sensor GPS
+                  coordinates, and optional landmark or hydraulic notes.
+                </li>
+                <li>
+                  <strong>Certified Installer Partners:</strong> First and last
+                  name, company name, service region, phone number, email
+                  address, website, base coordinates, and optional company logo.
+                </li>
+                <li>
+                  <strong>AI Queries & Archive Logs:</strong> Questions and
+                  analysis requests submitted through Jakkals AI (Ontleed and
+                  Gesels), together with saved analysis summaries stored in your
+                  Farm Archive.
+                </li>
+                <li>
+                  <strong>Push Notification Tokens:</strong> Firebase Cloud
+                  Messaging (FCM) topic subscriptions on your mobile device to
+                  deliver live rain, pipe, dam, system health, and archive
+                  alerts.
+                </li>
               </ul>
-              <p class="mt-2">
-                This information is used strictly for account management,
-                billing, and sending automated system alerts (e.g., Weekly PDF
-                Reports).
-              </p>
             </div>
 
             <div>
@@ -211,27 +228,31 @@
                 4. Location Data (GPS)
               </h2>
               <p>
-                The StilSein app utilizes your mobile device's location services
+                The StilSein mobile app accesses your phone or tablet's GPS
+                location
                 <strong
-                  >strictly when the application is open and actively in use
-                  (Foreground Only)</strong
-                >. This permission is never accessed in the background and is
-                utilized exclusively to:
+                  >strictly in the foreground while the application is open and
+                  actively in use</strong
+                >. Your device's live GPS location is never collected in the
+                background and is used exclusively to:
               </p>
               <ul class="list-disc pl-5 mt-2 space-y-1">
                 <li>
-                  Calculate your real-time physical distance from the central
-                  LoRaWAN Gateway and field sensors on the Interactive Farm
-                  Radar.
+                  Calculate your real-time distance from your central LoRaWAN
+                  Gateway on the Interactive Farm Radar.
                 </li>
                 <li>
-                  Enable precision GPS pin placement when designing new
-                  infrastructure within the interactive Farm Builder wizard.
+                  Help you place gateway and sensor pins accurately inside the
+                  Farm Builder and Network Expansion wizards.
                 </li>
               </ul>
               <p class="mt-2">
-                StilSein does not monitor, record, share, or store historical
-                user movement or background location logs.
+                Your mobile device's live movement is processed locally on your
+                device and is never stored or tracked as user movement history
+                on our servers. Stationary coordinates of your farm gateway and
+                field sensors are stored in our database so we can display your
+                map, generate elevation profiles, and retrieve localized
+                forecasts.
               </p>
             </div>
 
@@ -240,32 +261,56 @@
                 5. Artificial Intelligence (Jakkals AI)
               </h2>
               <p>
-                Our platform utilizes "Jakkals AI," powered by Google Gemini, to
-                analyze your telemetry. When you request an analysis, your
-                farm's anonymized telemetry for the selected timeframe is sent
-                to the AI model to generate agricultural insights. Google does
-                not use this data to train their public foundation models.
+                Our platform includes Jakkals AI, powered by Google Gemini via
+                our Cloudflare Edge router. When you run an Ontleed analysis,
+                send a Gesels chat prompt, generate an AI-assisted PDF report,
+                or receive automated midnight and weekly briefings, relevant
+                farm telemetry, camp and sensor labels, hydraulic topology, and
+                your query are processed through Google's paid Gemini API. Under
+                Google's paid API terms, submitted prompts and telemetry are not
+                used to train public foundation models.
               </p>
             </div>
 
             <div>
               <h2 class="text-xl font-bold text-stilsein-blue mb-3 font-garet">
-                6. Data Security & Storage Architecture
+                6. Third-Party Services & Offline Local Storage
               </h2>
               <p>
-                We implement bank-grade encryption standards for all telemetry
-                in transit and at rest. Sensor payloads are encrypted over the
-                air using LoRaWAN AES-128 cryptographic keys, ingested via TLS
-                1.3 encrypted endpoints on Cloudflare Workers, and persisted in
-                an enterprise-grade PostgreSQL database cluster hosted on
-                Supabase.
+                To operate the platform reliably, we rely on trusted
+                infrastructure and meteorological providers:
               </p>
+              <ul class="list-disc pl-5 mt-2 space-y-1">
+                <li>
+                  <strong>Cloudflare:</strong> Edge API routing, rate-limiting
+                  security, and temporary alert state caching.
+                </li>
+                <li>
+                  <strong>Supabase (PostgreSQL):</strong> Primary cloud database
+                  secured with Row-Level Security (RLS).
+                </li>
+                <li>
+                  <strong>Google Cloud & Firebase:</strong> Firebase Cloud
+                  Messaging for mobile push alerts, Google Gemini API for
+                  Jakkals AI, and Google Maps Static/Elevation APIs during
+                  onboarding topography profiling.
+                </li>
+                <li>
+                  <strong>Open-Meteo & Esri World Imagery:</strong> Localized
+                  weather forecasts and satellite map tiles retrieved using
+                  stationary farm coordinates.
+                </li>
+                <li>
+                  <strong>Resend:</strong> Transactional email delivery for
+                  onboarding confirmations, weekly briefings, and account
+                  notices.
+                </li>
+              </ul>
               <p class="mt-2">
-                Tenant isolation is enforced cryptographically and relationally
-                at the database engine level via PostgreSQL Row-Level Security
-                (RLS). Public client queries are strictly blocked, ensuring that
-                each farming enterprise's telemetry remains completely
-                unreachable by other accounts.
+                For reliable operation in low-signal veld areas, the app also
+                caches recent telemetry locally on your device using Hive and
+                SharedPreferences, and queues offline settings changes in Bakkie
+                Sync until connectivity returns.
               </p>
             </div>
 
@@ -274,34 +319,43 @@
                 7. Data Retention & Account Deletion
               </h2>
               <p>
-                We retain your farm's telemetry and account records for the
-                duration of your active SaaS service agreement to maintain
-                continuous 5-year micro-climate historical models and regulatory
-                compliance.
+                Raw sensor telemetry logs are retained on a rolling 365-day
+                operational window, while summarized Archive event logs and
+                account records remain available for the duration of your active
+                service agreement.
               </p>
               <p class="mt-2">
-                In compliance with Apple App Store and Google Play policies,
-                users maintain the absolute right to delete their account and
-                all associated telemetry. You may request immediate, permanent
-                eradication of your account, nodes, and historical data at any
-                time by:
+                In full compliance with Apple App Store, Google Play, and POPIA
+                requirements, you may request permanent deletion of your farm
+                account and associated data at any time through any of the
+                following methods:
               </p>
               <ul class="list-disc pl-5 mt-2 space-y-1">
                 <li>
-                  Using the in-app account deletion function under
-                  <strong>Wolf Cave &gt; Settings</strong>.
+                  <strong>In-App Account Deletion (Active Farms):</strong> Open
+                  <strong
+                    >Wolf Cave (Settings) &gt; Support &amp; Account &gt; Delete
+                    Account</strong
+                  >, enter your Farm Key to confirm, and submit. Your device
+                  logs out immediately, local caches and notification
+                  subscriptions are cleared, an email confirmation is sent, and
+                  permanent erasure across our database clusters is completed
+                  within 30 days after any final hardware or billing
+                  reconciliation.
                 </li>
                 <li>
-                  Emailing our data compliance team at
+                  <strong>In-App Pending Blueprint Deletion:</strong> Before a
+                  new farm is activated, tap <strong>Cancel</strong> on the Farm
+                  Under Review screen to cancel and remove the pending request.
+                </li>
+                <li>
+                  <strong>Direct Email Request:</strong> Email our Information
+                  Officer at
+                  <strong class="text-white">admin@stilsein.co.za</strong> or
                   <strong class="text-white">dev@stilsein.co.za</strong> with
                   your Farm Key.
                 </li>
               </ul>
-              <p class="mt-2">
-                Upon verification, all personal identifiers, farm topology, and
-                telemetry logs will be permanently expunged from our database
-                clusters within 30 days.
-              </p>
             </div>
 
             <div>
@@ -309,20 +363,22 @@
                 8. Regulatory Compliance & Inquiries
               </h2>
               <p>
-                StilSein Industries (Pty) Ltd operates in full alignment with
-                the South African Protection of Personal Information Act (POPIA)
-                and international data protection standards (GDPR).
+                StilSein Industries (Pty) Ltd operates in alignment with the
+                South African Protection of Personal Information Act (POPIA) and
+                international data protection standards (GDPR).
               </p>
               <p class="mt-2">
-                If you have any questions regarding this Privacy Policy, your
-                statutory data rights, or our security architecture, please
-                contact our Information Officer at:
+                If you have questions about this Privacy Policy, your data
+                rights, or our security architecture, please contact our
+                Information Officer at:
               </p>
               <p class="mt-2 font-bold text-white">
                 Email: admin@stilsein.co.za / dev@stilsein.co.za
               </p>
-              <p class="text-xs text-gray-400 mt-1">
-                StilSein Industries (Pty) Ltd. | Eastern Cape, South Africa
+              <p class="mt-1 text-sm text-gray-300">Phone: +27 71 816 2636</p>
+              <p class="text-xs text-gray-400 mt-2">
+                StilSein Industries (Pty) Ltd (Reg: 2026/801527/07) | 23
+                Prospect Hill, Gqeberha, Eastern Cape, 6001, South Africa
               </p>
             </div>
           </div>

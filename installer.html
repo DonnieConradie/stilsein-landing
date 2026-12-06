@@ -394,7 +394,8 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <div>
                 <label class="block text-xs text-stilsein-blue mb-1">DevEUI ${euiUI.bdg}</label>
-                <input type="text" id="eui_${i}" value="${!n.devEUI || n.devEUI === "PENDING_INSTALLER" || n.devEUI === " " ? "" : n.devEUI || n.devEui || ""}" oninput="validateForm()" class="w-full ${euiUI.cls} rounded p-2 text-white font-mono text-sm uppercase" placeholder="Enter 16-char EUI" required>
+                <input type="text" id="eui_${i}" value="${!n.devEUI || n.devEUI === "PENDING_INSTALLER" || n.devEUI === " " ? "" : n.devEUI || n.devEui || ""}" oninput="clearEuiError(${i}); validateForm()" class="w-full ${euiUI.cls} rounded p-2 text-white font-mono text-sm uppercase" placeholder="Enter 16-char EUI" required>
+                <p id="eui_err_${i}" class="hidden text-jakkals-orange text-[11px] font-bold mt-1"></p>
               </div>
               <div>
                 <label class="block text-xs text-stilsein-blue mb-1">Brand ${brandUI.bdg}</label>
@@ -531,22 +532,70 @@
         }
       }
 
-      function submitHardware() {
+      function clearEuiError(i) {
+        const el = document.getElementById(`eui_${i}`);
+        const msgEl = document.getElementById(`eui_err_${i}`);
+        if (el)
+          el.classList.remove(
+            "border-jakkals-orange",
+            "ring-2",
+            "ring-jakkals-orange/60",
+          );
+        if (msgEl) {
+          msgEl.innerText = "";
+          msgEl.classList.add("hidden");
+        }
+      }
+
+      function showEuiError(i, msg) {
+        const el = document.getElementById(`eui_${i}`);
+        const msgEl = document.getElementById(`eui_err_${i}`);
+        if (el) {
+          el.classList.add(
+            "border-jakkals-orange",
+            "ring-2",
+            "ring-jakkals-orange/60",
+          );
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          el.focus();
+        }
+        if (msgEl) {
+          msgEl.innerText = msg;
+          msgEl.classList.remove("hidden");
+        }
+      }
+
+      async function submitHardware() {
         const btn = document.getElementById("submit-btn");
-        btn.innerText = "SAVING...";
+        btn.innerText = "VERIFYING DEVEUIS...";
         btn.disabled = true;
 
         try {
-          // Extract form values
           let updatedNodes = JSON.parse(JSON.stringify(quoteData.nodes_json));
           let hasError = false;
+          const seenEuis = new Set();
 
-          updatedNodes.forEach((n, i) => {
+          for (let i = 0; i < updatedNodes.length; i++) {
+            clearEuiError(i);
+            const n = updatedNodes[i];
             const eui = document
               .getElementById(`eui_${i}`)
               .value.trim()
               .toUpperCase();
             if (!eui) hasError = true;
+
+            if (eui && eui !== "PENDING_INSTALLER") {
+              if (seenEuis.has(eui)) {
+                showEuiError(
+                  i,
+                  "⚠️ Duplicate DevEUI entered twice in this form.",
+                );
+                btn.innerText = "FINALIZE & SUBMIT TO HQ";
+                btn.disabled = false;
+                return;
+              }
+              seenEuis.add(eui);
+            }
 
             const safeType = n.nodeType || n.type || "Rain";
             n.devEUI = eui;
@@ -575,7 +624,7 @@
               n.isTank = n.is_tank;
               n.thresholds = `Cap: ${n.capacity}L | Empty: ${n.depthEmpty}m | Full: ${n.depthFull}m | Type: ${n.is_tank ? "Tank" : "Dam"}`;
             }
-          });
+          }
 
           if (hasError) {
             alert("Please enter a DevEUI for all nodes.");
@@ -584,30 +633,58 @@
             return;
           }
 
-          fetch("https://api.stilsein.co.za/api/installer/quote", {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              quote_id: quoteId,
-              token: installerToken,
-              nodes: updatedNodes,
-            }),
-          })
-            .then((res) => {
-              if (res.ok) {
-                document.getElementById("content-area").classList.add("hidden");
-                document
-                  .getElementById("success-msg")
-                  .classList.remove("hidden");
-              } else throw new Error();
-            })
-            .catch((err) => {
-              alert("Network Error: " + err.message);
-              btn.innerText = "FINALIZE & SUBMIT TO HQ";
-              btn.disabled = false;
-            });
+          // 🛠️ CD.69: Early global DevEUI collision check
+          for (let i = 0; i < updatedNodes.length; i++) {
+            const chkEui = updatedNodes[i].devEUI;
+            if (!chkEui || chkEui === "PENDING_INSTALLER") continue;
+            const chkRes = await fetch(
+              `https://api.stilsein.co.za/api/nodes/check_eui?dev_eui=${encodeURIComponent(chkEui)}&exclude_quote_id=${encodeURIComponent(quoteId)}`,
+            );
+            if (chkRes.ok) {
+              const chkJson = await chkRes.json();
+              if (chkJson.in_use === true) {
+                showEuiError(
+                  i,
+                  "⚠️ This DevEUI is already registered on another farm or quote!",
+                );
+                btn.innerText = "FINALIZE & SUBMIT TO HQ";
+                btn.disabled = false;
+                return;
+              }
+            }
+          }
+
+          btn.innerText = "SAVING...";
+          const res = await fetch(
+            "https://api.stilsein.co.za/api/installer/quote",
+            {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                quote_id: quoteId,
+                token: installerToken,
+                nodes: updatedNodes,
+              }),
+            },
+          );
+          if (res.ok) {
+            document.getElementById("content-area").classList.add("hidden");
+            document.getElementById("success-msg").classList.remove("hidden");
+          } else if (res.status === 409) {
+            const errJson = await res.json().catch(() => ({}));
+            const cEui = (errJson.conflict_eui || "").toUpperCase();
+            const matchIdx = updatedNodes.findIndex((u) => u.devEUI === cEui);
+            showEuiError(
+              matchIdx >= 0 ? matchIdx : 0,
+              errJson.error || "⚠️ DevEUI already in use on another farm.",
+            );
+            btn.innerText = "FINALIZE & SUBMIT TO HQ";
+            btn.disabled = false;
+          } else {
+            throw new Error("Server error " + res.status);
+          }
         } catch (e) {
-          alert("Data Parsing Error: " + e.message);
+          alert("Network Error: " + e.message);
           btn.innerText = "FINALIZE & SUBMIT TO HQ";
           btn.disabled = false;
         }
