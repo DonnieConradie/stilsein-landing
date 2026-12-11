@@ -74,7 +74,8 @@
         font-family: "Garet", sans-serif;
       }
       @keyframes purgePulse {
-        0%, 100% {
+        0%,
+        100% {
           box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55);
         }
         50% {
@@ -86,28 +87,62 @@
       }
     </style>
   </head>
-  <body class="bg-stilsein-dark text-stilsein-text bg-texture-main min-h-screen">
+  <body
+    class="bg-stilsein-dark text-stilsein-text bg-texture-main min-h-screen"
+  >
     <!-- TOP NAV -->
-    <nav class="sticky top-0 z-40 bg-[#141920]/85 backdrop-blur-xl border-b border-stilsein-blue/25 h-[72px] flex items-center px-4 sm:px-6">
-      <div class="max-w-7xl mx-auto w-full flex items-center justify-between gap-4">
+    <nav
+      class="sticky top-0 z-40 bg-[#141920]/85 backdrop-blur-xl border-b border-stilsein-blue/25 h-[72px] flex items-center px-4 sm:px-6"
+    >
+      <div
+        class="max-w-7xl mx-auto w-full flex items-center justify-between gap-4"
+      >
         <div class="flex items-center gap-3">
-          <img src="assets/images/wolf_white.png" alt="StilSein" class="h-10 w-auto" onerror="this.classList.add('hidden')" />
+          <img
+            src="assets/images/wolf_white.png"
+            alt="StilSein"
+            class="h-10 w-auto"
+            onerror="this.classList.add('hidden')"
+          />
           <div>
             <div class="text-white font-bold font-brand-title text-base">
               STIL<span class="text-stilsein-blue">SEIN</span>
-              <span class="text-jakkals-orange text-xs tracking-[0.2em] ml-1">CFO</span>
+              <span class="text-jakkals-orange text-xs tracking-[0.2em] ml-1"
+                >CFO</span
+              >
             </div>
-            <div class="text-[10px] font-mono text-stilsein-muted tracking-[0.2em] uppercase">
+            <div
+              class="text-[10px] font-mono text-stilsein-muted tracking-[0.2em] uppercase"
+            >
               MRR LEDGER • VAR PAYOUTS • 30D PURGE TRACKER
             </div>
           </div>
         </div>
         <div id="nav-actions" class="hidden items-center gap-3">
-          <span id="last-updated-lbl" class="hidden md:inline text-[11px] font-mono text-gray-400"></span>
-          <button type="button" onclick="loadOverview()" class="px-3 py-2 rounded-[4px] bg-stilsein-card border border-stilsein-blue/35 text-stilsein-blue hover:bg-stilsein-blue hover:text-stilsein-dark text-xs font-bold uppercase tracking-wider transition-colors">
+          <span
+            id="last-updated-lbl"
+            class="hidden md:inline text-[11px] font-mono text-gray-400"
+          ></span>
+          <button
+            id="backup-meta-btn"
+            type="button"
+            onclick="triggerMetadataBackup()"
+            class="px-3 py-2 rounded-[4px] bg-stilsein-card border border-jakkals-orange/45 text-jakkals-orange hover:bg-jakkals-orange hover:text-stilsein-dark text-xs font-bold uppercase tracking-wider transition-colors"
+          >
+            Backup Drive
+          </button>
+          <button
+            type="button"
+            onclick="loadOverview()"
+            class="px-3 py-2 rounded-[4px] bg-stilsein-card border border-stilsein-blue/35 text-stilsein-blue hover:bg-stilsein-blue hover:text-stilsein-dark text-xs font-bold uppercase tracking-wider transition-colors"
+          >
             Refresh
           </button>
-          <button type="button" onclick="cfoLogout()" class="px-3 py-2 rounded-[4px] bg-red-500/10 border border-red-400/40 text-red-400 hover:bg-red-500 hover:text-white text-xs font-bold uppercase tracking-wider transition-colors">
+          <button
+            type="button"
+            onclick="cfoLogout()"
+            class="px-3 py-2 rounded-[4px] bg-red-500/10 border border-red-400/40 text-red-400 hover:bg-red-500 hover:text-white text-xs font-bold uppercase tracking-wider transition-colors"
+          >
             Logout
           </button>
         </div>
@@ -117,12 +152,18 @@
     <!-- LOGIN SCREEN -->
     <main id="login-view" class="max-w-md mx-auto px-6 py-20">
       <div class="stilsein-panel-orange p-8">
-        <div class="text-[10px] font-octasquares tracking-[0.24em] text-jakkals-orange uppercase mb-2">
+        <div
+          class="text-[10px] font-octasquares tracking-[0.24em] text-jakkals-orange uppercase mb-2"
+        >
           FINANCE &amp; OPERATIONS ACCESS
         </div>
-        <h1 class="text-2xl font-bold text-white font-garet mb-2">CFO PORTAL LOGIN</h1>
+        <h1 class="text-2xl font-bold text-white font-garet mb-2">
+          CFO PORTAL LOGIN
+        </h1>
         <p class="text-xs text-stilsein-muted mb-6 leading-relaxed">
-          Enter your <code class="text-jakkals-orange">CFO_ACCESS_KEY</code> (or HQ Admin Key) to reconcile EFT subscriptions, calculate installer payouts, and monitor the 30-day farm purge queue.
+          Enter your <code class="text-jakkals-orange">CFO_ACCESS_KEY</code> (or
+          HQ Admin Key) to reconcile EFT subscriptions, calculate installer
+          payouts, and monitor the 30-day farm purge queue.
         </p>
         <form onsubmit="submitCfoLogin(event)" class="space-y-4">
           <input
@@ -133,7 +174,10 @@
             autocomplete="current-password"
             class="w-full stilsein-well p-3.5 text-white placeholder-gray-500 focus:outline-none focus:border-jakkals-orange text-sm font-mono"
           />
-          <div id="login-err" class="hidden text-xs font-bold text-red-400 bg-red-500/10 border border-red-400/30 rounded-[4px] p-3"></div>
+          <div
+            id="login-err"
+            class="hidden text-xs font-bold text-red-400 bg-red-500/10 border border-red-400/30 rounded-[4px] p-3"
+          ></div>
           <button
             id="login-btn"
             type="submit"
@@ -146,19 +190,31 @@
     </main>
 
     <!-- DASHBOARD -->
-    <main id="dashboard-view" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <main
+      id="dashboard-view"
+      class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6"
+    >
       <!-- PURGE DUE ALERT BANNER -->
-      <div id="purge-alert-banner" class="hidden stilsein-panel bg-red-950/50 border-red-500 p-4 purge-pulse flex flex-wrap items-center justify-between gap-3">
+      <div
+        id="purge-alert-banner"
+        class="hidden stilsein-panel bg-red-950/50 border-red-500 p-4 purge-pulse flex flex-wrap items-center justify-between gap-3"
+      >
         <div class="flex items-center gap-3">
           <span class="text-xl">🔴</span>
           <div>
-            <div class="text-xs font-black text-red-300 uppercase tracking-widest font-octasquares">
+            <div
+              class="text-xs font-black text-red-300 uppercase tracking-widest font-octasquares"
+            >
               30-DAY DELETION TIMER REACHED — PERMANENT PURGE DUE NOW
             </div>
             <div id="purge-alert-sub" class="text-xs text-red-200 mt-0.5"></div>
           </div>
         </div>
-        <button type="button" onclick="switchTab('deleted')" class="px-4 py-2 rounded-[4px] bg-red-500 text-white font-black text-xs uppercase tracking-wider hover:bg-red-400 transition-colors">
+        <button
+          type="button"
+          onclick="switchTab('deleted')"
+          class="px-4 py-2 rounded-[4px] bg-red-500 text-white font-black text-xs uppercase tracking-wider hover:bg-red-400 transition-colors"
+        >
           OPEN PURGE QUEUE &rarr;
         </button>
       </div>
@@ -166,56 +222,157 @@
       <!-- KPI STRIP -->
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         <div class="stilsein-panel p-4 border-t-2 border-t-stilsein-blue">
-          <div class="text-[10px] font-octasquares text-stilsein-blue tracking-widest uppercase">ACTIVE MRR</div>
-          <div id="kpi-mrr" class="text-2xl font-black text-white font-garet mt-1">R0</div>
-          <div class="text-[10px] font-mono text-gray-400 mt-0.5">Billable Monthly</div>
+          <div
+            class="text-[10px] font-octasquares text-stilsein-blue tracking-widest uppercase"
+          >
+            ACTIVE MRR
+          </div>
+          <div
+            id="kpi-mrr"
+            class="text-2xl font-black text-white font-garet mt-1"
+          >
+            R0
+          </div>
+          <div class="text-[10px] font-mono text-gray-400 mt-0.5">
+            Billable Monthly
+          </div>
         </div>
         <div class="stilsein-panel p-4 border-t-2 border-t-emerald-400">
-          <div class="text-[10px] font-octasquares text-emerald-400 tracking-widest uppercase">COLLECTED (MO)</div>
-          <div id="kpi-collected" class="text-2xl font-black text-white font-garet mt-1">R0</div>
-          <div class="text-[10px] font-mono text-gray-400 mt-0.5">Current SAST Month</div>
+          <div
+            class="text-[10px] font-octasquares text-emerald-400 tracking-widest uppercase"
+          >
+            COLLECTED (MO)
+          </div>
+          <div
+            id="kpi-collected"
+            class="text-2xl font-black text-white font-garet mt-1"
+          >
+            R0
+          </div>
+          <div class="text-[10px] font-mono text-gray-400 mt-0.5">
+            Current SAST Month
+          </div>
         </div>
         <div class="stilsein-panel p-4 border-t-2 border-t-jakkals-orange">
-          <div class="text-[10px] font-octasquares text-jakkals-orange tracking-widest uppercase">VAR PAYOUTS DUE</div>
-          <div id="kpi-payouts" class="text-2xl font-black text-white font-garet mt-1">R0</div>
-          <div class="text-[10px] font-mono text-gray-400 mt-0.5">Pending Commissions</div>
+          <div
+            class="text-[10px] font-octasquares text-jakkals-orange tracking-widest uppercase"
+          >
+            VAR PAYOUTS DUE
+          </div>
+          <div
+            id="kpi-payouts"
+            class="text-2xl font-black text-white font-garet mt-1"
+          >
+            R0
+          </div>
+          <div class="text-[10px] font-mono text-gray-400 mt-0.5">
+            Pending Commissions
+          </div>
         </div>
         <div class="stilsein-panel p-4 border-t-2 border-t-cyan-400">
-          <div class="text-[10px] font-octasquares text-cyan-400 tracking-widest uppercase">ACTIVE / DUE SOON</div>
-          <div id="kpi-active" class="text-2xl font-black text-white font-garet mt-1">0 / 0</div>
-          <div class="text-[10px] font-mono text-gray-400 mt-0.5">Billable Farms</div>
+          <div
+            class="text-[10px] font-octasquares text-cyan-400 tracking-widest uppercase"
+          >
+            ACTIVE / DUE SOON
+          </div>
+          <div
+            id="kpi-active"
+            class="text-2xl font-black text-white font-garet mt-1"
+          >
+            0 / 0
+          </div>
+          <div class="text-[10px] font-mono text-gray-400 mt-0.5">
+            Billable Farms
+          </div>
         </div>
         <div class="stilsein-panel p-4 border-t-2 border-t-red-400">
-          <div class="text-[10px] font-octasquares text-red-400 tracking-widest uppercase">GRACE / SUSPENDED</div>
-          <div id="kpi-overdue" class="text-2xl font-black text-white font-garet mt-1">0 / 0</div>
-          <div class="text-[10px] font-mono text-gray-400 mt-0.5">Needs Attention</div>
+          <div
+            class="text-[10px] font-octasquares text-red-400 tracking-widest uppercase"
+          >
+            GRACE / SUSPENDED
+          </div>
+          <div
+            id="kpi-overdue"
+            class="text-2xl font-black text-white font-garet mt-1"
+          >
+            0 / 0
+          </div>
+          <div class="text-[10px] font-mono text-gray-400 mt-0.5">
+            Needs Attention
+          </div>
         </div>
-        <div id="kpi-deleted-card" class="stilsein-panel p-4 border-t-2 border-t-gray-400 cursor-pointer hover:border-red-400 transition-colors" onclick="switchTab('deleted')">
-          <div class="text-[10px] font-octasquares text-gray-300 tracking-widest uppercase">DELETED (30D)</div>
-          <div id="kpi-deleted" class="text-2xl font-black text-white font-garet mt-1">0</div>
-          <div id="kpi-deleted-sub" class="text-[10px] font-mono text-gray-400 mt-0.5">0 Purge Due</div>
+        <div
+          id="kpi-deleted-card"
+          class="stilsein-panel p-4 border-t-2 border-t-gray-400 cursor-pointer hover:border-red-400 transition-colors"
+          onclick="switchTab('deleted')"
+        >
+          <div
+            class="text-[10px] font-octasquares text-gray-300 tracking-widest uppercase"
+          >
+            DELETED (30D)
+          </div>
+          <div
+            id="kpi-deleted"
+            class="text-2xl font-black text-white font-garet mt-1"
+          >
+            0
+          </div>
+          <div
+            id="kpi-deleted-sub"
+            class="text-[10px] font-mono text-gray-400 mt-0.5"
+          >
+            0 Purge Due
+          </div>
         </div>
       </div>
 
       <!-- TAB BAR -->
-      <div class="flex flex-wrap items-center gap-2 border-b border-white/10 pb-3">
-        <button type="button" onclick="switchTab('subs')" data-tab="subs" class="cfo-tab px-4 py-2 rounded-[4px] text-xs font-bold uppercase tracking-wider border transition-colors">
+      <div
+        class="flex flex-wrap items-center gap-2 border-b border-white/10 pb-3"
+      >
+        <button
+          type="button"
+          onclick="switchTab('subs')"
+          data-tab="subs"
+          class="cfo-tab px-4 py-2 rounded-[4px] text-xs font-bold uppercase tracking-wider border transition-colors"
+        >
           Subscriptions
         </button>
-        <button type="button" onclick="switchTab('payouts')" data-tab="payouts" class="cfo-tab px-4 py-2 rounded-[4px] text-xs font-bold uppercase tracking-wider border transition-colors">
+        <button
+          type="button"
+          onclick="switchTab('payouts')"
+          data-tab="payouts"
+          class="cfo-tab px-4 py-2 rounded-[4px] text-xs font-bold uppercase tracking-wider border transition-colors"
+        >
           Partner Payouts
         </button>
-        <button type="button" onclick="switchTab('deleted')" data-tab="deleted" class="cfo-tab px-4 py-2 rounded-[4px] text-xs font-bold uppercase tracking-wider border transition-colors">
-          Deleted Farms (30d) <span id="tab-deleted-badge" class="hidden ml-1 px-1.5 py-0.5 rounded bg-red-500 text-white text-[10px]"></span>
+        <button
+          type="button"
+          onclick="switchTab('deleted')"
+          data-tab="deleted"
+          class="cfo-tab px-4 py-2 rounded-[4px] text-xs font-bold uppercase tracking-wider border transition-colors"
+        >
+          Deleted Farms (30d)
+          <span
+            id="tab-deleted-badge"
+            class="hidden ml-1 px-1.5 py-0.5 rounded bg-red-500 text-white text-[10px]"
+          ></span>
         </button>
-        <button type="button" onclick="switchTab('invoices')" data-tab="invoices" class="cfo-tab px-4 py-2 rounded-[4px] text-xs font-bold uppercase tracking-wider border transition-colors">
+        <button
+          type="button"
+          onclick="switchTab('invoices')"
+          data-tab="invoices"
+          class="cfo-tab px-4 py-2 rounded-[4px] text-xs font-bold uppercase tracking-wider border transition-colors"
+        >
           Invoices &amp; Bank
         </button>
       </div>
 
       <!-- TAB 1: SUBSCRIPTIONS -->
       <section id="tab-subs" class="space-y-4">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div
+          class="flex flex-col md:flex-row md:items-center justify-between gap-3"
+        >
           <input
             id="sub-search"
             type="text"
@@ -224,11 +381,46 @@
             class="w-full md:w-80 stilsein-well px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-stilsein-blue"
           />
           <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="setSubFilter('ALL')" data-subf="ALL" class="subf-btn px-3 py-1.5 rounded-[4px] text-[10px] font-bold uppercase border">All</button>
-            <button type="button" onclick="setSubFilter('ATTENTION')" data-subf="ATTENTION" class="subf-btn px-3 py-1.5 rounded-[4px] text-[10px] font-bold uppercase border">Overdue / Grace / Suspended</button>
-            <button type="button" onclick="setSubFilter('DUE_SOON')" data-subf="DUE_SOON" class="subf-btn px-3 py-1.5 rounded-[4px] text-[10px] font-bold uppercase border">Due Soon</button>
-            <button type="button" onclick="setSubFilter('ACTIVE')" data-subf="ACTIVE" class="subf-btn px-3 py-1.5 rounded-[4px] text-[10px] font-bold uppercase border">Active</button>
-            <button type="button" onclick="setSubFilter('EXEMPT')" data-subf="EXEMPT" class="subf-btn px-3 py-1.5 rounded-[4px] text-[10px] font-bold uppercase border">Exempt / Testers</button>
+            <button
+              type="button"
+              onclick="setSubFilter('ALL')"
+              data-subf="ALL"
+              class="subf-btn px-3 py-1.5 rounded-[4px] text-[10px] font-bold uppercase border"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              onclick="setSubFilter('ATTENTION')"
+              data-subf="ATTENTION"
+              class="subf-btn px-3 py-1.5 rounded-[4px] text-[10px] font-bold uppercase border"
+            >
+              Overdue / Grace / Suspended
+            </button>
+            <button
+              type="button"
+              onclick="setSubFilter('DUE_SOON')"
+              data-subf="DUE_SOON"
+              class="subf-btn px-3 py-1.5 rounded-[4px] text-[10px] font-bold uppercase border"
+            >
+              Due Soon
+            </button>
+            <button
+              type="button"
+              onclick="setSubFilter('ACTIVE')"
+              data-subf="ACTIVE"
+              class="subf-btn px-3 py-1.5 rounded-[4px] text-[10px] font-bold uppercase border"
+            >
+              Active
+            </button>
+            <button
+              type="button"
+              onclick="setSubFilter('EXEMPT')"
+              data-subf="EXEMPT"
+              class="subf-btn px-3 py-1.5 rounded-[4px] text-[10px] font-bold uppercase border"
+            >
+              Exempt / Testers
+            </button>
           </div>
         </div>
         <div id="subs-list" class="space-y-3"></div>
@@ -237,18 +429,24 @@
       <!-- TAB 2: PARTNER PAYOUTS -->
       <section id="tab-payouts" class="hidden space-y-6">
         <div class="stilsein-panel p-5">
-          <h2 class="text-sm font-bold text-jakkals-orange font-octasquares tracking-widest uppercase mb-4">
+          <h2
+            class="text-sm font-bold text-jakkals-orange font-octasquares tracking-widest uppercase mb-4"
+          >
             PENDING PARTNER PAYOUT SUMMARY (GROUPED BY INSTALLER)
           </h2>
           <div id="payouts-summary" class="space-y-3"></div>
         </div>
         <div class="stilsein-panel p-5 overflow-x-auto">
-          <h2 class="text-sm font-bold text-stilsein-blue font-octasquares tracking-widest uppercase mb-4">
+          <h2
+            class="text-sm font-bold text-stilsein-blue font-octasquares tracking-widest uppercase mb-4"
+          >
             FULL COMMISSION LEDGER
           </h2>
           <table class="w-full text-left text-xs border-collapse min-w-[700px]">
             <thead>
-              <tr class="border-b border-white/15 text-stilsein-muted uppercase font-mono text-[10px]">
+              <tr
+                class="border-b border-white/15 text-stilsein-muted uppercase font-mono text-[10px]"
+              >
                 <th class="py-2 pr-3">Month</th>
                 <th class="py-2 pr-3">Installer</th>
                 <th class="py-2 pr-3">Farm</th>
@@ -266,55 +464,111 @@
 
       <!-- TAB 3: DELETED FARMS (30-DAY PURGE TRACKER) -->
       <section id="tab-deleted" class="hidden space-y-4">
-        <div class="stilsein-panel p-4 text-xs text-stilsein-muted leading-relaxed">
-          Farms deleted in-app via Farm Name + Email OTP are immediately deactivated and rotated to a <code class="text-jakkals-orange">HIB-</code> key for <strong>30 days</strong> (preserving nodes &amp; telemetry for recovery). Once the 30-day timer hits <strong>0 days</strong>, permanently purge the farm below.
+        <div
+          class="stilsein-panel p-4 text-xs text-stilsein-muted leading-relaxed"
+        >
+          Farms deleted in-app via Farm Name + Email OTP are immediately
+          deactivated and rotated to a
+          <code class="text-jakkals-orange">HIB-</code> key for
+          <strong>30 days</strong> (preserving nodes &amp; telemetry for
+          recovery). Once the 30-day timer hits <strong>0 days</strong>,
+          permanently purge the farm below.
         </div>
         <div id="deleted-list" class="space-y-3"></div>
       </section>
 
       <!-- TAB 4: INVOICES & FNB BANK DETAILS -->
-      <section id="tab-invoices" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <section
+        id="tab-invoices"
+        class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6"
+      >
         <div class="lg:col-span-4 stilsein-panel-orange p-6 h-fit">
-          <h2 class="text-sm font-bold text-jakkals-orange font-octasquares tracking-widest uppercase mb-2">
+          <h2
+            class="text-sm font-bold text-jakkals-orange font-octasquares tracking-widest uppercase mb-2"
+          >
             EFT DEPOSIT BANK DETAILS
           </h2>
           <p class="text-[11px] text-stilsein-muted mb-4">
-            Displayed on automated monthly EFT invoices and statements. (Deposit account details only — never card details).
+            Displayed on automated monthly EFT invoices and statements. (Deposit
+            account details only — never card details).
           </p>
           <form onsubmit="saveBankDetails(event)" class="space-y-3 text-xs">
             <div>
-              <label class="block text-[10px] font-mono text-gray-400 mb-1">BANK NAME</label>
-              <input id="bank-name" type="text" required class="w-full stilsein-well p-2.5 text-white" />
+              <label class="block text-[10px] font-mono text-gray-400 mb-1"
+                >BANK NAME</label
+              >
+              <input
+                id="bank-name"
+                type="text"
+                required
+                class="w-full stilsein-well p-2.5 text-white"
+              />
             </div>
             <div>
-              <label class="block text-[10px] font-mono text-gray-400 mb-1">ACCOUNT HOLDER</label>
-              <input id="bank-holder" type="text" required class="w-full stilsein-well p-2.5 text-white" />
+              <label class="block text-[10px] font-mono text-gray-400 mb-1"
+                >ACCOUNT HOLDER</label
+              >
+              <input
+                id="bank-holder"
+                type="text"
+                required
+                class="w-full stilsein-well p-2.5 text-white"
+              />
             </div>
             <div>
-              <label class="block text-[10px] font-mono text-gray-400 mb-1">ACCOUNT TYPE</label>
-              <input id="bank-type" type="text" required class="w-full stilsein-well p-2.5 text-white" />
+              <label class="block text-[10px] font-mono text-gray-400 mb-1"
+                >ACCOUNT TYPE</label
+              >
+              <input
+                id="bank-type"
+                type="text"
+                required
+                class="w-full stilsein-well p-2.5 text-white"
+              />
             </div>
             <div>
-              <label class="block text-[10px] font-mono text-gray-400 mb-1">ACCOUNT NUMBER</label>
-              <input id="bank-number" type="text" required class="w-full stilsein-well p-2.5 text-white font-mono" />
+              <label class="block text-[10px] font-mono text-gray-400 mb-1"
+                >ACCOUNT NUMBER</label
+              >
+              <input
+                id="bank-number"
+                type="text"
+                required
+                class="w-full stilsein-well p-2.5 text-white font-mono"
+              />
             </div>
             <div>
-              <label class="block text-[10px] font-mono text-gray-400 mb-1">BRANCH CODE</label>
-              <input id="bank-branch" type="text" required class="w-full stilsein-well p-2.5 text-white font-mono" />
+              <label class="block text-[10px] font-mono text-gray-400 mb-1"
+                >BRANCH CODE</label
+              >
+              <input
+                id="bank-branch"
+                type="text"
+                required
+                class="w-full stilsein-well p-2.5 text-white font-mono"
+              />
             </div>
-            <button id="save-bank-btn" type="submit" class="w-full py-3 bg-jakkals-orange text-stilsein-dark font-black uppercase tracking-wider rounded-[4px] hover:bg-white transition-colors">
+            <button
+              id="save-bank-btn"
+              type="submit"
+              class="w-full py-3 bg-jakkals-orange text-stilsein-dark font-black uppercase tracking-wider rounded-[4px] hover:bg-white transition-colors"
+            >
               SAVE EFT BANK DETAILS
             </button>
           </form>
         </div>
 
         <div class="lg:col-span-8 stilsein-panel p-5 overflow-x-auto">
-          <h2 class="text-sm font-bold text-stilsein-blue font-octasquares tracking-widest uppercase mb-4">
+          <h2
+            class="text-sm font-bold text-stilsein-blue font-octasquares tracking-widest uppercase mb-4"
+          >
             RECENT RECONCILED INVOICES
           </h2>
           <table class="w-full text-left text-xs border-collapse min-w-[600px]">
             <thead>
-              <tr class="border-b border-white/15 text-stilsein-muted uppercase font-mono text-[10px]">
+              <tr
+                class="border-b border-white/15 text-stilsein-muted uppercase font-mono text-[10px]"
+              >
                 <th class="py-2 pr-3">Invoice</th>
                 <th class="py-2 pr-3">Farm</th>
                 <th class="py-2 pr-3">Bank Ref</th>
@@ -329,12 +583,34 @@
       </section>
     </main>
 
+    <!-- TOAST FEEDBACK BANNER -->
+    <div
+      id="cfo-toast"
+      class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-[6px] border text-xs font-bold shadow-2xl"
+    ></div>
+
     <!-- ACTION MODAL (Reconcile EFT / Manage Subscription / Purge Confirm) -->
-    <div id="action-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div
+      id="action-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+    >
       <div class="stilsein-panel-orange w-full max-w-md p-6 space-y-4">
-        <div class="flex items-center justify-between border-b border-white/10 pb-3">
-          <h3 id="modal-title" class="text-sm font-bold text-jakkals-orange font-octasquares tracking-wider uppercase">ACTION</h3>
-          <button type="button" onclick="closeActionModal()" class="text-gray-400 hover:text-white text-sm font-bold">✕</button>
+        <div
+          class="flex items-center justify-between border-b border-white/10 pb-3"
+        >
+          <h3
+            id="modal-title"
+            class="text-sm font-bold text-jakkals-orange font-octasquares tracking-wider uppercase"
+          >
+            ACTION
+          </h3>
+          <button
+            type="button"
+            onclick="closeActionModal()"
+            class="text-gray-400 hover:text-white text-sm font-bold"
+          >
+            ✕
+          </button>
         </div>
         <div id="modal-body" class="space-y-3 text-xs"></div>
       </div>
@@ -346,6 +622,53 @@
       let overviewData = null;
       let activeTab = "subs";
       let subFilter = "ALL";
+      let subByKey = {};
+      let hibByKey = {};
+      let payoutGroupByKey = {};
+      let toastTimer = null;
+
+      function showCfoToast(msg, isError = false) {
+        const el = document.getElementById("cfo-toast");
+        el.innerText = msg;
+        el.className = `fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3 rounded-[6px] border text-xs font-bold shadow-2xl ${
+          isError
+            ? "bg-red-950/95 border-red-400 text-red-200"
+            : "bg-stilsein-card border-emerald-400 text-emerald-200"
+        }`;
+        el.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add("hidden"), 4500);
+      }
+
+      function defaultInitialDueYmd() {
+        const d = new Date(Date.now() + 2 * 3600000);
+        const y = d.getUTCFullYear();
+        const m = d.getUTCMonth(); // 0..11
+        const day = d.getUTCDate();
+        const addM = day >= 20 ? 2 : 1;
+        const tot = y * 12 + m + addM;
+        return `${Math.floor(tot / 12)}-${String((tot % 12) + 1).padStart(2, "0")}-01`;
+      }
+
+      async function triggerMetadataBackup() {
+        const btn = document.getElementById("backup-meta-btn");
+        btn.disabled = true;
+        btn.innerText = "BACKING UP...";
+        try {
+          const res = await apiFetch("/api/admin/backup_metadata", {
+            method: "POST",
+          });
+          const d = await res.json().catch(() => ({}));
+          if (!res.ok || d.status === "error")
+            throw new Error(d.message || "Backup failed");
+          showCfoToast(`Metadata ZIP saved to Drive: ${d.file || "OK"}`);
+        } catch (err) {
+          showCfoToast(`Backup error: ${err.message}`, true);
+        } finally {
+          btn.disabled = false;
+          btn.innerText = "Backup Drive";
+        }
+      }
 
       function esc(str) {
         return String(str ?? "")
@@ -439,7 +762,9 @@
       function switchTab(tab) {
         activeTab = tab;
         ["subs", "payouts", "deleted", "invoices"].forEach((t) => {
-          document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+          document
+            .getElementById(`tab-${t}`)
+            .classList.toggle("hidden", t !== tab);
         });
         document.querySelectorAll(".cfo-tab").forEach((btn) => {
           const isAct = btn.getAttribute("data-tab") === tab;
@@ -459,13 +784,20 @@
       function renderAll() {
         if (!overviewData) return;
         const k = overviewData.kpis || {};
-        document.getElementById("last-updated-lbl").innerText = `SAST: ${overviewData.today_sast}`;
-        document.getElementById("kpi-mrr").innerText = `R${Math.round(k.total_active_mrr || 0).toLocaleString()}`;
-        document.getElementById("kpi-collected").innerText = `R${Math.round(k.collected_this_month || 0).toLocaleString()}`;
-        document.getElementById("kpi-payouts").innerText = `R${Math.round(k.pending_payouts_total || 0).toLocaleString()}`;
-        document.getElementById("kpi-active").innerText = `${k.active_count || 0} / ${k.due_soon_count || 0}`;
-        document.getElementById("kpi-overdue").innerText = `${k.overdue_count || 0} / ${k.suspended_count || 0}`;
-        document.getElementById("kpi-deleted").innerText = `${k.hibernated_count || 0}`;
+        document.getElementById("last-updated-lbl").innerText =
+          `SAST: ${overviewData.today_sast}`;
+        document.getElementById("kpi-mrr").innerText =
+          `R${Math.round(k.total_active_mrr || 0).toLocaleString()}`;
+        document.getElementById("kpi-collected").innerText =
+          `R${Math.round(k.collected_this_month || 0).toLocaleString()}`;
+        document.getElementById("kpi-payouts").innerText =
+          `R${Math.round(k.pending_payouts_total || 0).toLocaleString()}`;
+        document.getElementById("kpi-active").innerText =
+          `${k.active_count || 0} / ${k.due_soon_count || 0}`;
+        document.getElementById("kpi-overdue").innerText =
+          `${k.overdue_count || 0} / ${k.suspended_count || 0}`;
+        document.getElementById("kpi-deleted").innerText =
+          `${k.hibernated_count || 0}`;
 
         const dueCnt = k.hibernated_due_count || 0;
         const delCard = document.getElementById("kpi-deleted-card");
@@ -478,7 +810,8 @@
           delBadge.innerText = `${dueCnt} DUE`;
           delBadge.classList.remove("hidden");
           purgeBanner.classList.remove("hidden");
-          document.getElementById("purge-alert-sub").innerText = `${dueCnt} deleted farm(s) have passed their 30-day retention timer and are ready for permanent purge.`;
+          document.getElementById("purge-alert-sub").innerText =
+            `${dueCnt} deleted farm(s) have passed their 30-day retention timer and are ready for permanent purge.`;
         } else {
           delCard.classList.remove("border-t-red-500", "purge-pulse");
           delSub.innerText = "0 Purge Due";
@@ -488,10 +821,13 @@
 
         const bd = overviewData.bank_details || {};
         document.getElementById("bank-name").value = bd.bank || "FNB";
-        document.getElementById("bank-holder").value = bd.account_name || "StilSein Industries (Pty) Ltd";
-        document.getElementById("bank-type").value = bd.account_type || "Business Gold";
+        document.getElementById("bank-holder").value =
+          bd.account_name || "StilSein Industries (Pty) Ltd";
+        document.getElementById("bank-type").value =
+          bd.account_type || "Business Gold";
         document.getElementById("bank-number").value = bd.account_number || "";
-        document.getElementById("bank-branch").value = bd.branch_code || "250655";
+        document.getElementById("bank-branch").value =
+          bd.branch_code || "250655";
 
         switchTab(activeTab);
         renderSubscriptions();
@@ -506,15 +842,19 @@
         }
         const map = {
           ACTIVE: "bg-emerald-500/15 border-emerald-400/40 text-emerald-300",
-          DUE_SOON: "bg-stilsein-blue/20 border-stilsein-blue/50 text-stilsein-blue",
+          DUE_SOON:
+            "bg-stilsein-blue/20 border-stilsein-blue/50 text-stilsein-blue",
           PAYMENT_DUE: "bg-cyan-500/20 border-cyan-400/50 text-cyan-300",
-          GRACE_PERIOD: "bg-jakkals-orange/20 border-jakkals-orange text-jakkals-orange",
+          GRACE_PERIOD:
+            "bg-jakkals-orange/20 border-jakkals-orange text-jakkals-orange",
           SUSPENDED: "bg-red-500/25 border-red-500 text-red-300 font-black",
         };
         let extra = "";
-        if (s.status === "GRACE_PERIOD") extra = ` (${s.grace_days_left}d left)`;
+        if (s.status === "GRACE_PERIOD")
+          extra = ` (${s.grace_days_left}d left)`;
         else if (s.status === "DUE_SOON") extra = ` (${s.days_until_due}d)`;
-        else if (s.status === "SUSPENDED") extra = ` (${s.days_overdue}d overdue)`;
+        else if (s.status === "SUSPENDED")
+          extra = ` (${s.days_overdue}d overdue)`;
         return `<span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase ${map[s.status] || map.ACTIVE}">${esc(s.status.replace("_", " "))}${extra}</span>`;
       }
 
@@ -522,16 +862,30 @@
         document.querySelectorAll(".subf-btn").forEach((btn) => {
           const isAct = btn.getAttribute("data-subf") === subFilter;
           btn.className = `subf-btn px-3 py-1.5 rounded-[4px] text-[10px] font-bold uppercase border ${
-            isAct ? "bg-stilsein-blue text-stilsein-dark border-stilsein-blue" : "bg-stilsein-dark text-gray-400 border-white/10 hover:text-white"
+            isAct
+              ? "bg-stilsein-blue text-stilsein-dark border-stilsein-blue"
+              : "bg-stilsein-dark text-gray-400 border-white/10 hover:text-white"
           }`;
         });
 
-        const q = (document.getElementById("sub-search").value || "").trim().toLowerCase();
+        const q = (document.getElementById("sub-search").value || "")
+          .trim()
+          .toLowerCase();
         const rows = (overviewData?.subscriptions || []).filter((s) => {
           if (subFilter === "EXEMPT" && !s.is_exempt) return false;
-          if (subFilter === "ACTIVE" && (s.is_exempt || s.status !== "ACTIVE")) return false;
-          if (subFilter === "DUE_SOON" && (s.is_exempt || s.status !== "DUE_SOON")) return false;
-          if (subFilter === "ATTENTION" && (s.is_exempt || !["PAYMENT_DUE", "GRACE_PERIOD", "SUSPENDED"].includes(s.status))) return false;
+          if (subFilter === "ACTIVE" && (s.is_exempt || s.status !== "ACTIVE"))
+            return false;
+          if (
+            subFilter === "DUE_SOON" &&
+            (s.is_exempt || s.status !== "DUE_SOON")
+          )
+            return false;
+          if (
+            subFilter === "ATTENTION" &&
+            (s.is_exempt ||
+              !["PAYMENT_DUE", "GRACE_PERIOD", "SUSPENDED"].includes(s.status))
+          )
+            return false;
           if (!q) return true;
           return (
             s.name.toLowerCase().includes(q) ||
@@ -547,11 +901,18 @@
           return;
         }
 
-        el.innerHTML = rows.map((s) => {
-          const varBadge = s.installer_email && s.commission_rate > 0
-            ? `<span class="px-2 py-0.5 rounded bg-jakkals-orange/15 border border-jakkals-orange/40 text-jakkals-orange text-[10px] font-mono">VAR ${Math.round(s.commission_rate * 100)}%: ${esc(s.installer_company || s.installer_email)}</span>`
-            : "";
-          return `
+        subByKey = {};
+        rows.forEach((s) => {
+          subByKey[s.farm_key] = s;
+        });
+
+        el.innerHTML = rows
+          .map((s) => {
+            const varBadge =
+              s.installer_email && s.commission_rate > 0
+                ? `<span class="px-2 py-0.5 rounded bg-jakkals-orange/15 border border-jakkals-orange/40 text-jakkals-orange text-[10px] font-mono">VAR ${Math.round(s.commission_rate * 100)}%: ${esc(s.installer_company || s.installer_email)}</span>`
+                : "";
+            return `
             <div class="stilsein-panel p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div class="space-y-1.5">
                 <div class="flex flex-wrap items-center gap-2">
@@ -573,20 +934,25 @@
                   <div class="text-lg font-black text-white font-garet">R${Number(s.mrr_zar || 0).toFixed(0)}<span class="text-[10px] text-gray-400 font-normal">/mo</span></div>
                   ${s.custom_mrr_override !== null ? `<div class="text-[9px] font-mono text-jakkals-orange">OVERRIDE (Calc R${Number(s.computed_mrr_zar).toFixed(0)})</div>` : ""}
                 </div>
-                ${!s.is_exempt ? `
-                  <button type="button" onclick='openReconcileModal(${JSON.stringify(s)})' class="px-3 py-2 rounded-[4px] bg-emerald-500 text-stilsein-dark font-black text-[11px] uppercase tracking-wider hover:bg-emerald-400 transition-colors">
+                ${
+                  !s.is_exempt
+                    ? `
+                  <button type="button" data-key="${esc(s.farm_key)}" onclick="openReconcileModal(this.dataset.key)" class="px-3 py-2 rounded-[4px] bg-emerald-500 text-stilsein-dark font-black text-[11px] uppercase tracking-wider hover:bg-emerald-400 transition-colors">
                     Reconcile EFT
                   </button>
-                  <button type="button" onclick="extendGrace('${esc(s.farm_key)}')" class="px-3 py-2 rounded-[4px] bg-jakkals-orange/15 border border-jakkals-orange/50 text-jakkals-orange font-bold text-[11px] uppercase hover:bg-jakkals-orange hover:text-stilsein-dark transition-colors">
+                  <button type="button" data-key="${esc(s.farm_key)}" onclick="extendGrace(this.dataset.key)" class="px-3 py-2 rounded-[4px] bg-jakkals-orange/15 border border-jakkals-orange/50 text-jakkals-orange font-bold text-[11px] uppercase hover:bg-jakkals-orange hover:text-stilsein-dark transition-colors">
                     +7d Grace
                   </button>
-                ` : ""}
-                <button type="button" onclick='openManageSubModal(${JSON.stringify(s)})' class="px-3 py-2 rounded-[4px] bg-stilsein-dark border border-white/15 text-stilsein-blue font-bold text-[11px] uppercase hover:border-stilsein-blue transition-colors">
+                `
+                    : ""
+                }
+                <button type="button" data-key="${esc(s.farm_key)}" onclick="openManageSubModal(this.dataset.key)" class="px-3 py-2 rounded-[4px] bg-stilsein-dark border border-white/15 text-stilsein-blue font-bold text-[11px] uppercase hover:border-stilsein-blue transition-colors">
                   Manage
                 </button>
               </div>
             </div>`;
-        }).join("");
+          })
+          .join("");
       }
 
       function renderPayouts() {
@@ -596,17 +962,29 @@
           if (p.status !== "PENDING") continue;
           const k = p.installer_email.toLowerCase();
           if (!pendingByInst[k]) {
-            pendingByInst[k] = { email: p.installer_email, company: p.installer_company || p.installer_email, total: 0, count: 0 };
+            pendingByInst[k] = {
+              email: p.installer_email,
+              company: p.installer_company || p.installer_email,
+              total: 0,
+              count: 0,
+            };
           }
           pendingByInst[k].total += Number(p.payout_zar || 0);
           pendingByInst[k].count++;
         }
 
         const sumEl = document.getElementById("payouts-summary");
+        payoutGroupByKey = {};
         const groups = Object.values(pendingByInst);
-        sumEl.innerHTML = groups.length === 0
-          ? `<div class="text-xs text-gray-400">No pending installer commissions right now.</div>`
-          : groups.map((g) => `
+        groups.forEach((g) => {
+          payoutGroupByKey[g.email] = g;
+        });
+        sumEl.innerHTML =
+          groups.length === 0
+            ? `<div class="text-xs text-gray-400">No pending installer commissions right now.</div>`
+            : groups
+                .map(
+                  (g) => `
               <div class="stilsein-well p-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <div class="text-sm font-bold text-white">${esc(g.company)}</div>
@@ -614,17 +992,22 @@
                 </div>
                 <div class="flex items-center gap-3">
                   <div class="text-lg font-black text-jakkals-orange">R${g.total.toFixed(2)}</div>
-                  <button type="button" onclick="markInstallerPaid('${esc(g.email)}', '${esc(g.company)}')" class="px-3.5 py-2 rounded-[4px] bg-emerald-500 text-stilsein-dark font-black text-[11px] uppercase tracking-wider hover:bg-emerald-400">
+                  <button type="button" data-email="${esc(g.email)}" onclick="markInstallerPaid(this.dataset.email)" class="px-3.5 py-2 rounded-[4px] bg-emerald-500 text-stilsein-dark font-black text-[11px] uppercase tracking-wider hover:bg-emerald-400">
                     Mark All Paid
                   </button>
                 </div>
               </div>
-            `).join("");
+            `,
+                )
+                .join("");
 
         const tb = document.getElementById("payouts-table-body");
-        tb.innerHTML = payouts.length === 0
-          ? `<tr><td colspan="8" class="py-6 text-center text-gray-400">No commission records yet.</td></tr>`
-          : payouts.map((p) => `
+        tb.innerHTML =
+          payouts.length === 0
+            ? `<tr><td colspan="8" class="py-6 text-center text-gray-400">No commission records yet.</td></tr>`
+            : payouts
+                .map(
+                  (p) => `
               <tr class="border-b border-white/10">
                 <td class="py-2.5 pr-3 font-mono">${esc(p.payout_month)}</td>
                 <td class="py-2.5 pr-3">${esc(p.installer_company || p.installer_email)}</td>
@@ -636,26 +1019,33 @@
                   <span class="px-2 py-0.5 rounded text-[10px] font-bold ${p.status === "PAID" ? "bg-emerald-500/20 text-emerald-300" : "bg-amber-500/20 text-amber-300"}">${esc(p.status)}</span>
                 </td>
                 <td class="py-2.5 text-right">
-                  ${p.status === "PENDING" ? `<button type="button" onclick="markSinglePayoutPaid('${esc(p.id)}')" class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[10px] font-bold uppercase hover:bg-emerald-500 hover:text-stilsein-dark">Mark Paid</button>` : `<span class="text-[10px] font-mono text-gray-400">${esc(p.payout_reference || "")}</span>`}
+                  ${p.status === "PENDING" ? `<button type="button" data-id="${esc(p.id)}" onclick="markSinglePayoutPaid(this.dataset.id)" class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[10px] font-bold uppercase hover:bg-emerald-500 hover:text-stilsein-dark">Mark Paid</button>` : `<span class="text-[10px] font-mono text-gray-400">${esc(p.payout_reference || "")}</span>`}
                 </td>
               </tr>
-            `).join("");
+            `,
+                )
+                .join("");
       }
 
       function renderDeletedFarms() {
         const list = overviewData?.hibernated_farms || [];
+        hibByKey = {};
+        list.forEach((h) => {
+          hibByKey[h.farm_key] = h;
+        });
         const el = document.getElementById("deleted-list");
         if (!list.length) {
           el.innerHTML = `<div class="stilsein-panel p-8 text-center text-xs text-gray-400">No hibernated / deleted farms awaiting 30-day purge.</div>`;
           return;
         }
-        el.innerHTML = list.map((h) => {
-          const badge = h.is_purge_due
-            ? `<span class="px-3 py-1 rounded bg-red-600 text-white text-[11px] font-black uppercase tracking-wider purge-pulse">🔴 PURGE DUE NOW — 30 DAYS ELAPSED</span>`
-            : (h.days_remaining <= 5
+        el.innerHTML = list
+          .map((h) => {
+            const badge = h.is_purge_due
+              ? `<span class="px-3 py-1 rounded bg-red-600 text-white text-[11px] font-black uppercase tracking-wider purge-pulse">🔴 PURGE DUE NOW — 30 DAYS ELAPSED</span>`
+              : h.days_remaining <= 5
                 ? `<span class="px-2.5 py-0.5 rounded bg-jakkals-orange/25 border border-jakkals-orange text-jakkals-orange text-[10px] font-bold uppercase">⚠️ ${h.days_remaining} DAY(S) LEFT</span>`
-                : `<span class="px-2.5 py-0.5 rounded bg-stilsein-blue/20 border border-stilsein-blue/50 text-stilsein-blue text-[10px] font-bold uppercase">⏳ ${h.days_remaining} DAYS REMAINING</span>`);
-          return `
+                : `<span class="px-2.5 py-0.5 rounded bg-stilsein-blue/20 border border-stilsein-blue/50 text-stilsein-blue text-[10px] font-bold uppercase">⏳ ${h.days_remaining} DAYS REMAINING</span>`;
+            return `
             <div class="stilsein-panel ${h.is_purge_due ? "border-red-500 bg-red-950/20" : ""} p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div class="space-y-1.5">
                 <div class="flex flex-wrap items-center gap-2.5">
@@ -670,23 +1060,27 @@
                 </div>
               </div>
               <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="reactivateFarm('${esc(h.farm_key)}', '${esc(h.name)}')" class="px-3.5 py-2 rounded-[4px] bg-stilsein-blue/15 border border-stilsein-blue/50 text-stilsein-blue font-bold text-[11px] uppercase hover:bg-stilsein-blue hover:text-stilsein-dark transition-colors">
+                <button type="button" data-key="${esc(h.farm_key)}" onclick="openReactivateModal(this.dataset.key)" class="px-3.5 py-2 rounded-[4px] bg-stilsein-blue/15 border border-stilsein-blue/50 text-stilsein-blue font-bold text-[11px] uppercase hover:bg-stilsein-blue hover:text-stilsein-dark transition-colors">
                   Reactivate
                 </button>
-                <button type="button" onclick="openPurgeConfirmModal('${esc(h.farm_key)}', '${esc(h.name)}')" class="px-3.5 py-2 rounded-[4px] bg-red-600 text-white font-black text-[11px] uppercase tracking-wider hover:bg-red-500 transition-colors">
+                <button type="button" data-key="${esc(h.farm_key)}" onclick="openPurgeConfirmModal(this.dataset.key)" class="px-3.5 py-2 rounded-[4px] bg-red-600 text-white font-black text-[11px] uppercase tracking-wider hover:bg-red-500 transition-colors">
                   Permanently Purge
                 </button>
               </div>
             </div>`;
-        }).join("");
+          })
+          .join("");
       }
 
       function renderInvoices() {
         const invs = overviewData?.invoices || [];
         const tb = document.getElementById("invoices-table-body");
-        tb.innerHTML = invs.length === 0
-          ? `<tr><td colspan="6" class="py-6 text-center text-gray-400">No EFT payments reconciled yet.</td></tr>`
-          : invs.map((i) => `
+        tb.innerHTML =
+          invs.length === 0
+            ? `<tr><td colspan="6" class="py-6 text-center text-gray-400">No EFT payments reconciled yet.</td></tr>`
+            : invs
+                .map(
+                  (i) => `
               <tr class="border-b border-white/10">
                 <td class="py-2.5 pr-3 font-mono text-stilsein-blue">${esc(i.invoice_number)}</td>
                 <td class="py-2.5 pr-3 font-semibold text-white">${esc(i.farm_name_snapshot || i.farm_key)}</td>
@@ -695,7 +1089,9 @@
                 <td class="py-2.5 pr-3">${i.months_covered || 1}m</td>
                 <td class="py-2.5 pr-3 text-gray-400">${esc((i.paid_at || "").substring(0, 10))}</td>
               </tr>
-            `).join("");
+            `,
+                )
+                .join("");
       }
 
       function openActionModal(title, html) {
@@ -712,17 +1108,35 @@
         m.classList.remove("flex");
       }
 
-      function openReconcileModal(s) {
+      function openReconcileModal(farmKey) {
+        const s = subByKey[farmKey];
+        if (!s) return;
+        const isOverdue =
+          (s.days_overdue || 0) > 0 ||
+          (s.next_due_date && s.next_due_date < overviewData?.today_sast);
         openActionModal(
           `RECONCILE EFT — ${s.name}`,
-          `<form onsubmit="submitReconcileEft(event, '${esc(s.farm_key)}')" class="space-y-3">
+          `<form data-key="${esc(s.farm_key)}" onsubmit="submitReconcileEft(event, this.dataset.key)" class="space-y-3">
             <div class="stilsein-well p-3 text-gray-300">Ref: <code class="text-jakkals-orange font-bold">${esc(s.billing_reference)}</code> • Current Due: <strong>${esc(s.next_due_date)}</strong></div>
             <div><label class="block text-[10px] font-mono text-gray-400 mb-1">AMOUNT RECEIVED (ZAR)</label><input id="rec-amt" type="number" step="0.01" value="${Number(s.mrr_zar || 399).toFixed(2)}" required class="w-full stilsein-well p-2.5 text-white font-mono" /></div>
             <div><label class="block text-[10px] font-mono text-gray-400 mb-1">MONTHS COVERED</label><select id="rec-months" class="w-full stilsein-well p-2.5 text-white"><option value="1">1 Month</option><option value="3">3 Months</option><option value="6">6 Months</option><option value="12">12 Months</option></select></div>
+            ${
+              isOverdue
+                ? `
+              <label class="flex items-start gap-2.5 stilsein-well p-3 cursor-pointer border border-jakkals-orange/40">
+                <input id="rec-reset-cycle" type="checkbox" class="w-4 h-4 mt-0.5 accent-orange-400" />
+                <span class="text-[11px] text-jakkals-orange leading-snug">
+                  <strong>Reset cycle to 1st of next month (forgive prior arrears)</strong><br>
+                  <span class="text-gray-400">Unchecked advances strictly from ${esc(s.next_due_date)} to preserve missed months.</span>
+                </span>
+              </label>
+            `
+                : `<input id="rec-reset-cycle" type="checkbox" class="hidden" />`
+            }
             <div><label class="block text-[10px] font-mono text-gray-400 mb-1">BANK STATEMENT REFERENCE</label><input id="rec-ref" type="text" value="${esc(s.billing_reference)}" class="w-full stilsein-well p-2.5 text-white font-mono" /></div>
             <div><label class="block text-[10px] font-mono text-gray-400 mb-1">NOTES (OPTIONAL)</label><input id="rec-notes" type="text" class="w-full stilsein-well p-2.5 text-white" /></div>
-            <button id="rec-submit" type="submit" class="w-full py-3 bg-emerald-500 text-stilsein-dark font-black uppercase rounded-[4px] hover:bg-emerald-400">CONFIRM EFT &amp; ADVANCE +1 MONTH</button>
-          </form>`
+            <button id="rec-submit" type="submit" class="w-full py-3 bg-emerald-500 text-stilsein-dark font-black uppercase rounded-[4px] hover:bg-emerald-400">CONFIRM EFT &amp; RECONCILE</button>
+          </form>`,
         );
       }
 
@@ -732,36 +1146,58 @@
         btn.disabled = true;
         btn.innerText = "RECONCILING...";
         try {
+          const resetChk = document.getElementById("rec-reset-cycle");
           const res = await apiFetch("/api/cfo/reconcile_eft", {
             method: "POST",
             body: JSON.stringify({
               farm_key: farmKey,
               amount_zar: Number(document.getElementById("rec-amt").value),
-              months_covered: Number(document.getElementById("rec-months").value),
+              months_covered: Number(
+                document.getElementById("rec-months").value,
+              ),
+              reset_cycle: Boolean(resetChk && resetChk.checked),
               bank_reference: document.getElementById("rec-ref").value.trim(),
               notes: document.getElementById("rec-notes").value.trim(),
             }),
           });
-          if (!res.ok) throw new Error(await res.text());
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || "Reconciliation failed");
           closeActionModal();
           await loadOverview();
+          showCfoToast(
+            `Reconciled ${data.invoice_number} • Next due ${data.next_due_date} (${data.new_status || "ACTIVE"})`,
+          );
         } catch (err) {
-          alert("Error reconciling EFT: " + err.message);
+          showCfoToast("Error reconciling EFT: " + err.message, true);
           btn.disabled = false;
-          btn.innerText = "CONFIRM EFT & ADVANCE +1 MONTH";
+          btn.innerText = "CONFIRM EFT & RECONCILE";
         }
       }
 
       async function extendGrace(farmKey) {
         if (!confirm(`Grant +7 days grace period to ${farmKey}?`)) return;
-        await apiFetch("/api/cfo/extend_grace", { method: "POST", body: JSON.stringify({ farm_key: farmKey, days: 7 }) });
-        await loadOverview();
+        try {
+          const res = await apiFetch("/api/cfo/extend_grace", {
+            method: "POST",
+            body: JSON.stringify({ farm_key: farmKey, days: 7 }),
+          });
+          const d = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(d.error || "Failed to extend grace");
+          await loadOverview();
+          showCfoToast(
+            `Grace extended for ${farmKey} until ${d.grace_until_date}`,
+          );
+        } catch (err) {
+          showCfoToast("Grace update error: " + err.message, true);
+        }
       }
 
-      function openManageSubModal(s) {
+      function openManageSubModal(farmKey) {
+        const s = subByKey[farmKey];
+        if (!s) return;
         openActionModal(
           `MANAGE — ${s.name}`,
-          `<form onsubmit="submitManageSub(event, '${esc(s.farm_key)}')" class="space-y-3">
+          `<form data-key="${esc(s.farm_key)}" onsubmit="submitManageSub(event, this.dataset.key)" class="space-y-3">
             <label class="flex items-center gap-2.5 stilsein-well p-3 cursor-pointer">
               <input id="mng-exempt" type="checkbox" ${s.is_exempt ? "checked" : ""} class="w-4 h-4 accent-orange-400" />
               <span class="font-bold text-white">Exempt / Tester Farm (Never charge or suspend)</span>
@@ -770,74 +1206,168 @@
             <div><label class="block text-[10px] font-mono text-gray-400 mb-1">CUSTOM MRR OVERRIDE (BLANK = AUTO R${Number(s.computed_mrr_zar).toFixed(0)})</label><input id="mng-override" type="number" step="0.01" value="${s.custom_mrr_override !== null ? s.custom_mrr_override : ""}" class="w-full stilsein-well p-2.5 text-white font-mono" /></div>
             <div><label class="block text-[10px] font-mono text-gray-400 mb-1">NEXT DUE DATE (YYYY-MM-DD)</label><input id="mng-due" type="date" value="${esc((s.next_due_date || "").substring(0, 10))}" class="w-full stilsein-well p-2.5 text-white font-mono" /></div>
             <button type="submit" class="w-full py-3 bg-stilsein-blue text-stilsein-dark font-black uppercase rounded-[4px] hover:bg-white">SAVE SUBSCRIPTION SETTINGS</button>
-          </form>`
+          </form>`,
         );
       }
 
       async function submitManageSub(e, farmKey) {
         e.preventDefault();
-        const ov = document.getElementById("mng-override").value.trim();
-        await apiFetch("/api/cfo/update_subscription", {
-          method: "POST",
-          body: JSON.stringify({
-            farm_key: farmKey,
-            is_exempt: document.getElementById("mng-exempt").checked,
-            exempt_reason: document.getElementById("mng-reason").value.trim(),
-            custom_mrr_override: ov === "" ? null : Number(ov),
-            next_due_date: document.getElementById("mng-due").value,
-          }),
-        });
-        closeActionModal();
-        await loadOverview();
+        try {
+          const ov = document.getElementById("mng-override").value.trim();
+          const res = await apiFetch("/api/cfo/update_subscription", {
+            method: "POST",
+            body: JSON.stringify({
+              farm_key: farmKey,
+              is_exempt: document.getElementById("mng-exempt").checked,
+              exempt_reason: document.getElementById("mng-reason").value.trim(),
+              custom_mrr_override: ov === "" ? null : Number(ov),
+              next_due_date: document.getElementById("mng-due").value,
+            }),
+          });
+          const d = await res.json().catch(() => ({}));
+          if (!res.ok)
+            throw new Error(d.error || "Failed to save subscription");
+          closeActionModal();
+          await loadOverview();
+          showCfoToast(`Subscription updated for ${farmKey}`);
+        } catch (err) {
+          showCfoToast("Save error: " + err.message, true);
+        }
       }
 
-      async function markInstallerPaid(email, company) {
-        const ref = prompt(`Enter EFT reference for paying ${company} (${email}):`, `VAR-${new Date().toISOString().substring(0, 7)}`);
+      async function markInstallerPaid(email) {
+        const g = payoutGroupByKey[email] || { email, company: email };
+        const ref = prompt(
+          `Enter EFT reference for paying ${g.company} (${email}):`,
+          `VAR-${new Date().toISOString().substring(0, 7)}`,
+        );
         if (ref === null) return;
-        await apiFetch("/api/cfo/mark_payout_paid", { method: "POST", body: JSON.stringify({ installer_email: email, payout_reference: ref }) });
-        await loadOverview();
+        try {
+          const res = await apiFetch("/api/cfo/mark_payout_paid", {
+            method: "POST",
+            body: JSON.stringify({
+              installer_email: email,
+              payout_reference: ref,
+            }),
+          });
+          const d = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(d.error || "Payout update failed");
+          await loadOverview();
+          showCfoToast(`Marked payouts PAID for ${g.company}`);
+        } catch (err) {
+          showCfoToast("Payout error: " + err.message, true);
+        }
       }
 
       async function markSinglePayoutPaid(id) {
-        const ref = prompt("Enter EFT reference:", `VAR-${new Date().toISOString().substring(0, 7)}`);
+        const ref = prompt(
+          "Enter EFT reference:",
+          `VAR-${new Date().toISOString().substring(0, 7)}`,
+        );
         if (ref === null) return;
-        await apiFetch("/api/cfo/mark_payout_paid", { method: "POST", body: JSON.stringify({ payout_id: id, payout_reference: ref }) });
-        await loadOverview();
+        try {
+          const res = await apiFetch("/api/cfo/mark_payout_paid", {
+            method: "POST",
+            body: JSON.stringify({ payout_id: id, payout_reference: ref }),
+          });
+          const d = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(d.error || "Payout update failed");
+          await loadOverview();
+          showCfoToast(`Payout marked PAID (${ref})`);
+        } catch (err) {
+          showCfoToast("Payout error: " + err.message, true);
+        }
       }
 
-      async function reactivateFarm(hibKey, name) {
-        if (!confirm(`Reactivate "${name}" (${hibKey}) with a fresh Farm Key and email the farmer?`)) return;
-        const res = await apiFetch("/api/cfo/reactivate_farm", { method: "POST", body: JSON.stringify({ farm_key: hibKey }) });
-        const d = await res.json();
-        alert(`Reactivated! New Farm Key: ${d.new_farm_key}`);
-        await loadOverview();
-      }
-
-      function openPurgeConfirmModal(hibKey, name) {
+      function openReactivateModal(hibKey) {
+        const h = hibByKey[hibKey];
+        if (!h) return;
         openActionModal(
-          `PERMANENT PURGE — ${name}`,
-          `<form onsubmit="submitPermanentPurge(event, '${esc(hibKey)}')" class="space-y-3">
+          `REACTIVATE — ${h.name}`,
+          `<form data-key="${esc(h.farm_key)}" onsubmit="submitReactivateFarm(event, this.dataset.key)" class="space-y-3">
+            <div class="stilsein-well p-3 text-gray-300 leading-relaxed">
+              Restoring <strong>${esc(h.name)}</strong> from <code>${esc(h.farm_key)}</code> generates a fresh Farm Key, restores all historical sensors/logs, and emails the farmer.
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono text-gray-400 mb-1">FIRST NEXT DUE DATE (20TH-CUTOFF DEFAULT)</label>
+              <input id="react-due" type="date" value="${defaultInitialDueYmd()}" required class="w-full stilsein-well p-2.5 text-white font-mono" />
+            </div>
+            <button id="react-submit" type="submit" class="w-full py-3 bg-stilsein-blue text-stilsein-dark font-black uppercase rounded-[4px] hover:bg-white">REACTIVATE &amp; EMAIL KEY</button>
+          </form>`,
+        );
+      }
+
+      async function submitReactivateFarm(e, hibKey) {
+        e.preventDefault();
+        const btn = document.getElementById("react-submit");
+        btn.disabled = true;
+        btn.innerText = "REACTIVATING...";
+        try {
+          const nextDue = document.getElementById("react-due").value;
+          const res = await apiFetch("/api/cfo/reactivate_farm", {
+            method: "POST",
+            body: JSON.stringify({ farm_key: hibKey, next_due_date: nextDue }),
+          });
+          const d = await res.json().catch(() => ({}));
+          if (!res.ok || !d.new_farm_key)
+            throw new Error(d.error || "Reactivation failed");
+          closeActionModal();
+          await loadOverview();
+          showCfoToast(
+            `Reactivated! New Key: ${d.new_farm_key} (Due: ${d.next_due_date})`,
+          );
+        } catch (err) {
+          showCfoToast("Reactivate error: " + err.message, true);
+          btn.disabled = false;
+          btn.innerText = "REACTIVATE & EMAIL KEY";
+        }
+      }
+
+      function openPurgeConfirmModal(hibKey) {
+        const h = hibByKey[hibKey];
+        if (!h) return;
+        openActionModal(
+          `PERMANENT PURGE — ${h.name}`,
+          `<form data-key="${esc(h.farm_key)}" onsubmit="submitPermanentPurge(event, this.dataset.key)" class="space-y-3">
             <div class="p-3 rounded bg-red-950/60 border border-red-500 text-red-200 leading-relaxed">
-              <strong>WARNING:</strong> This permanently deletes <strong>${esc(name)}</strong> (<code>${esc(hibKey)}</code>), all nodes, telemetry logs, and archive rows. This cannot be undone.
+              <strong>WARNING:</strong> This permanently deletes <strong>${esc(h.name)}</strong> (<code>${esc(h.farm_key)}</code>), all nodes, telemetry logs, and archive rows. This cannot be undone.
             </div>
             <div><label class="block text-[10px] font-mono text-gray-400 mb-1">TYPE "PURGE" TO CONFIRM</label><input id="purge-txt" type="text" required placeholder="PURGE" class="w-full stilsein-well p-2.5 text-white font-mono uppercase" /></div>
-            <button type="submit" class="w-full py-3 bg-red-600 text-white font-black uppercase rounded-[4px] hover:bg-red-500">EXECUTE PERMANENT PURGE</button>
-          </form>`
+            <button id="purge-submit" type="submit" class="w-full py-3 bg-red-600 text-white font-black uppercase rounded-[4px] hover:bg-red-500">EXECUTE PERMANENT PURGE</button>
+          </form>`,
         );
       }
 
       async function submitPermanentPurge(e, hibKey) {
         e.preventDefault();
-        if (document.getElementById("purge-txt").value.trim().toUpperCase() !== "PURGE") {
-          alert('Please type "PURGE" to confirm.');
+        if (
+          document.getElementById("purge-txt").value.trim().toUpperCase() !==
+          "PURGE"
+        ) {
+          showCfoToast('Please type "PURGE" to confirm.', true);
           return;
         }
-        await apiFetch("/api/cfo/purge_farm", {
-          method: "POST",
-          body: JSON.stringify({ farm_key: hibKey, confirm_purge: "PERMANENT_PURGE" }),
-        });
-        closeActionModal();
-        await loadOverview();
+        const btn = document.getElementById("purge-submit");
+        btn.disabled = true;
+        btn.innerText = "PURGING...";
+        try {
+          const res = await apiFetch("/api/cfo/purge_farm", {
+            method: "POST",
+            body: JSON.stringify({
+              farm_key: hibKey,
+              confirm_purge: "PERMANENT_PURGE",
+            }),
+          });
+          const d = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(d.error || "Purge failed");
+          closeActionModal();
+          await loadOverview();
+          showCfoToast(`Permanently purged ${hibKey}`);
+        } catch (err) {
+          showCfoToast("Purge error: " + err.message, true);
+          btn.disabled = false;
+          btn.innerText = "EXECUTE PERMANENT PURGE";
+        }
       }
 
       async function saveBankDetails(e) {
@@ -846,18 +1376,28 @@
         btn.disabled = true;
         btn.innerText = "SAVING...";
         try {
-          await apiFetch("/api/cfo/bank_details", {
+          const res = await apiFetch("/api/cfo/bank_details", {
             method: "POST",
             body: JSON.stringify({
               bank: document.getElementById("bank-name").value.trim(),
               account_name: document.getElementById("bank-holder").value.trim(),
               account_type: document.getElementById("bank-type").value.trim(),
-              account_number: document.getElementById("bank-number").value.trim(),
+              account_number: document
+                .getElementById("bank-number")
+                .value.trim(),
               branch_code: document.getElementById("bank-branch").value.trim(),
             }),
           });
+          const d = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(d.error || "Save failed");
           btn.innerText = "SAVED ✓";
-          setTimeout(() => { btn.innerText = "SAVE EFT BANK DETAILS"; }, 1800);
+          showCfoToast("EFT bank details updated.");
+          setTimeout(() => {
+            btn.innerText = "SAVE EFT BANK DETAILS";
+          }, 1800);
+        } catch (err) {
+          showCfoToast("Bank save error: " + err.message, true);
+          btn.innerText = "SAVE EFT BANK DETAILS";
         } finally {
           btn.disabled = false;
         }
