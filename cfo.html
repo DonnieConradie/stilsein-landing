@@ -626,6 +626,7 @@
       let hibByKey = {};
       let payoutGroupByKey = {};
       let toastTimer = null;
+      let activeReconcileIdemKey = "";
 
       function showCfoToast(msg, isError = false) {
         const el = document.getElementById("cfo-toast");
@@ -1103,6 +1104,7 @@
       }
 
       function closeActionModal() {
+        activeReconcileIdemKey = "";
         const m = document.getElementById("action-modal");
         m.classList.add("hidden");
         m.classList.remove("flex");
@@ -1111,6 +1113,10 @@
       function openReconcileModal(farmKey) {
         const s = subByKey[farmKey];
         if (!s) return;
+        activeReconcileIdemKey =
+          typeof crypto !== "undefined" && crypto.randomUUID
+            ? crypto.randomUUID()
+            : `idem-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
         const isOverdue =
           (s.days_overdue || 0) > 0 ||
           (s.next_due_date && s.next_due_date < overviewData?.today_sast);
@@ -1156,6 +1162,7 @@
                 document.getElementById("rec-months").value,
               ),
               reset_cycle: Boolean(resetChk && resetChk.checked),
+              idempotency_key: activeReconcileIdemKey,
               bank_reference: document.getElementById("rec-ref").value.trim(),
               notes: document.getElementById("rec-notes").value.trim(),
             }),
