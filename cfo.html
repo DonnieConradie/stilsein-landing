@@ -35,6 +35,11 @@
         src: url("assets/fonts/Garet-Bold.otf") format("opentype");
         font-weight: bold;
       }
+      html,
+      body {
+        overflow-x: clip;
+        max-width: 100%;
+      }
       body {
         font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       }
@@ -92,33 +97,42 @@
   >
     <!-- TOP NAV -->
     <nav
-      class="sticky top-0 z-40 bg-[#141920]/85 backdrop-blur-xl border-b border-stilsein-blue/25 h-[72px] flex items-center px-4 sm:px-6"
+      class="sticky top-0 z-40 bg-[#141920]/90 backdrop-blur-xl border-b border-stilsein-blue/25 min-h-[72px] py-2.5 sm:py-3 flex items-center px-3 sm:px-6 overflow-x-clip"
     >
       <div
-        class="max-w-7xl mx-auto w-full flex items-center justify-between gap-4"
+        class="max-w-7xl mx-auto w-full flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 min-w-0"
       >
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
           <img
             src="assets/images/wolf_white.png"
             alt="StilSein"
-            class="h-10 w-auto"
+            class="h-8 sm:h-10 w-auto shrink-0"
             onerror="this.classList.add('hidden')"
           />
-          <div>
-            <div class="text-white font-bold font-brand-title text-base">
+          <div class="min-w-0">
+            <div
+              class="text-white font-bold font-brand-title text-sm sm:text-base leading-tight tracking-[0.18em] sm:tracking-[0.3em] truncate"
+            >
               STIL<span class="text-stilsein-blue">SEIN</span>
-              <span class="text-jakkals-orange text-xs tracking-[0.2em] ml-1"
+              <span
+                class="text-jakkals-orange text-[11px] sm:text-xs tracking-[0.16em] sm:tracking-[0.2em] ml-1"
                 >CFO</span
               >
             </div>
             <div
-              class="text-[10px] font-mono text-stilsein-muted tracking-[0.2em] uppercase"
+              class="text-[9px] sm:text-[10px] font-mono text-stilsein-muted tracking-[0.08em] sm:tracking-[0.2em] uppercase leading-snug mt-0.5 truncate"
             >
-              MRR LEDGER • VAR PAYOUTS • 30D PURGE TRACKER
+              <span class="sm:hidden">MRR • PAYOUTS • PURGE</span>
+              <span class="hidden sm:inline"
+                >MRR LEDGER • VAR PAYOUTS • 30D PURGE TRACKER</span
+              >
             </div>
           </div>
         </div>
-        <div id="nav-actions" class="hidden items-center gap-3">
+        <div
+          id="nav-actions"
+          class="hidden flex-wrap items-center justify-end gap-1.5 sm:gap-3 w-full sm:w-auto shrink-0"
+        >
           <span
             id="last-updated-lbl"
             class="hidden md:inline text-[11px] font-mono text-gray-400"
@@ -127,21 +141,21 @@
             id="backup-meta-btn"
             type="button"
             onclick="triggerMetadataBackup()"
-            class="px-3 py-2 rounded-[4px] bg-stilsein-card border border-jakkals-orange/45 text-jakkals-orange hover:bg-jakkals-orange hover:text-stilsein-dark text-xs font-bold uppercase tracking-wider transition-colors"
+            class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-[4px] bg-stilsein-card border border-jakkals-orange/45 text-jakkals-orange hover:bg-jakkals-orange hover:text-stilsein-dark text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-colors whitespace-nowrap"
           >
             Backup Drive
           </button>
           <button
             type="button"
             onclick="loadOverview()"
-            class="px-3 py-2 rounded-[4px] bg-stilsein-card border border-stilsein-blue/35 text-stilsein-blue hover:bg-stilsein-blue hover:text-stilsein-dark text-xs font-bold uppercase tracking-wider transition-colors"
+            class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-[4px] bg-stilsein-card border border-stilsein-blue/35 text-stilsein-blue hover:bg-stilsein-blue hover:text-stilsein-dark text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-colors whitespace-nowrap"
           >
             Refresh
           </button>
           <button
             type="button"
             onclick="cfoLogout()"
-            class="px-3 py-2 rounded-[4px] bg-red-500/10 border border-red-400/40 text-red-400 hover:bg-red-500 hover:text-white text-xs font-bold uppercase tracking-wider transition-colors"
+            class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-[4px] bg-red-500/10 border border-red-400/40 text-red-400 hover:bg-red-500 hover:text-white text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-colors whitespace-nowrap"
           >
             Logout
           </button>
@@ -192,22 +206,25 @@
     <!-- DASHBOARD -->
     <main
       id="dashboard-view"
-      class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6"
+      class="hidden max-w-7xl w-full min-w-0 overflow-x-clip mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-5 sm:space-y-6"
     >
       <!-- PURGE DUE ALERT BANNER -->
       <div
         id="purge-alert-banner"
-        class="hidden stilsein-panel bg-red-950/50 border-red-500 p-4 purge-pulse flex flex-wrap items-center justify-between gap-3"
+        class="hidden stilsein-panel bg-red-950/50 border-red-500 p-4 purge-pulse flex flex-wrap items-center justify-between gap-3 min-w-0"
       >
-        <div class="flex items-center gap-3">
-          <span class="text-xl">🔴</span>
-          <div>
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="text-xl shrink-0">🔴</span>
+          <div class="min-w-0">
             <div
-              class="text-xs font-black text-red-300 uppercase tracking-widest font-octasquares"
+              class="text-xs font-black text-red-300 uppercase tracking-widest font-octasquares break-words"
             >
               30-DAY DELETION TIMER REACHED — PERMANENT PURGE DUE NOW
             </div>
-            <div id="purge-alert-sub" class="text-xs text-red-200 mt-0.5"></div>
+            <div
+              id="purge-alert-sub"
+              class="text-xs text-red-200 mt-0.5 break-words"
+            ></div>
           </div>
         </div>
         <button
@@ -220,7 +237,9 @@
       </div>
 
       <!-- KPI STRIP -->
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+      <div
+        class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-4 min-w-0"
+      >
         <div class="stilsein-panel p-4 border-t-2 border-t-stilsein-blue">
           <div
             class="text-[10px] font-octasquares text-stilsein-blue tracking-widest uppercase"
@@ -488,9 +507,11 @@
       <!-- TAB 4: INVOICES & FNB BANK DETAILS -->
       <section
         id="tab-invoices"
-        class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6"
+        class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 min-w-0"
       >
-        <div class="lg:col-span-4 stilsein-panel-orange p-6 h-fit">
+        <div
+          class="lg:col-span-4 min-w-0 stilsein-panel-orange p-5 sm:p-6 h-fit"
+        >
           <h2
             class="text-sm font-bold text-jakkals-orange font-octasquares tracking-widest uppercase mb-2"
           >
@@ -566,7 +587,9 @@
           </form>
         </div>
 
-        <div class="lg:col-span-8 stilsein-panel p-5 overflow-x-auto">
+        <div
+          class="lg:col-span-8 min-w-0 max-w-full stilsein-panel p-4 sm:p-5 overflow-x-auto"
+        >
           <h2
             class="text-sm font-bold text-stilsein-blue font-octasquares tracking-widest uppercase mb-4"
           >
@@ -637,7 +660,7 @@
     <!-- TOAST FEEDBACK BANNER -->
     <div
       id="cfo-toast"
-      class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-[6px] border text-xs font-bold shadow-2xl"
+      class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-50 hidden sm:max-w-sm px-4 py-3 rounded-[6px] border text-xs font-bold shadow-2xl break-words"
     ></div>
 
     <!-- ACTION MODAL (Reconcile EFT / Manage Subscription / Purge Confirm) -->
@@ -684,7 +707,7 @@
       function showCfoToast(msg, isError = false) {
         const el = document.getElementById("cfo-toast");
         el.innerText = msg;
-        el.className = `fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3 rounded-[6px] border text-xs font-bold shadow-2xl ${
+        el.className = `fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-50 sm:max-w-sm px-4 py-3 rounded-[6px] border text-xs font-bold shadow-2xl break-words ${
           isError
             ? "bg-red-950/95 border-red-400 text-red-200"
             : "bg-stilsein-card border-emerald-400 text-emerald-200"
@@ -971,23 +994,23 @@
           .map((s) => {
             const varBadge =
               s.installer_email && s.commission_rate > 0
-                ? `<span class="px-2 py-0.5 rounded bg-jakkals-orange/15 border border-jakkals-orange/40 text-jakkals-orange text-[10px] font-mono">VAR ${Math.round(s.commission_rate * 100)}%: ${esc(s.installer_company || s.installer_email)}</span>`
+                ? `<span class="px-2 py-0.5 rounded bg-jakkals-orange/15 border border-jakkals-orange/40 text-jakkals-orange text-[10px] font-mono max-w-full break-words">VAR ${Math.round(s.commission_rate * 100)}%: ${esc(s.installer_company || s.installer_email)}</span>`
                 : "";
             return `
-            <div class="stilsein-panel p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-              <div class="space-y-1.5">
+            <div class="stilsein-panel p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 min-w-0">
+              <div class="space-y-1.5 min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-sm font-bold text-white font-garet">${esc(s.name)}</span>
-                  <code class="text-[11px] px-2 py-0.5 rounded bg-black/40 text-stilsein-blue border border-white/10">${esc(s.farm_key)}</code>
+                  <span class="text-sm font-bold text-white font-garet break-words">${esc(s.name)}</span>
+                  <code class="text-[11px] px-2 py-0.5 rounded bg-black/40 text-stilsein-blue border border-white/10 break-all">${esc(s.farm_key)}</code>
                   ${statusBadge(s)}
                   ${varBadge}
                 </div>
-                <div class="text-xs text-stilsein-muted flex flex-wrap gap-x-4 gap-y-1">
+                <div class="text-xs text-stilsein-muted flex flex-wrap gap-x-4 gap-y-1 min-w-0">
                   <span>Farmer: <strong class="text-white">${esc(s.farmer_name || "-")}</strong></span>
-                  <span>Ref: <code class="text-jakkals-orange font-bold">${esc(s.billing_reference)}</code></span>
+                  <span>Ref: <code class="text-jakkals-orange font-bold break-all">${esc(s.billing_reference)}</code></span>
                   <span>Nodes: <strong class="text-white">${s.node_count}</strong></span>
                   <span>Next Due: <strong class="text-white">${esc(s.next_due_date || "-")}</strong></span>
-                  ${s.client_email ? `<a href="mailto:${esc(s.client_email)}" class="text-stilsein-blue underline">${esc(s.client_email)}</a>` : ""}
+                  ${s.client_email ? `<a href="mailto:${esc(s.client_email)}" class="text-stilsein-blue underline break-all">${esc(s.client_email)}</a>` : ""}
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-2.5">
@@ -1046,10 +1069,10 @@
             : groups
                 .map(
                   (g) => `
-              <div class="stilsein-well p-4 flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <div class="text-sm font-bold text-white">${esc(g.company)}</div>
-                  <div class="text-xs text-gray-400">${esc(g.email)} • ${g.count} pending invoice(s)</div>
+              <div class="stilsein-well p-4 flex flex-wrap items-center justify-between gap-3 min-w-0">
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-white break-words">${esc(g.company)}</div>
+                  <div class="text-xs text-gray-400 break-all">${esc(g.email)} • ${g.count} pending invoice(s)</div>
                 </div>
                 <div class="flex items-center gap-3">
                   <div class="text-lg font-black text-jakkals-orange">R${g.total.toFixed(2)}</div>
@@ -1107,16 +1130,16 @@
                 ? `<span class="px-2.5 py-0.5 rounded bg-jakkals-orange/25 border border-jakkals-orange text-jakkals-orange text-[10px] font-bold uppercase">⚠️ ${h.days_remaining} DAY(S) LEFT</span>`
                 : `<span class="px-2.5 py-0.5 rounded bg-stilsein-blue/20 border border-stilsein-blue/50 text-stilsein-blue text-[10px] font-bold uppercase">⏳ ${h.days_remaining} DAYS REMAINING</span>`;
             return `
-            <div class="stilsein-panel ${h.is_purge_due ? "border-red-500 bg-red-950/20" : ""} p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-              <div class="space-y-1.5">
+            <div class="stilsein-panel ${h.is_purge_due ? "border-red-500 bg-red-950/20" : ""} p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 min-w-0">
+              <div class="space-y-1.5 min-w-0">
                 <div class="flex flex-wrap items-center gap-2.5">
-                  <span class="text-sm font-bold text-white font-garet">${esc(h.name)}</span>
+                  <span class="text-sm font-bold text-white font-garet break-words">${esc(h.name)}</span>
                   ${badge}
                 </div>
-                <div class="text-xs text-stilsein-muted flex flex-wrap gap-x-4 gap-y-1">
-                  <span>Hibernated Key: <code class="text-jakkals-orange">${esc(h.farm_key)}</code></span>
-                  <span>Old Key: <code class="text-gray-300">${esc(h.original_farm_key)}</code></span>
-                  <span>Farmer: <strong class="text-white">${esc(h.farmer_name || "-")}</strong> (${esc(h.client_email || "-")})</span>
+                <div class="text-xs text-stilsein-muted flex flex-wrap gap-x-4 gap-y-1 min-w-0">
+                  <span>Hibernated Key: <code class="text-jakkals-orange break-all">${esc(h.farm_key)}</code></span>
+                  <span>Old Key: <code class="text-gray-300 break-all">${esc(h.original_farm_key)}</code></span>
+                  <span class="break-all">Farmer: <strong class="text-white">${esc(h.farmer_name || "-")}</strong> (${esc(h.client_email || "-")})</span>
                   <span>Purge Date: <strong class="text-white">${esc((h.purge_due_at || "").substring(0, 10))}</strong></span>
                 </div>
               </div>
