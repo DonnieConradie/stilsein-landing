@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth scroll-pt-24">
+<html lang="en" class="scroll-smooth scroll-pt-32">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +8,7 @@
 
     <meta
       name="description"
-      content="Complete bilingual user manual for the StilSein & WeerWolf App: Farm Builder, 3x3 Omni-Dashboard, WeerWolf Rain, DrukWolf Pipes, WaterWolf Dams, Satellite Radar, 15x HD Charts, Jakkals AI, Archive, and PDF Exports."
+      content="Complete bilingual user manual for the StilSein App: Farm Builder, 3x3 Omni-Dashboard, WeerWolf Rain, DrukWolf Pipes and Eskom Ruraflex, WaterWolf Dams and JoJo Tanks, Satellite Radar, Vyf Ster Agronomic Index, 15x HD Charts, Jakkals AI, Bakkie Sync, 9-Tab Archive, Vector PDFs, and Wolf Cave."
     />
     <link rel="canonical" href="https://www.stilsein.co.za/handleiding.html" />
 
@@ -27,7 +27,6 @@
       })();
     </script>
 
-    <!-- TAILWIND CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -81,7 +80,6 @@
         background-blend-mode: overlay;
       }
 
-      /* Bespoke Industrial Container (Matches index.html, vennote.html & Flutter App) */
       .glass-card {
         background-color: rgba(35, 43, 56, 0.84);
         -webkit-backdrop-filter: blur(12px);
@@ -113,15 +111,27 @@
 
       .font-brand-title {
         font-family: "TTOctasquares", sans-serif;
-        font-size: 20.2px;
-        letter-spacing: 0.372em;
+        font-size: 18px;
+        letter-spacing: 0.3em;
         line-height: 1;
+      }
+      @media (min-width: 640px) {
+        .font-brand-title {
+          font-size: 20.2px;
+          letter-spacing: 0.372em;
+        }
       }
       .font-brand-subtitle {
         font-family: "Roboto", sans-serif;
-        font-size: 11.7px;
-        letter-spacing: 0.418em;
+        font-size: 9.5px;
+        letter-spacing: 0.3em;
         text-transform: uppercase;
+      }
+      @media (min-width: 640px) {
+        .font-brand-subtitle {
+          font-size: 11.7px;
+          letter-spacing: 0.418em;
+        }
       }
       .font-garet {
         font-family: "Garet", sans-serif;
@@ -130,7 +140,38 @@
         font-family: "TTOctasquares", sans-serif;
       }
 
-      /* Smooth Accordion Engine */
+      /* Custom StilSein Search Highlight (replaces generic blue mark) */
+      mark.stilsein-hl {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 158, 74, 0.28) 0%,
+          rgba(145, 172, 200, 0.18) 100%
+        );
+        color: #fff8eb;
+        font-weight: 800;
+        padding: 0.04rem 0.32rem;
+        margin: 0 0.05rem;
+        border-radius: 0.32rem;
+        border: 1px solid rgba(255, 158, 74, 0.72);
+        border-bottom: 2px solid #ff9e4a;
+        box-shadow:
+          0 0 10px rgba(255, 158, 74, 0.28),
+          inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+      }
+
+      /* Inline code pill polish */
+      .manual-chapter-card code {
+        background-color: rgba(26, 31, 38, 0.9);
+        border: 1px solid rgba(145, 172, 200, 0.28);
+        color: #91acc8;
+        padding: 0.06rem 0.32rem;
+        border-radius: 0.32rem;
+        font-size: 0.85em;
+        word-break: break-word;
+      }
+
       .accordion-content {
         display: grid;
         grid-template-rows: 0fr;
@@ -167,7 +208,6 @@
   <body
     class="bg-stilsein-dark text-stilsein-text bg-texture-main relative overflow-x-hidden w-full transition-opacity duration-300"
   >
-    <!-- SUBTLE VIGNETTE & AMBIENT GLOWS -->
     <div
       class="fixed inset-0 pointer-events-none shadow-[inset_0_0_160px_rgba(0,0,0,0.86)] z-[2]"
     ></div>
@@ -178,42 +218,39 @@
       class="fixed bottom-1/4 right-1/4 w-96 h-96 bg-jakkals-orange/10 rounded-full blur-3xl z-[1] pointer-events-none"
     ></div>
 
-    <!-- INTERACTIVE STILSEIN WATER PARTICLE CANVAS -->
     <canvas
       id="stilsein-particle-canvas"
       class="fixed inset-0 w-full h-full pointer-events-none z-[5]"
       aria-hidden="true"
     ></canvas>
 
-    <!-- 1. MAIN NAVIGATION BAR -->
     <nav
       class="fixed top-0 w-full z-50 glass-nav topbar-texture border-b border-stilsein-blue/25 h-[80px] flex items-center"
     >
       <div
-        class="max-w-7xl mx-auto w-full px-6 flex justify-between items-center"
+        class="max-w-7xl mx-auto w-full px-4 sm:px-6 flex justify-between items-center gap-2"
       >
         <a
           href="index.html"
-          class="flex items-center space-x-4 cursor-pointer group"
+          class="flex items-center space-x-3 sm:space-x-4 cursor-pointer group min-w-0"
         >
           <img
             src="assets/images/wolf_white.png"
             alt="StilSein Logo"
-            class="h-12 w-auto object-contain transition-transform group-hover:scale-105"
+            class="h-10 sm:h-12 w-auto object-contain transition-transform group-hover:scale-105 shrink-0"
             onerror="this.classList.add('hidden')"
           />
-          <div class="flex flex-col justify-center mt-1">
+          <div class="flex flex-col justify-center mt-0.5 min-w-0">
             <span class="text-white font-bold font-brand-title"
               >STIL<span class="text-stilsein-blue">SEIN</span></span
             >
             <span
-              class="text-stilsein-muted mt-[4px] font-bold font-brand-subtitle"
+              class="text-stilsein-muted mt-[4px] font-bold font-brand-subtitle truncate"
               >Data Sonder Grense</span
             >
           </div>
         </a>
 
-        <!-- Desktop Links -->
         <div
           class="hidden lg:flex items-center space-x-5 text-[10px] xl:text-[11px] font-bold tracking-[0.15em] text-stilsein-muted uppercase whitespace-nowrap"
         >
@@ -244,10 +281,22 @@
             >Partners</a
           >
           <a
+            href="ttn_gids.html"
+            class="hover:text-white transition-colors"
+            data-i18n="nav_ttn"
+            >TTN Guide</a
+          >
+          <a
             href="privacy.html"
             class="hover:text-white transition-colors"
             data-i18n="nav_privacy"
             >Privacy</a
+          >
+          <a
+            href="terms.html"
+            class="hover:text-white transition-colors"
+            data-i18n="nav_terms"
+            >Terms</a
           >
           <a
             href="https://wa.me/27718162636"
@@ -267,8 +316,9 @@
           </button>
         </div>
 
-        <!-- Mobile Controls -->
-        <div class="flex items-center space-x-3 lg:hidden">
+        <div
+          class="flex items-center space-x-2 sm:space-x-3 lg:hidden shrink-0"
+        >
           <button
             type="button"
             onclick="toggleManualLang()"
@@ -284,7 +334,7 @@
             title="Menu"
           >
             <svg
-              class="w-8 h-8"
+              class="w-7 h-7 sm:w-8 sm:h-8"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -301,7 +351,6 @@
       </div>
     </nav>
 
-    <!-- Mobile Dropdown Menu -->
     <div
       id="mobile-menu"
       class="fixed top-[80px] w-full z-40 glass-card panel-texture border-b border-stilsein-blue/20 flex flex-col items-center space-y-5 py-6 transform -translate-y-full opacity-0 pointer-events-none transition-all duration-300 ease-in-out lg:hidden"
@@ -319,10 +368,22 @@
         >Partners</a
       >
       <a
+        href="ttn_gids.html"
+        class="mobile-link text-xs font-bold tracking-[0.2em] text-stilsein-muted uppercase hover:text-white"
+        data-i18n="nav_ttn"
+        >TTN Guide</a
+      >
+      <a
         href="privacy.html"
         class="mobile-link text-xs font-bold tracking-[0.2em] text-stilsein-muted uppercase hover:text-white"
         data-i18n="nav_privacy"
         >Privacy</a
+      >
+      <a
+        href="terms.html"
+        class="mobile-link text-xs font-bold tracking-[0.2em] text-stilsein-muted uppercase hover:text-white"
+        data-i18n="nav_terms"
+        >Terms</a
       >
       <a
         href="https://wa.me/27718162636"
@@ -334,110 +395,137 @@
       >
     </div>
 
-    <!-- 2. LIVING SUB-PANEL TICKER -->
     <div
       id="sub-panel"
       class="fixed top-[80px] w-full z-40 glass-card panel-texture border-b border-stilsein-blue/15 transition-all duration-500 ease-in-out flex items-center justify-center min-h-[40px] py-2"
     >
       <div
         id="ticker-text"
-        class="fade-transition text-[10px] md:text-xs tracking-[0.18em] text-stilsein-muted uppercase font-bold text-center px-6 font-garet max-w-4xl leading-relaxed"
+        class="fade-transition text-[10px] md:text-xs tracking-[0.16em] text-stilsein-muted uppercase font-bold text-center px-4 sm:px-6 font-garet max-w-4xl leading-relaxed"
       >
-        WeerWolf App Manual • Complete Field &amp; Office Reference
+        StilSein App Manual • Complete Field and Office Reference
       </div>
     </div>
 
-    <!-- 3. HERO & SEARCH / QUICK JUMP BAR -->
     <section
-      class="pt-36 lg:pt-40 pb-10 px-6 relative z-10 w-full border-b border-white/5"
+      class="pt-36 lg:pt-40 pb-10 px-4 sm:px-6 relative z-10 w-full border-b border-white/5"
     >
       <div class="max-w-5xl mx-auto text-center">
         <div
           class="eyebrow-rail border-b-2 border-stilsein-blue/65 text-stilsein-blue mb-5"
           data-i18n="hero_badge"
         >
-          OFFICIAL PLATFORM DOCUMENTATION
+          OFFICIAL PLATFORM DOCUMENTATION • V1.1
         </div>
         <h1
-          class="text-4xl sm:text-5xl md:text-6xl font-black text-white mb-5 font-garet uppercase leading-tight"
+          class="text-3xl sm:text-5xl md:text-6xl font-black text-white mb-5 font-garet uppercase leading-tight"
           data-i18n="hero_title"
         >
           STILSEIN <span class="text-stilsein-blue">USER MANUAL</span>
         </h1>
         <p
-          class="text-stilsein-muted text-base md:text-lg max-w-3xl mx-auto leading-relaxed mb-8"
+          class="text-stilsein-muted text-sm sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed mb-8"
           data-i18n="hero_desc"
         >
-          Everything you need to run your farm from the WeerWolf Mobile App and
+          Everything you need to run your farm from the StilSein Mobile App and
           3-Pane Web Portal. From onboarding with your Farm Key and reading
-          physics gauges to 15x HD chart drill-downs, Jakkals AI, and PDF
+          physics gauges to Eskom Ruraflex pump tracking, the Vyf Ster agronomic
+          index, 15x HD drill-downs, Bakkie Sync, Jakkals AI, and vector PDF
           audits.
         </p>
 
-        <!-- SEARCH + EXPAND/COLLAPSE BAR -->
         <div
-          class="glass-card panel-texture p-4 rounded-2xl border border-stilsein-blue/30 max-w-3xl mx-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-6"
+          class="glass-card panel-texture p-3.5 sm:p-4 rounded-2xl border border-stilsein-blue/30 max-w-3xl mx-auto flex flex-col gap-3 mb-5"
         >
-          <div class="relative flex-1">
-            <svg
-              class="w-4 h-4 text-stilsein-blue absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-              ></path>
-            </svg>
-            <input
-              type="text"
-              id="manual-search"
-              oninput="filterManualChapters()"
-              placeholder="Search manual (e.g. snooze, JoJo, 15x zoom, Farm Key, PDF)..."
-              data-i18n-placeholder="search_ph"
-              class="w-full bg-stilsein-dark/80 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none focus:border-jakkals-orange transition-colors"
-            />
+          <div
+            class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3"
+          >
+            <div class="relative flex-1">
+              <svg
+                class="w-4 h-4 text-stilsein-blue absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                ></path>
+              </svg>
+              <input
+                type="text"
+                id="manual-search"
+                oninput="filterManualChapters()"
+                placeholder="Search manual (e.g. snooze, JoJo, Eskom, Vyf Ster, Bakkie Sync, delete)..."
+                data-i18n-placeholder="search_ph"
+                class="w-full bg-stilsein-dark/85 border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none focus:border-jakkals-orange transition-colors"
+              />
+              <button
+                id="search-clear-btn"
+                type="button"
+                onclick="clearManualSearch()"
+                aria-label="Clear search"
+                class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-md bg-white/5 hover:bg-jakkals-orange/20 text-stilsein-muted hover:text-jakkals-orange flex items-center justify-center text-xs font-bold transition-colors"
+              >
+                ✕
+              </button>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="setAllChapters(true)"
+                class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-stilsein-blue/15 border border-stilsein-blue/40 text-stilsein-blue hover:bg-stilsein-blue hover:text-stilsein-dark text-[11px] font-bold uppercase tracking-wider transition-colors"
+                data-i18n="btn_expand_all"
+              >
+                Expand All
+              </button>
+              <button
+                type="button"
+                onclick="setAllChapters(false)"
+                class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-stilsein-dark/85 border border-white/15 text-stilsein-muted hover:text-white text-[11px] font-bold uppercase tracking-wider transition-colors"
+                data-i18n="btn_collapse_all"
+              >
+                Collapse All
+              </button>
+            </div>
           </div>
-          <div class="flex items-center gap-2">
-            <button
-              type="button"
-              onclick="setAllChapters(true)"
-              class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-stilsein-blue/15 border border-stilsein-blue/40 text-stilsein-blue hover:bg-stilsein-blue hover:text-stilsein-dark text-[11px] font-bold uppercase tracking-wider transition-colors"
-              data-i18n="btn_expand_all"
+
+          <div
+            id="search-match-bar"
+            class="hidden items-center justify-between flex-wrap gap-2 px-3 py-1.5 rounded-lg bg-jakkals-orange/10 border border-jakkals-orange/35 text-[10px] sm:text-[11px] font-bold tracking-wider uppercase"
+          >
+            <span id="search-match-stats" class="text-jakkals-orange"></span>
+            <span class="text-stilsein-muted" data-i18n="search_hint_hl"
+              >Matching words highlighted in amber below</span
             >
-              Expand All
-            </button>
-            <button
-              type="button"
-              onclick="setAllChapters(false)"
-              class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-stilsein-dark/80 border border-white/15 text-stilsein-muted hover:text-white text-[11px] font-bold uppercase tracking-wider transition-colors"
-              data-i18n="btn_collapse_all"
-            >
-              Collapse All
-            </button>
           </div>
         </div>
 
-        <!-- QUICK CHAPTER JUMP RAIL -->
+        <p
+          id="manual-no-results"
+          class="hidden text-xs text-jakkals-orange font-bold tracking-wider uppercase mb-4"
+          data-i18n="no_results"
+        >
+          No matching chapters found. Try a shorter keyword or contact WhatsApp
+          Support.
+        </p>
+
         <div
           id="chapter-jump-pills"
-          class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-2 stilsein-scroll max-w-5xl mx-auto"
+          class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-2 stilsein-scroll max-w-5xl mx-auto px-1"
         ></div>
       </div>
     </section>
 
-    <!-- 4. THE 10-CHAPTER MANUAL ACCORDION ARMORY -->
-    <section class="py-14 pb-24 px-6 relative z-10 w-full">
+    <section class="py-12 sm:py-14 pb-24 px-4 sm:px-6 relative z-10 w-full">
       <div
         id="manual-chapters-container"
         class="max-w-5xl mx-auto space-y-5"
       ></div>
     </section>
 
-    <!-- LIGHTBOX MODAL FOR FULLSCREEN SCREENSHOTS (WITH SWIPE & ARROWS) -->
     <div
       id="gallery-lightbox"
       class="fixed inset-0 z-[110] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300"
@@ -503,12 +591,11 @@
       </div>
     </div>
 
-    <!-- FOOTER -->
     <footer
-      class="py-12 px-6 text-center border-t border-white/10 z-10 relative glass-card panel-texture w-full overflow-hidden"
+      class="py-12 px-4 sm:px-6 text-center border-t border-white/10 z-10 relative glass-card panel-texture w-full overflow-hidden"
     >
       <div
-        class="flex flex-wrap justify-center items-center gap-6 text-xs text-stilsein-muted tracking-widest uppercase mb-6"
+        class="flex flex-wrap justify-center items-center gap-5 sm:gap-6 text-xs text-stilsein-muted tracking-widest uppercase mb-6"
       >
         <a
           href="index.html"
@@ -523,20 +610,30 @@
           >Partners</a
         >
         <a
+          href="ttn_gids.html"
+          class="hover:text-white transition-colors"
+          data-i18n="nav_ttn"
+          >TTN Guide</a
+        >
+        <a
           href="privacy.html"
           class="hover:text-white transition-colors"
           data-i18n="nav_privacy"
           >Privacy</a
         >
+        <a
+          href="terms.html"
+          class="hover:text-white transition-colors"
+          data-i18n="nav_terms"
+          >Terms</a
+        >
       </div>
       <p class="text-xs text-jakkals-orange m-0" data-i18n="footer_copy">
-        &copy; 2026 StilSein Industries (Pty) Ltd. | Designed in South Africa.
+        &copy; 2026 StilSein Industries (Pty) Ltd. | CIPC: 2026/801527/07 |
+        Designed in South Africa.
       </p>
     </footer>
 
-    <!-- ========================================================== -->
-    <!-- SCRIPTS: 10-CHAPTER MANUAL DATA, LIGHTBOX, CANVAS          -->
-    <!-- ========================================================== -->
     <script>
       window.currentLang = localStorage.getItem("stilsein_lang") || "en";
 
@@ -544,55 +641,64 @@
         en: {
           nav_back: "Main Site",
           nav_partners: "Partners",
+          nav_ttn: "TTN Guide",
           nav_privacy: "Privacy",
+          nav_terms: "Terms",
           nav_support: "WhatsApp Support",
-          hero_badge: "OFFICIAL PLATFORM DOCUMENTATION",
+          hero_badge: "OFFICIAL PLATFORM DOCUMENTATION • V1.1",
           hero_title:
             "STILSEIN <span class='text-stilsein-blue'>USER MANUAL</span>",
           hero_desc:
-            "Everything you need to run your farm from the WeerWolf Mobile App and 3-Pane Web Portal. From onboarding with your Farm Key and reading physics gauges to 15x HD chart drill-downs, Jakkals AI, and PDF audits.",
+            "Everything you need to run your farm from the StilSein Mobile App and 3-Pane Web Portal. From onboarding with your Farm Key and reading physics gauges to Eskom Ruraflex pump tracking, the Vyf Ster agronomic index, 15x HD drill-downs, Bakkie Sync, Jakkals AI, and vector PDF audits.",
           search_ph:
-            "Search manual (e.g. snooze, JoJo, 15x zoom, Farm Key, PDF)...",
+            "Search manual (e.g. snooze, JoJo, Eskom, Vyf Ster, Bakkie Sync, delete)...",
+          search_hint_hl: "Matches highlighted in amber",
           btn_expand_all: "Expand All",
           btn_collapse_all: "Collapse All",
+          no_results:
+            "No matching chapters found. Try a shorter keyword or contact WhatsApp Support.",
           footer_copy:
-            "© 2026 StilSein Industries (Pty) Ltd. | Designed in South Africa.",
-          tap_zoom: "Tap screen to zoom • Swipe if multiple",
+            "© 2026 StilSein Industries (Pty) Ltd. | CIPC: 2026/801527/07 | Designed in South Africa.",
+          tap_zoom: "Tap screen to zoom",
         },
         af: {
           nav_back: "Hoofblad",
           nav_partners: "Vennote",
+          nav_ttn: "TTN Gids",
           nav_privacy: "Privaatheid",
+          nav_terms: "Voorwaardes",
           nav_support: "WhatsApp Hulp",
-          hero_badge: "AMPTELIKE PLATFORM DOKUMENTASIE",
+          hero_badge: "AMPTELIKE PLATFORM DOKUMENTASIE • V1.1",
           hero_title:
             "STILSEIN <span class='text-stilsein-blue'>GEBRUIKERSGIDS</span>",
           hero_desc:
-            "Alles wat jy nodig het om jou plaas vanaf die WeerWolf App en 3-Paneel Web Portaal te bestuur. Van intekening met jou Plaas Sleutel en lewendige meters tot 15x HD grafiek-boor, Jakkals KI en PDF-verslae.",
+            "Alles wat jy nodig het om jou plaas vanaf die StilSein App en 3-Paneel Web Portaal te bestuur. Van intekening met jou Plaas Sleutel en lewendige meters tot Eskom Ruraflex pomptyd, die Vyf Ster landbou-indeks, 15x HD grafiek-boor, Bakkie Sync, Jakkals KI en vektor PDF-verslae.",
           search_ph:
-            "Soek in gids (bv. sluimer, JoJo, 15x zoem, Plaas Sleutel, PDF)...",
+            "Soek in gids (bv. sluimer, JoJo, Eskom, Vyf Ster, Bakkie Sync, vee uit)...",
+          search_hint_hl: "Treffers in amber gemerk",
           btn_expand_all: "Maak Alles Oop",
           btn_collapse_all: "Vou Alles Toe",
+          no_results:
+            "Geen bypassende hoofstukke gevind nie. Probeer 'n korter sleutelwoord of kontak WhatsApp Hulp.",
           footer_copy:
-            "© 2026 StilSein Industries (Pty) Ltd. | Ontwerp in Suid-Afrika.",
+            "© 2026 StilSein Industries (Pty) Ltd. | CIPC: 2026/801527/07 | Ontwerp in Suid-Afrika.",
           tap_zoom: "Tik skerm om te vergroot",
         },
       };
 
       const tickerPhrases = {
         en: [
-          "WeerWolf App Manual • Complete Field & Office Reference",
-          "Tip: Use the search bar to jump straight to Snooze, JoJo Tanks, 15x Zoom, or PDFs",
-          "Need hands-on help? Message StilSein HQ on WhatsApp: 071 816 2636",
+          "StilSein App Manual • Complete Field and Office Reference",
+          "Tip: Search for Eskom, Vyf Ster, JoJo, Bakkie Sync, Sound, 15x Zoom, Snooze, or Delete Account",
+          "Need hands-on help? WhatsApp StilSein HQ: 071 816 2636 • admin@stilsein.co.za",
         ],
         af: [
-          "WeerWolf App Handleiding • Volledige Veld & Kantoor Gids",
-          "Wenk: Gebruik die soekbalk om dadelik na Sluimer, JoJo Tenks, 15x Zoem of PDFs te spring",
-          "Benodig jy hulp? WhatsApp StilSein HQ direk by 071 816 2636",
+          "StilSein App Handleiding • Volledige Veld en Kantoor Gids",
+          "Wenk: Soek vir Eskom, Vyf Ster, JoJo, Bakkie Sync, Klank, 15x Zoem, Sluimer of Rekening Uitwissing",
+          "Benodig jy hulp? WhatsApp StilSein HQ: 071 816 2636 • admin@stilsein.co.za",
         ],
       };
 
-      // 10 COMPLETE CHAPTERS MATCHING THE REAL FLUTTER + EDGE CODEBASE
       const MANUAL_CHAPTERS = [
         {
           id: "ch1",
@@ -600,45 +706,51 @@
           accent: "orange",
           short_en: "1. Login & Builder",
           short_af: "1. Inteken & Bouer",
-          title_en: "1. LOGIN, FARM KEY & 6-STEP FARM BUILDER",
-          title_af: "1. INTEKEN, PLAAS SLEUTEL & 6-STAP PLAAS-BOUER",
+          title_en: "1. LOGIN, FARM KEY AND 6-STEP FARM BUILDER",
+          title_af: "1. INTEKEN, PLAAS SLEUTEL EN 6-STAP PLAAS-BOUER",
           intro_en:
-            "Start here whether you already have an active Farm Key or want to design a brand-new farm layout inside the app.",
+            "Start here whether you already have an active Farm Key, want to explore the live demo farm, or want to blueprint a brand-new farm layout inside the app.",
           intro_af:
-            "Begin hier of jy reeds 'n aktiewe Plaas Sleutel het en of jy 'n nuwe plaas-uitleg direk in die app wil ontwerp.",
+            "Begin hier of jy reeds 'n aktiewe Plaas Sleutel het, eers die lewendige demo-plaas wil toets, of 'n nuwe plaas-uitleg direk in die app wil ontwerp.",
           blocks_en: [
             {
-              h: "Connecting with Your Farm Key",
+              h: "Connecting with Your Farm Key and Demo Access",
               items: [
-                "<strong>Unique Farm Key:</strong> Enter the key from your activation email (e.g. <code>RIVERDALE-4910</code>) and tap <strong>CONNECT</strong>. Want to test first? Enter <code>DEMO-1234</code> for a live demonstration farm.",
-                "<strong>One-Time Initial Sync:</strong> On your first login, the app downloads your lifetime telemetry, 7-day forecast, and archive into local Hive storage so future openings are instant, even offline in the bakkie.",
-                "<strong>Pending Farm Tracker:</strong> If you submitted a new blueprint, tap the pulsing <strong>FARM UNDER REVIEW</strong> button to watch your 4-stage progress bar (<code>SUBMITTED → PAID → PROVISIONED → RELEASED</code>), edit your draft, or unlock your Farm Key when activated.",
+                "<strong>Unique Farm Key:</strong> Enter the key from your activation email (for example <code>RIVERDALE-4910</code>) and tap <strong>CONNECT</strong>. Tap the <strong>?</strong> help button on the login card anytime to check where to find your key.",
+                "<strong>Try the Live Demo First:</strong> Enter <code>DEMO-1234</code> to inspect the protected Riverdale sandbox farm with rain, pipe, dam, forecast, archive, and Jakkals views.",
+                "<strong>Fast Initial Sync:</strong> On your first login, the app securely downloads your telemetry, 7-day forecast, and archive into local Hive storage (reusing live data fetched during login) so future launches are instant, even offline in the bakkie.",
+                "<strong>Pending Farm Tracker:</strong> After submitting a blueprint, tap the pulsing <strong>FARM UNDER REVIEW</strong> button to track the 4-stage progress bar (<code>SUBMITTED → PAID → PROVISIONED → RELEASED</code>). Before payment is confirmed you can <strong>EDIT LAYOUT</strong> (your partner Promo Code is safely preserved!) or <strong>CANCEL</strong>. Once payment is confirmed, the layout locks and shows a direct HQ call button.",
               ],
             },
             {
               h: "Building a New Farm (6 Steps)",
               items: [
-                "<strong>Steps 1 &amp; 2 (Meta &amp; Gateway Pin):</strong> Choose EN/AF, select your Farm Types (Sheep, Cattle, Citrus, Grain, etc.) and required sensors, then drop the Wolf Gateway pin on your farmhouse (satellite/street map or manual Lat/Lon).",
-                "<strong>Step 3 (3 Hardware Paths &amp; Promo Code):</strong> Choose <em>Already Own Hardware</em> (Software only), <em>Ship Parts (DIY)</em>, or <em>Book a Certified Local Installer</em> within 150km, or enter an installer's <strong>Promo Code</strong> (e.g. <code>ALLENSOLAR-VAR</code>) and tap <strong>UNLOCK</strong>.",
-                "<strong>Steps 4 &amp; 5 (Sandbox &amp; Hydraulic Links):</strong> Tap the satellite map to drop Rain, Pipe, or Dam/Tank pins. When using an installer, technical fields (DevEUI, LNS routing, interval) are padlocked as <code>[DELEGATED]</code> so you never have to worry about radio codes (tap any padlock icon to override). Finally, link which Pipe feeds which Dam.",
+                "<strong>Step 1 (Farm Details and Required Sensors):</strong> Choose EN or AF, enter your name, phone, and a valid email address (validated before continuing), pick your Farm Types (Sheep, Cattle, Citrus, Grain, Game, etc. This tailors Jakkals AI and Vyf Ster ratings), and select required sensors (Rain, Pipe, Dam).",
+                "<strong>Step 2 (Gateway Pin: Street Map and Satellite):</strong> Opens on <strong>Street Map</strong> by default so SA towns and rural roads are easy to find; open the top drawer to switch to Satellite or type manual Lat/Lon coordinates (GPS lookup syncs coordinates straight into the fields). <em>Tip:</em> Even if your LoRaWAN gateway sits on a distant mountain repeater, place this pin on your <strong>farmhouse or farm center</strong> so Open-Meteo weather and Jakkals topography line up with your farm.",
+                "<strong>Step 3 (Hardware Source and Partner Promo Code):</strong> Choose <em>Yes, I Have Hardware</em> (Software SaaS only) or <em>No, I Need an Installer</em> (matches certified partners in your region, or enter a partner's <strong>Promo Code</strong> such as <code>ALLENSOLAR-VAR</code> and tap <strong>UNLOCK</strong>). Your Promo Code stays safely locked in drafts and edits so partner commission is never lost. <em>Note:</em> Direct <strong>DIY Ship-the-Parts Kits</strong> are currently marked <strong>COMING SOON</strong> while supplier kits are finalized. Tap it to WhatsApp or email HQ for a custom kit order.",
+                "<strong>Steps 4 and 5 (Map Sandbox, Tank Type, LNS and Links):</strong> Tap the satellite map to drop Rain, Pipe, or Dam sensors. On Dams, pick <strong>OPEN DAM</strong> or <strong>CLOSED TANK (JoJo/Steel/Concrete)</strong> so evaporation physics stay accurate. Flush-rim ultrasonic mounts at <code>0.0m</code> full depth are fully supported. Choose <em>StilSein Managed TTN</em> or <em>Custom / Private LNS</em> (see <a href='ttn_gids.html' class='text-stilsein-blue underline'>TTN Guide</a>). Unique 16-character DevEUIs are checked live against active farms. With an installer, technical fields are padlocked as <code>[DELEGATED]</code> (tap any padlock to override) and you can add mounting landmark notes. In Step 5, link which Pipe feeds which Dam plus an optional general gate or access note.",
+                "<strong>Step 6 (Checkout and Retry):</strong> Submits directly to StilSein HQ (if signal drops, your draft stays safely saved with a <strong>RETRY SUBMISSION</strong> button) and offers 1-tap WhatsApp and Email follow-up buttons.",
               ],
             },
           ],
           blocks_af: [
             {
-              h: "Koppel met Jou Plaas Sleutel",
+              h: "Koppel met Jou Plaas Sleutel en Demo Toegang",
               items: [
-                "<strong>Unieke Plaas Sleutel:</strong> Tik die sleutel vanaf jou aktiverings-epos in (bv. <code>RIVERDALE-4910</code>) en druk <strong>KOPPEL</strong>. Wil jy eers toets? Gebruik <code>DEMO-1234</code> vir 'n lewendige demonstrasieplaas.",
-                "<strong>Eenmalige Opstelling:</strong> Met jou eerste intekening laai die app jou geskiedenis, 7-dae voorspelling en argief na plaaslike geheue af sodat toekomstige oopmaak blitsvinnig is, selfs sonder sein in die veld.",
-                "<strong>Hangende Plaas Opsporing:</strong> Na indiening kan jy op <strong>PLAAS ONDER OORSIG</strong> tik om jou 4-stadium vorderingsbalk (<code>INGEDIEN → BETAAL → OPGESTEL → VRYGESTEL</code>) dop te hou of jou uitleg te wysig.",
+                "<strong>Unieke Plaas Sleutel:</strong> Tik die sleutel vanaf jou aktiverings-epos in (byvoorbeeld <code>RIVERDALE-4910</code>) en druk <strong>KOPPEL</strong>. Tik die <strong>?</strong> hulp-knoppie op die intekenskaart as jy hulp soek.",
+                "<strong>Toets Eers die Demo:</strong> Voer <code>DEMO-1234</code> in om die beskermde Riverdale demo-plaas met reën-, pyp-, dam-, voorspelling-, argief- en Jakkals-skerms te verken.",
+                "<strong>Vinnige Eerste Sinchronisasie:</strong> Met jou eerste intekening laai die app jou geskiedenis, 7-dae voorspelling en argief na plaaslike Hive-geheue af sodat toekomstige oopmaak blitsvinnig is, selfs sonder sein in die veld.",
+                "<strong>Hangende Plaas Opsporing:</strong> Na indiening kan jy op <strong>PLAAS ONDER OORSIG</strong> tik om die 4-stadium vorderingsbalk (<code>INGEDIEN → BETAAL → OPGESTEL → VRYGESTEL</code>) dop te hou. Voor betaling kan jy <strong>WYSIG UITLEG</strong> (jou vennoot Promokode bly veilig behoue!) of <strong>KANSELLEER</strong>. Na betaling sluit die uitleg en wys 'n direkte HQ telefoonnommer.",
               ],
             },
             {
               h: "Bou 'n Nuwe Plaas (6 Stappe)",
               items: [
-                "<strong>Stap 1 &amp; 2 (Plaas &amp; Basisstasie):</strong> Kies EN/AF, boerderytipes en benodigde sensors, en plaas die Wolf Basisstasie-pen op jou opstal (satellietkaart of handmatige GPS).",
-                "<strong>Stap 3 (3 Hardeware Opsies &amp; Promokode):</strong> Kies tussen <em>Besit Reeds Hardeware</em>, <em>Stuur Parte (DIY)</em>, of <em>Bespreek 'n Plaaslike Installeerder</em> binne 150km, of tik 'n vennoot se <strong>Promokode</strong> in en druk <strong>KOPPEL</strong>.",
-                "<strong>Stap 4 &amp; 5 (Kaart &amp; Hidrouliese Skakels):</strong> Tik die satellietkaart om Reën, Pyp en Dam/Tenk pennetjies te plaas. Met 'n installeerder is tegniese velde toegesluit as <code>[DELEGATED]</code> (tik enige slot om te wysig). Koppel laastens watter pyp watter dam voer.",
+                "<strong>Stap 1 (Plaas Besonderhede en Sensors):</strong> Kies EN of AF, vul jou kontakbesonderhede en geldige e-posadres in (word getoets voor jy aangaan), kies boerderytipes (Skaap, Bees, Sitrus, Graan, Wild, dit rig Jakkals KI en die Vyf Ster indeks in) en benodigde sensors.",
+                "<strong>Stap 2 (Basisstasie-Pen: Straatkaart en Satelliet):</strong> Maak op <strong>Straatkaart</strong> oop sodat dorpe en paaie maklik sigbaar is; maak die laai oop om na Satelliet te wissel of tik handmatige GPS in (GPS-soektog vul die velde outomaties). <em>Wenk:</em> Selfs as jou LoRaWAN-basisstasie op 'n ver berg staan, plaas hierdie pen op jou <strong>opstal of plaasmiddel</strong> sodat Open-Meteo weer en Jakkals topografie reg lyn.",
+                "<strong>Stap 3 (Hardeware Bron en Vennoot Kode):</strong> Kies <em>Ja, Ek Het Hardeware</em> (net sagteware) of <em>Ek Kort 'n Installeerder</em> (soek vennote in jou streek, of tik 'n vennoot se <strong>Promokode</strong> in en druk <strong>KOPPEL</strong>). Jou Promokode bly behoue as jy later wysig. <em>Let wel:</em> Standaard <strong>DIY Parte-Stelle</strong> is tans <strong>BINNEKORT</strong> beskikbaar. Tik daarop om HQ per WhatsApp of e-pos te kontak vir 'n pasgemaakte bestelling.",
+                "<strong>Stap 4 en 5 (Kaart, Tenk-Tipe, LNS en Skakels):</strong> Tik die kaart om Reën-, Pyp- en Dam-sensors te plaas. By Damme, kies <strong>OOP DAM</strong> of <strong>TOE TENK (JoJo/Sink/Sement)</strong> sodat verdamping akkuraat bly. Vol-diepte van <code>0.0m</code> (sensor gelyk met die rand) word volkome ondersteun. Kies <em>StilSein Managed TTN</em> of <em>Custom / Private LNS</em> (sien <a href='ttn_gids.html' class='text-stilsein-blue underline'>TTN Gids</a>). Unieke 16-karakter DevEUIs word lewendig nagegaan. Met 'n installeerder is tegniese velde toegesluit as <code>[DELEGATED]</code> (tik enige slot om te wysig) en jy kan monteringsnotas byvoeg. Koppel in Stap 5 watter Pyp watter Dam voer plus 'n opsionele boodskap vir die installeerder.",
+                "<strong>Stap 6 (Indiening en Weer-Probeer):</strong> Stuur direk na StilSein HQ (jou konsep bly veilig gestoor met 'n <strong>PROBEER WEER</strong> knoppie as sein wegval) met direkte WhatsApp- en e-posknoppies.",
               ],
             },
           ],
@@ -650,8 +762,8 @@
             },
             {
               img: "assets/images/mockup_builder_02.png",
-              cap_en: "Sensor Config & Padlocks",
-              cap_af: "Sensor Opstelling & Slotte",
+              cap_en: "Sensor Config and Padlocks",
+              cap_af: "Sensor Opstelling en Slotte",
             },
             {
               img: "assets/images/mockup_upsell_02.png",
@@ -667,45 +779,49 @@
           accent: "blue",
           short_en: "2. Omni-Hub & Docks",
           short_af: "2. Omni-Hub & Panele",
-          title_en: "2. 3x3 OMNI-DASHBOARD, DOCKS & BRIEFING CARDS",
-          title_af: "2. 3x3 OMNI-DASHBOARD, BANE & DAAGLIKSE NOTAS",
+          title_en: "2. 3x3 OMNI-DASHBOARD, DOCKS, NOTIFICATIONS AND BRIEFINGS",
+          title_af: "2. 3x3 OMNI-DASHBOARD, BANE, KENNISGEWINGS EN NOTAS",
           intro_en:
-            "Your 3x3 Command Hub connects every sensor network around your central Gateway, framed by the Top Command Dock and Bottom Quick-Jump Dock.",
+            "Your 3x3 Command Hub connects every sensor network around your central Gateway, framed by the Top Command Dock, Bottom Quick-Jump Dock, daily Jakkals notes, and live notification banners.",
           intro_af:
-            "Jou 3x3 Kern-Beheer verbind elke sensornetwerk rondom jou sentrale Basisstasie, met die Boonste Beheerpaneel en Onderste Taakbalk.",
+            "Jou 3x3 Kern-Beheer verbind elke sensornetwerk rondom jou sentrale Basisstasie, met die Boonste Beheerpaneel, Onderste Taakbalk, daaglikse Jakkals-notas en lewendige banier-waarskuwings.",
           blocks_en: [
             {
-              h: "Top Command Dock & Staleness Dot",
+              h: "Top Command Dock, Freshness Dot and Status Banners",
               items: [
-                "<strong>Signal Freshness Dot:</strong> Next to the STILSEIN logo, a live dot + age tag (e.g. <code>2m</code>) shows how recently your phone synced: <span class='text-stilsein-blue font-bold'>Blue</span> (&lt;15 min), <span class='text-yellow-400 font-bold'>Yellow</span> (≥15 min), <span class='text-jakkals-orange font-bold'>Orange</span> (&gt;1 hr), <span class='text-red-400 font-bold'>Red</span> (&gt;24 hrs offline). Tap the dot to view the color key.",
-                "<strong>Module &amp; Timechip Dropdowns:</strong> Switch between <code>CORE HUB</code>, <code>RAINFALL</code>, <code>PIPES</code>, <code>DAMS</code>, <code>FARM RADAR</code>, <code>FORECAST</code>, and <code>FARM ARCHIVE</code>. Switch time windows across <code>LIVE</code>, <code>6H</code>, <code>24H</code>, <code>7D</code>, <code>30D</code>, <code>1Y</code>, <code>TOTAL</code>, or <code>CUSTOM...</code> (calendar bounded to your oldest hardware install date).",
-                "<strong>Snooze &amp; Sync Drawers:</strong> When an 8h Veld Snooze is active, a persistent orange banner appears beneath the dock. Tap it anytime to manage or cancel snooze.",
+                "<strong>Signal Freshness Dot:</strong> Next to the STILSEIN logo, a live dot and age tag (for example <code>2m</code>) show how recently your device synced: <span class='text-stilsein-blue font-bold'>Blue</span> (&lt;15 min), <span class='text-yellow-400 font-bold'>Yellow</span> (≥15 min), <span class='text-jakkals-orange font-bold'>Orange</span> (&gt;1 hr), <span class='text-red-400 font-bold'>Red</span> (&gt;24 hrs offline). Tap the dot to view the color key.",
+                "<strong>Module and Timechip Dropdowns:</strong> Switch between <code>CORE HUB</code>, <code>RAINFALL</code>, <code>PIPES</code>, <code>DAMS</code>, <code>FARM RADAR</code>, <code>FORECAST</code>, and <code>FARM ARCHIVE</code>. Pick time windows across <code>LIVE</code>, <code>6H</code>, <code>24H</code>, <code>7D</code>, <code>30D</code>, <code>1Y</code>, <code>TOTAL</code>, or <code>CUSTOM...</code> (with quick presets: <code>YESTERDAY</code>, <code>48 HOURS</code>, <code>14 DAYS</code>, bounded to your oldest hardware install date). History chips unlock automatically as each sensor gathers enough uptime.",
+                "<strong>Web Refresh and Fullscreen Buttons:</strong> On desktop and web browsers, the top-right bar adds a manual <strong>Refresh</strong> icon and a <strong>Fullscreen</strong> toggle (on iPhone or iPad Safari, tap <em>Share → Add to Home Screen</em> for fullscreen app mode).",
+                "<strong>Snooze, Billing and Account Pause Protection:</strong> Active 8-hour snoozes show an orange top strip (tap to cancel). When a monthly statement is due or in grace period, a subtle strip appears (tap to open Wolf Cave for EFT reference and bank details). If paused after grace period, access pauses on both app and API (HTTP 402 protection) while <strong>your field sensors keep logging safely in the background with zero data loss</strong>.",
               ],
             },
             {
-              h: "The 3x3 Omni-Hub & Navigation Gestures",
+              h: "3x3 Omni-Hub, Daily Briefing Card and Distinct Alert Sounds",
               items: [
-                "<strong>9 Live Modules:</strong> Rain Cylinder (top-left), Today's Forecast &amp; Wind (top-center), Soil/GrondWolf upsell (top-right), Pipe Flow (mid-left), Central Gateway Radar (center), Dam Waves (mid-right), Ticker-Tape Archive with orange unread pulse (bottom-left), Jakkals AI (bottom-center), and Wolf Cave Settings (bottom-right).",
-                "<strong>Swipe-to-Hub &amp; Bottom Action Dock:</strong> Inside any module stage, tap the green <strong>Home</strong> button or overscroll-swipe right past the first card to snap back to the Omni-Hub. Pull down anywhere on mobile to force a live refresh.",
-                "<strong>Jakkals Daily Briefing Card:</strong> Directly below the Hub and every sensor card sits Jakkals' midnight briefing summarizing yesterday's activity (or flagging a red/orange <code>&gt;24H SIGNAL LOST / OFFLINE</code> notice if stale). Tap <strong>ELABORATE</strong> to ask Jakkals for deep details.",
+                "<strong>9 Live Modules:</strong> Rain Cylinder (top-left), Today's Forecast and Wind (top-center), Soil/GrondWolf preview (top-right), Pipe Flow (mid-left), Central Gateway Radar (center), Dam Waves (mid-right), Ticker-Tape Archive with pulsing orange unread indicator (bottom-left), Jakkals AI (bottom-center), and Wolf Cave Settings (bottom-right).",
+                "<strong>Swipe-to-Hub and Bottom Quick-Jump Dock:</strong> Inside any module, tap the green <strong>Home</strong> button or overscroll-swipe right past the first card to snap back to the Omni-Hub. Pull down anywhere on mobile to force a fresh sync. Background polling automatically slows down when a sensor is offline to save mobile data and battery.",
+                "<strong>Jakkals Midnight Briefing and Vyf Ster Strip:</strong> Beneath the Hub and every sensor card sits Jakkals' midnight briefing summarizing yesterday (or a personalized Welcome message on first login, or a clear red/orange <code>&gt;24H SIGNAL LOST / OFFLINE CACHE</code> notice if stale). Tap <strong>ELABORATE</strong> for deeper forensics. Directly underneath the Omni-Hub sits today's <strong>Vyf Ster Agronomic Strip</strong> (see Chapter 7).",
+                "<strong>Distinct Alarm Channels and Live Push Banners:</strong> Android uses dedicated alert channels with distinct sounds so you know what happened without looking: <strong>Rain</strong> (<code>raindrop_02</code>), <strong>Pipe and Dam Alarms</strong> (<code>raindrop_04</code>), <strong>Battery</strong> (<code>raindrop_01</code>), and <strong>Signal Loss</strong> (<code>raindrop_03</code>). When an alert lands while the app is open, tap <strong>VIEW / KYK</strong> on the floating card to jump straight to that alert.",
               ],
             },
           ],
           blocks_af: [
             {
-              h: "Boonste Beheerpaneel & Varsheids-Kol",
+              h: "Boonste Beheerpaneel, Varsheids-Kol en Status Baniere",
               items: [
-                "<strong>Sein Varsheids-Kol:</strong> Langs die STILSEIN-logo wys 'n kolletjie + ouderdom (bv. <code>2m</code>) hoe vars jou data is: <span class='text-stilsein-blue font-bold'>Blou</span> (&lt;15 min), <span class='text-yellow-400 font-bold'>Geel</span> (≥15 min), <span class='text-jakkals-orange font-bold'>Oranje</span> (&gt;1 uur), <span class='text-red-400 font-bold'>Rooi</span> (&gt;24 uur aflyn). Tik daarop vir die sleutel.",
-                "<strong>Module &amp; Tydperk Kieslyste:</strong> Wissel tussen <code>KERN BEHEER</code>, <code>REËNVAL</code>, <code>PYPE</code>, <code>DAMME</code>, <code>PLAAS RADAR</code>, <code>VOORSPELLING</code> en <code>PLAAS ARGIEF</code>. Kies tydperke van <code>AKTIEF</code>, <code>6U</code>, <code>24U</code>, <code>7D</code>, <code>30D</code>, <code>1J</code>, <code>TOTAAL</code> of <code>AANPAS...</code> (kalender begrens tot jou hardeware se installasiedatum).",
-                "<strong>Sluimer &amp; Sinkronisasie Balke:</strong> Wanneer 'n 8-uur Sluimer aktief is, verskyn 'n oranje banier bo-aan. Tik daarop om alarms weer te bewapen.",
+                "<strong>Sein Varsheids-Kol:</strong> Langs die STILSEIN-logo wys 'n kolletjie en ouderdom (bv. <code>2m</code>) hoe vars jou data is: <span class='text-stilsein-blue font-bold'>Blou</span> (&lt;15 min), <span class='text-yellow-400 font-bold'>Geel</span> (≥15 min), <span class='text-jakkals-orange font-bold'>Oranje</span> (&gt;1 uur), <span class='text-red-400 font-bold'>Rooi</span> (&gt;24 uur aflyn). Tik daarop vir die sleutel.",
+                "<strong>Module en Tydperk Kieslyste:</strong> Wissel tussen <code>KERN BEHEER</code>, <code>REËNVAL</code>, <code>PYPE</code>, <code>DAMME</code>, <code>PLAAS RADAR</code>, <code>VOORSPELLING</code> en <code>PLAAS ARGIEF</code>. Kies tydperke van <code>AKTIEF</code>, <code>6U</code>, <code>24U</code>, <code>7D</code>, <code>30D</code>, <code>1J</code>, <code>TOTAAL</code> of <code>AANPAS...</code> (met vinnige knoppies: <code>GISTER</code>, <code>48 UUR</code>, <code>14 DAE</code>). Tydperke ontsluit outomaties soos sensors geskiedenis opbou.",
+                "<strong>Web Herlaai en Volskerm:</strong> Op rekenaars en webblaaiers verskyn 'n <strong>Herlaai</strong>-ikoon en 'n <strong>Volskerm</strong>-knoppie (op iPhone of iPad Safari, tik <em>Deel → Voeg by Tuisskerm</em>).",
+                "<strong>Sluimer- en Rekeningbaniere:</strong> Aktiewe 8-uur sluimer wys 'n oranje banier bo-aan. Wanneer 'n maandelikse EFT betaalbaar of in genadetyd is, wys 'n subtiele strook (tik om Wolf-Grot oop te maak). Selfs indien toegang na genadetyd gepouseer word, <strong>teken jou veldsensors steeds veilig data in die agtergrond aan sonder enige dataverlies</strong>.",
               ],
             },
             {
-              h: "Die 3x3 Omni-Hub & Navigasie",
+              h: "3x3 Omni-Hub, Daaglikse Nota en Afsonderlike Alarmklanke",
               items: [
-                "<strong>9 Lewendige Modules:</strong> Reënsilinder, Voorspelling &amp; Wind, Grondvog-voorskou, Pypvloei, Sentrale Basisstasie-Radar, Damgolwe, Argief met oranje pols vir nuwe gebeure, Jakkals KI en Wolf-Grot Instellings.",
-                "<strong>Vee-Terug na Hub &amp; Onderste Taakbalk:</strong> Binne enige skerm, tik die groen <strong>Tuis</strong>-ikoon of gly regs verby die eerste kaart om terug te keer na die Hub. Trek die skerm af om vars data te trek.",
-                "<strong>Jakkals Daaglikse Kortverslag:</strong> Onder elke skerm verskyn Jakkals se middernag-opsomming van gister se aktiwiteit (of 'n <code>&gt;24U SEIN VERLOOR / AFLYN</code> waarskuwing). Tik <strong>BREI UIT</strong> om dieper detail te vra.",
+                "<strong>9 Lewendige Modules:</strong> Reënsilinder, Voorspelling en Wind, Grondvog-voorskou, Pypvloei, Sentrale Basisstasie-Radar, Damgolwe, Argief met oranje pols vir nuwe gebeure, Jakkals KI en Wolf-Grot Instellings.",
+                "<strong>Vee-Terug na Hub en Taakbalk:</strong> Binne enige module, tik die groen <strong>Tuis</strong>-ikoon of gly regs verby die eerste kaart om terug te keer na die Hub. Trek af om vars data te laai. Agtergrond-opdatering vertraag outomaties as 'n sensor lank stil is om selfoondata en battery te spaar.",
+                "<strong>Jakkals Middernag-Nota en Vyf Ster Balk:</strong> Onder elke skerm verskyn Jakkals se middernag-opsomming van gister (of 'n persoonlike Welkom-boodskap met eerste intekening, of 'n rooi/oranje <code>&gt;24U SEIN VERLOOR / AFLYN</code> kennisgewing). Tik <strong>BREI UIT</strong> vir meer detail. Reg onder die Omni-Hub sit vandag se <strong>Vyf Ster Landbou-Indeks</strong> (sien Hoofstuk 7).",
+                "<strong>Afsonderlike Alarmklanke en Banier:</strong> Android gebruik aparte klankkanale sodat jy sonder om te kyk weet wat aangaan: <strong>Reën</strong> (<code>raindrop_02</code>), <strong>Pyp en Dam</strong> (<code>raindrop_04</code>), <strong>Battery</strong> (<code>raindrop_01</code>) en <strong>Seinverlies</strong> (<code>raindrop_03</code>). Tik <strong>KYK</strong> op enige lewendige banier om dadelik na die alarm te spring.",
               ],
             },
           ],
@@ -717,8 +833,8 @@
             },
             {
               img: "assets/images/mockup_gateway_02.png",
-              cap_en: "Module Expansion & Briefings",
-              cap_af: "Module Uitbreiding & Notas",
+              cap_en: "Module Expansion and Briefings",
+              cap_af: "Module Uitbreiding en Notas",
             },
           ],
         },
@@ -729,45 +845,45 @@
           accent: "blue",
           short_en: "3. WeerWolf Rain",
           short_af: "3. WeerWolf Reën",
-          title_en: "3. WEERWOLF RAINFALL & LIVE STORM ENGINE",
-          title_af: "3. WEERWOLF REËNVAL & LEWENDIGE STORM ENJIN",
+          title_en: "3. WEERWOLF RAINFALL AND LIVE STORM ENGINE",
+          title_af: "3. WEERWOLF REËNVAL EN LEWENDIGE STORM ENJIN",
           intro_en:
-            "Track every millimeter per camp with animated glass rain cylinders, dynamic flood thresholds, and automatic storm isolation.",
+            "Track every millimeter per camp with animated glass rain cylinders, dynamic scaled flood thresholds, multi-camp storm bundling, and automatic storm isolation.",
           intro_af:
-            "Volg elke millimeter per kamp met geanimeerde reënsilinders, dinamiese vloedlyne en outomatiese storm-isolasie.",
+            "Volg elke millimeter per kamp met geanimeerde reënsilinders, dinamiese vloedlyne, multi-kamp storm-bundeling en outomatiese storm-isolasie.",
           blocks_en: [
             {
-              h: "Overview, Average & Camp Cylinders",
+              h: "Overview, Average and Camp Cylinders",
               items: [
-                "<strong>3-Tier Navigation:</strong> Swipe left/right between <strong>Overview</strong> (3-column comparative mini-cards + bar chart + <code>+ ADD NODE</code>), <strong>Average (Gemiddeld)</strong> across all gauges, and each physical camp rain gauge.",
-                "<strong>Dry-Spell Mode vs. Live Storm Mode:</strong> In <code>LIVE</code> when no rain is falling, each cylinder automatically shows <strong>Time Since Last Rain</strong> (e.g. <code>4 DAYS</code> or <code>NO RECENT RAIN</code>) plus an <strong>OPEN ARCHIVE</strong> button. The moment a bucket tips, the cylinder activates falling raindrops, sloshing waves, intensity tags (<code>DRIZZLE</code>, <code>SHOWERS</code>, <code>STORM</code>, <code>FLOOD</code>), and a short-term orange prediction bar.",
-                "<strong>60-Minute Storm Guillotine:</strong> Once 60 minutes pass after the final raindrop, the active storm automatically closes, saves cleanly into the <strong>Rain Archive</strong>, and resets the live cylinder for the next storm.",
+                "<strong>3-Tier Navigation:</strong> Swipe between <strong>Overview</strong> (3-column mini-cards with live <code>RAIN</code>, pulsing red <code>OFFLINE</code>, and orange <code>LOW BATT</code> tags, comparative bar chart, and <code>+ ADD NODE</code>), <strong>Average (Gemiddeld)</strong> across all active gauges (tap the <strong>(i)</strong> icon to read the formula), and each physical camp gauge.",
+                "<strong>Dry-Spell Mode vs. Live Storm Mode:</strong> In <code>LIVE</code> when dry, each cylinder shows <strong>Time Since Last Rain</strong> (for example <code>4 DAYS</code> or <code>NO RECENT RAIN</code>) plus an <strong>OPEN ARCHIVE</strong> button. The moment a bucket tips, falling raindrops, sloshing waves, intensity tags (<code>DRIZZLE</code>, <code>SHOWERS</code>, <code>STORM</code>, <code>FLOOD</code>), and a pulsing orange prediction bar activate.",
+                "<strong>Smart Multi-Camp Bundling and 60-Min Guillotine:</strong> When multiple gauges start raining within 20 seconds, StilSein bundles them into one clean push alert instead of spamming your phone. Once 60 dry minutes pass after the final drop, the storm closes, archives automatically (preserving every millimeter via bucket-summed timelines even on long 8+ hour storms), and resets the live cylinder.",
               ],
             },
             {
-              h: "Thresholds, Timers & Sparklines",
+              h: "Scaled Thresholds, Timers and Accurate Rain Rates",
               items: [
-                "<strong>Dynamic Flood Line:</strong> The red line near 85% cylinder height scales mathematically with your chosen time window (e.g. 6H vs 30D vs 1Y) relative to your farm's regional Flood Anchor.",
-                "<strong>Next Signal Countdown (Top-Right):</strong> Counts down to the node's next expected LoRaWAN packet, shifting to pulsing <code>LISTENING...</code> and amber <code>LATE</code> if RF interference occurs.",
-                "<strong>Tap Bottom Sparkline:</strong> Opens fullscreen cumulative line + interval bar charts.",
+                "<strong>Dynamic Scaled Flood Line and Reboot Safety:</strong> The red line near 85% and background flood flags automatically scale with your selected time window (<code>6H</code>, <code>24H</code>, <code>7D</code>, <code>30D</code>, <code>1Y</code>, <code>TOTAL</code>) relative to your regional Flood Anchor, so healthy monthly rainfall is never flagged as a flood. Small post-reboot pulse counts (<code>≤25 tips</code>) near zero are counted cleanly without false jumps.",
+                "<strong>Live 5-Minute Rain Rate and Countdown:</strong> Live rain intensity uses actual 5-minute bucket timing for accurate mm/hr labels. Top-right countdown ticks down to the next packet, switching to pulsing <code>LISTENING...</code> and amber <code>LATE</code> if RF interference delays a packet. Brand-new sensors with zero packets safely display <code>LISTENING...</code>.",
+                "<strong>Tap Bottom Sparkline:</strong> Opens fullscreen cumulative line and interval bar charts.",
               ],
             },
           ],
           blocks_af: [
             {
-              h: "Oorsig, Gemiddeld & Kamp-Silinders",
+              h: "Oorsig, Gemiddeld en Kamp-Silinders",
               items: [
-                "<strong>3-Vlak Navigasie:</strong> Vee links/regs tussen <strong>Oorsig</strong> (3-kolom mini-kaarte + staafgrafiek + <code>+ VOEG BY</code>), <strong>Gemiddeld</strong> oor alle meters, en elke fisiese kamp-reënmeter.",
-                "<strong>Droogte-Modus vs. Lewendige Storm:</strong> In <code>AKTIEF</code> tydens droë weer wys die silinder presies hoe lank dit laas gereën het (bv. <code>4 DAE</code>) met 'n <strong>OOP ARGIEF</strong> knoppie. Sodra die eerste druppels val, begin die silinder reën met golf-fisika, storm-erns (<code>MOTREËN</code>, <code>BUIE</code>, <code>STORM</code>, <code>VLOED</code>) en 'n oranje voorspellingsstaaf.",
-                "<strong>60-Minute Storm Afsluiting:</strong> Sodra dit vir 60 minute ophou reën, sluit die storm outomaties, word permanent in die <strong>Reën Argief</strong> gestoor en stel die meter terug.",
+                "<strong>3-Vlak Navigasie:</strong> Vee tussen <strong>Oorsig</strong> (3-kolom mini-kaarte met <code>REËN</code>, polsende rooi <code>SEIN VERLOOR</code> en oranje <code>PAP BATTERY</code> etikette, staafgrafiek en <code>+ VOEG BY</code>), <strong>Gemiddeld</strong> oor alle aktiewe meters (tik <strong>(i)</strong> vir die formule), en elke kamp-reënmeter.",
+                "<strong>Droogte-Modus vs. Lewendige Storm:</strong> In <code>AKTIEF</code> tydens droë weer wys elke silinder hoe lank dit laas gereën het (bv. <code>4 DAE</code>) met 'n <strong>OOP ARGIEF</strong> knoppie. Sodra die eerste druppels val, begin die silinder reën met golf-fisika, intensiteit (<code>MOTREËN</code>, <code>BUIE</code>, <code>STORM</code>, <code>VLOED</code>) en 'n oranje voorspellingsstaaf.",
+                "<strong>Slim Bundeling en 60-Min Afsluiting:</strong> As verskeie kampe binne 20 sekondes begin reën, bundel StilSein dit in een skoon kennisgewing. Na 60 droë minute word die storm outomaties na die <strong>Reën Argief</strong> gestoor (elke druppel word akkuraat saamgetel selfs oor lang 8+ uur storms) en die silinder herstel.",
               ],
             },
             {
-              h: "Drempels, Aftellers & Grafieke",
+              h: "Geskaalde Drempels, Aftellers en Akkurate Intensiteit",
               items: [
-                "<strong>Dinamiese Vloedlyn:</strong> Die rooi lyn by 85% hoogte skaal outomaties volgens die gekose tydvenster (6U teenoor 30D of 1J) en jou streek se vloed-anker.",
-                "<strong>Volgende Sein Afteller (Regs Bo):</strong> Tel af na die sensor se volgende radiopakkie en verander na polsende <code>LUISTER...</code> en amber <code>LAAT</code> tydens steuring.",
-                "<strong>Tik Onderste Grafiek:</strong> Maak die volskerm kumulatiewe lyn + interval staafgrafiek oop.",
+                "<strong>Dinamiese Vloedlyn en Herbegin-Beskerming:</strong> Die rooi lyn by 85% skaal outomaties volgens jou gekose tydvenster (<code>6U</code>, <code>24U</code>, <code>7D</code>, <code>30D</code>, <code>1J</code>, <code>TOTAAL</code>) en streek se vloed-anker sodat normale maandelikse reën nie vals as vloed gemerk word nie. Aanpasbare tydperke wys altyd ware historiese reëntotale.",
+                "<strong>5-Minute Reëntempo en Afteller:</strong> Lewendige reën-intensiteit bereken vanaf die werklike 5-minute intervalle. Regs bo tel af na die volgende radiopakkie en skuif na polsende <code>LUISTER...</code> en amber <code>LAAT</code> tydens steuring. Nuwe sensors sonder 'n eerste pakkie wys veilig <code>LUISTER...</code>.",
+                "<strong>Tik Onderste Grafiek:</strong> Maak die volskerm kumulatiewe lyn en interval staafgrafiek oop.",
               ],
             },
           ],
@@ -789,7 +905,7 @@
             },
             {
               img: "assets/images/mockup_rain_gauge_02.png",
-              cap_en: "HD Cumulative + Bar Chart",
+              cap_en: "HD Cumulative and Bar Chart",
               cap_af: "HD Reën Geskiedenis",
             },
           ],
@@ -799,45 +915,47 @@
           id: "ch4",
           code: "CH-04",
           accent: "cyan",
-          short_en: "4. DrukWolf Pipes",
-          short_af: "4. DrukWolf Pype",
-          title_en: "4. DRUKWOLF PIPE PRESSURE & PUMP MONITORING",
-          title_af: "4. DRUKWOLF PYPDRUK & POMP MONITERING",
+          short_en: "4. DrukWolf & Eskom",
+          short_af: "4. DrukWolf & Eskom",
+          title_en: "4. DRUKWOLF PIPES, PUMP RUNTIME AND ESKOM RURAFLEX TOU",
+          title_af: "4. DRUKWOLF PYPE, POMPTYD EN ESKOM RURAFLEX TOU",
           intro_en:
-            "Monitor live Bar pressure, catch burst pipes or blocked valves instantly, and track exact pump ON/OFF duty cycles.",
+            "Monitor live Bar pressure, catch burst pipes or blocked valves immediately, track pump duty cycles, and measure Eskom Ruraflex or Municipal peak-tariff overlap.",
           intro_af:
-            "Monitor lewendige Bar-druk, vang pypbreuke of verstopte kleppe onmiddellik vas en volg presiese pomp AAN/AF looptye.",
+            "Monitor lewendige Bar-druk, vang pypbreuke of verstopte kleppe dadelik vas, volg pomp looptye en meet Eskom Ruraflex of Munisipale spitstyd-oorvleueling.",
           blocks_en: [
             {
-              h: "Reading the Pipe Cockpit",
+              h: "Reading the Pipe Cockpit and Active Averaging",
               items: [
-                "<strong>Overview &amp; System Load (%):</strong> Overview shows active pumps (e.g. <code>2/3 PUMPS ON</code>) and comparative Bar levels. Swiping right opens <strong>Average (System Load %)</strong> across active lines, followed by each individual pipeline sensor.",
-                "<strong>Flanged Pipe Physics &amp; Red Notches:</strong> Flowing liquid particles speed up with higher Bar pressure. Two bold <strong>Red Warning Notches</strong> mark your calibrated <code>Min Bar (Leak)</code> and <code>Max Bar (Overpressure)</code> boundaries.",
-                "<strong>Active-Only Historical Averaging:</strong> On historical windows (24H, 7D, 30D), pumps naturally switch off, so StilSein averages pressure strictly during periods when the pump was running (<code>≥ 0.2 Bar</code>) rather than watering down your reading with zeros.",
+                "<strong>Overview and Active Pumps Load (%):</strong> Overview shows active pumps (for example <code>2/3 PUMPS ON</code>), comparative Bar levels matching your active time window (<code>BAR AVERAGE OVER 7D</code> matches the bar chart and cylinder exactly), and distinct <code>LEAK</code> vs <code>OVER</code>, <code>OFFLINE</code>, and <code>LOW BATT</code> badges. Swipe right to <strong>Pipe Average (Virtual_Pipe)</strong> and tap its <strong>(i)</strong> icon to see how idle pumps (<code>&lt;0.2 Bar</code>) are excluded.",
+                "<strong>Flanged Pipe Physics and Red Notches:</strong> Flowing liquid particles accelerate with pressure. Two bold <strong>Red Warning Notches</strong> mark your calibrated <code>Min Bar (Leak)</code> and <code>Max Bar (Overpressure)</code> limits. Network Uptime (<code>Xd Xh</code>) displays below the card.",
+                "<strong>Calibrated Per-Node Status Banners:</strong> Both the cockpit cylinder and the fullscreen SpellChart banner read each pipe's exact calibrated <code>min_bar</code> and <code>max_bar</code> thresholds (no generic defaults!), and historical averages count only hours while the pump was actively running (<code>≥0.2 Bar</code>).",
               ],
             },
             {
-              h: "Hazard Detection & Gantt Strip",
+              h: "Pump and Eskom Intelligence Pill and Hazard Alerts",
               items: [
-                "<strong>4 Clear Pipe States:</strong> <code>SYSTEM OFF</code> (&lt;0.2 Bar), <code>● STABLE</code> (Cyan inside Min–Max), <code>⚠️ PRESSURE LOSS</code> (drops below Min Bar while pump runs), and <code>🔴 OVERPRESSURE</code> (spikes above Max Bar).",
-                "<strong>3-Pulse Recovery &amp; Red Sparkline Segments:</strong> Brief pressure dips or high spikes automatically highlight in bold red on the chart. Once pressure returns to normal for 3 consecutive pulses (or pump turns off), the incident is logged cleanly to the Archive.",
+                "<strong>Eskom Ruraflex, Municipal TOU or Solar Pill:</strong> Inside any fullscreen Pipe chart sits a live pill (for example <code>6.5h ON • 48% ESKOM PEAK (SUMMER)</code>). Tap it for the visual Peak vs Off-Peak/Standard bar and weekday tariff schedule. Configure your mode (including custom hours and a Weekdays-Only toggle for Municipal TOU) in <strong>Wolf Cave → Pump Power and Tariff</strong>.",
+                "<strong>No-Net-Rise / Dry-Pumping Watch:</strong> When a linked upstream Pipe pumps continuously while its downstream Dam shows zero rise (<code>≤0.1%</code>), the pill flags a red warning (also check whether simultaneous irrigation or livestock draw is pulling water out faster than inflow).",
+                "<strong>4 Clear Pipe States and Recovery:</strong> <code>SYSTEM OFF</code> (&lt;0.2 Bar), <code>● STABLE</code> (Cyan), <code>⚠️ PRESSURE LOSS</code> (below Min Bar while ON), and <code>🔴 OVERPRESSURE</code> (above Max Bar). Red segments mark incidents on the sparkline; 3 consecutive normal readings (or pump off) send a <code>✅ Stabilized</code> alert and log the incident to Archive.",
               ],
             },
           ],
           blocks_af: [
             {
-              h: "Lees die Pypdruk Kajuit",
+              h: "Lees die Pypdruk Kajuit en Aktiewe Gemiddeld",
               items: [
-                "<strong>Oorsig &amp; Stelsellading (%):</strong> Oorsig wys aktiewe pompe (bv. <code>2/3 POMPE AAN</code>) en vergelykende Bar-vlakke. Die tweede kaart wys <strong>Gemiddeld (Stelsellading %)</strong>, gevolg deur elke individuele pypsensor.",
-                "<strong>Geflensde Pyp-Fisika &amp; Rooi Grense:</strong> Vloeiende deeltjies versnel namate Bar-druk styg. Twee rooi lyne dui jou <code>Min Bar (Lek)</code> en <code>Maks Bar (Oordruk)</code> grense aan.",
-                "<strong>Slegs-Aktiewe Gemiddeld:</strong> Op historiese tydperke (24U, 7D, 30D) bereken StilSein die gemiddelde druk slegs wanneer die pomp geloop het (<code>≥ 0.2 Bar</code>) sodat af-tye nie jou druklesing verdun nie.",
+                "<strong>Oorsig en Aktiewe Pompe Lading (%):</strong> Oorsig wys aktiewe pompe (bv. <code>2/3 POMPE AAN</code>), Bar-vlakke wat presies ooreenstem met jou gekose tydvenster, en duidelike <code>LEK</code> teenoor <code>HOOG</code>, <code>SEIN VERLOOR</code> en <code>PAP BATTERY</code> etikette. Die tweede kaart wys <strong>Pyp Gemiddeld</strong> (tik <strong>(i)</strong> om te sien hoe af-pompe <code>&lt;0.2 Bar</code> uitgelaat word).",
+                "<strong>Geflensde Pyp-Fisika en Rooi Grense:</strong> Vloeiende deeltjies versnel met hoër Bar-druk. Twee rooi lyne dui jou <code>Min Bar (Lek)</code> en <code>Maks Bar (Oordruk)</code> grense aan. Netwerk-bedryfstyd (<code>Xd Xh</code>) wys onder die kaart.",
+                "<strong>Gekalibreerde Status-Baniere:</strong> Beide die pyp-kajuit en die volskerm grafiek-banier gebruik elke pyplyn se ware gekalibreerde <code>min_bar</code> en <code>max_bar</code> drempels, en historiese gemiddeldes tel slegs ure terwyl die pomp geloop het (<code>≥0.2 Bar</code>).",
               ],
             },
             {
-              h: "Gevaar Opsporing & Gantt Balk",
+              h: "Pomp en Eskom Intelligensie-Pil en Gevare",
               items: [
-                "<strong>4 Pyp Statusse:</strong> <code>STELSEL AF</code> (&lt;0.2 Bar), <code>● STABIEL</code> (Siaan binne perke), <code>⚠️ PYP LEK</code> (val onder Min Bar terwyl pomp loop), en <code>🔴 OORDRUK GEVAAR</code> (spiek bo Maks Bar).",
-                "<strong>Rooi Insident Segmente:</strong> Drukvalle en spieke word in rooi op die grafiek uitgelig. Na 3 stabiele seine (of sodra die pomp afskakel) word die insident outomaties na die Argief gestoor.",
+                "<strong>Eskom Ruraflex, Munisipale TOU of Sonkrag Pil:</strong> Binne enige Pyp-grafiek wys 'n pil jou looptyd en spitstyd (bv. <code>6.5h ON • 48% ESKOM SPITS</code>). Tik daarop vir die Spits vs Buite-Spits balk en tariefure. Stel jou kragmodus (insluitend Munisipale ure en Weeksdae-Slegs skakelaar) in <strong>Wolf-Grot → Pomp Krag en Tarief</strong>.",
+                "<strong>Droë-Pomp / Geen-Styging Waarskuwing:</strong> As 'n stroomop-pyp aanhoudend pomp terwyl sy gekoppelde dam geen styging wys nie (<code>≤0.1%</code>), lig die pil rooi op (bevestig ook of besproeiing of vee nie vinniger suip as die inloop nie).",
+                "<strong>4 Pyp Statusse en Herstel:</strong> <code>STELSEL AF</code> (&lt;0.2 Bar), <code>● STABIEL</code> (Siaan), <code>⚠️ PYP LEK</code> (onder Min Bar) en <code>🔴 OORDRUK GEVAAR</code> (bo Maks Bar). Na 3 normale lesings (of pomp af) stuur StilSein 'n <code>✅ Stabilized</code> boodskap en stoor die insident in die Argief.",
               ],
             },
           ],
@@ -854,8 +972,8 @@
             },
             {
               img: "assets/images/mockup_pipe_ind_02.png",
-              cap_en: "SCADA Envelope + Gantt",
-              cap_af: "SCADA + Gantt Looptyd",
+              cap_en: "SCADA Envelope and Gantt",
+              cap_af: "SCADA en Gantt Looptyd",
             },
             {
               img: "assets/images/mockup_pipe_net_02.png",
@@ -869,55 +987,53 @@
           id: "ch5",
           code: "CH-05",
           accent: "brown",
-          short_en: "5. WaterWolf Dams",
-          short_af: "5. WaterWolf Damme",
-          title_en: "5. WATERWOLF RESERVOIRS, JOJO TANKS & RUNWAY",
-          title_af: "5. WATERWOLF DAMME, JOJO TENKS & WATER-AANLOOPBAAN",
+          short_en: "5. Dams & JoJo Tanks",
+          short_af: "5. Damme & JoJo Tenks",
+          title_en: "5. WATERWOLF OPEN DAMS, JOJO TANKS AND WATER RUNWAY",
+          title_af: "5. WATERWOLF OOP DAMME, JOJO TENKS EN AANLOOPBAAN",
           intro_en:
-            "Convert ultrasonic depth readings into exact percentages, Kiloliters (kL), net changes, and remaining days of water.",
+            "Convert ultrasonic depth readings into exact percentages, Kiloliters (kL), net period deltas, capacity-weighted farm reserves, and remaining days of water.",
           intro_af:
-            "Omskep ultrasoniese dieptelesings in presiese persentasies, Kiloliters (kL), netto veranderinge en oorblywende dae water.",
+            "Omskep ultrasoniese dieptelesings in presiese persentasies, Kiloliters (kL), netto veranderinge, kapasiteit-geweegde plaasreserwes en oorblywende dae water.",
           blocks_en: [
             {
-              h: "Reservoir Visualization & Deltas",
+              h: "Custom Dam vs. Ribbed JoJo Tank Graphics",
               items: [
-                "<strong>Color-Shifting Water &amp; Overflow Cascade:</strong> Water smoothly shifts from Deep Blue (&gt;60%) → Cyan (30–60%) → Orange (10–30%) → Silt Brown (≤10%). At 100%, animated spillway droplets spill over the dam walls.",
-                "<strong>Live Volume vs. Historical Delta:</strong> On <code>LIVE</code> and <code>TOTAL</code>, the big readout shows current <code>%</code> and exact volume in <code>kL</code>. On <code>6H / 24H / 7D / 30D / 1Y</code>, it switches to the net gain/loss over that period (e.g. <span class='text-emerald-400 font-bold'>9.2% ▲</span> or <span class='text-red-400 font-bold'>4.5% ▼</span>).",
-                "<strong>Local Storm Awareness:</strong> When a linked rain gauge (or gauge within 10km) is actively raining, raindrops fall into that dam's graphic.",
+                "<strong>Open Dam vs. Closed Tank Physics:</strong> Each reservoir card shows its capacity and structure (<code>OPEN DAM</code> or <code>CLOSED TANK</code>). Open earthen dams show trapezoidal earth walls, live falling rain when a linked gauge (or one within 10km) rains, and spillway overflow droplets at 100%. Closed Tanks (JoJo/Steel/Concrete) render a custom ribbed tank silhouette with dome hatch, 25/50/75% ticks, flush <code>0.0m</code> sensor support, and a red 10% mark. Jakkals <strong>never</strong> blames tank drops on evaporation or silt.",
+                "<strong>Capacity-Weighted Average (Virtual_Dam):</strong> Tap the <strong>(i)</strong> icon on <strong>Average</strong> to verify how total stored liters across your farm are divided by total capacity (<code>Total L ÷ Total Cap</code>). One tiny 5kL tank never skews a 500kL dam.",
+                "<strong>Live Volume vs. Historical Delta:</strong> Water shifts from Deep Blue (&gt;60%) to Cyan (30 to 60%), Orange (10 to 30%), and Silt Brown (≤10%). On <code>LIVE</code> and <code>TOTAL</code>, the big readout shows <code>%</code> and <code>kL</code>. On <code>6H / 24H / 7D / 30D / 1Y</code>, it switches to net gain or loss (<span class='text-emerald-400 font-bold'>9.2% ▲</span> / <span class='text-red-400 font-bold'>4.5% ▼</span>).",
               ],
             },
             {
-              h: "Open Dams vs. Closed Tanks & Runway",
+              h: "Water Runway, Wind Damping and Distinct Hazard Alerts",
               items: [
-                "<strong>Water Runway (Below Squircle):</strong> Calculates how many days of water remain at the current depletion rate (<code>RUNWAY: X DAYS</code>, <code>&gt;3 MONTHS</code>, <code>&gt;6 MONTHS</code>, or <code>STABLE/FILLING</code>).",
-                "<strong>Wind-Damped Open Dams vs. Sealed JoJo Tanks:</strong> For <strong>Open Earthen Dams</strong>, StilSein smooths head/tail wave chop caused by afternoon winds so your runway stays realistic. For <strong>Closed Tanks (JoJo/Steel/Concrete)</strong>, zero damping is applied and Jakkals never attributes drops to evaporation.",
-                "<strong>Rapid Drain &amp; Critical Alerts:</strong> Losing ≥10%/hour across consecutive readings triggers a <code>RAPID DRAIN!</code> push notification and logs a <code>dam_incident</code>.",
+                "<strong>Water Runway (Below Card):</strong> Estimates remaining days at current depletion rate (<code>RUNWAY: X DAYS</code>, <code>&gt;3 MONTHS</code>, <code>&gt;6 MONTHS</code>, <code>EMPTY</code>, or <code>STABLE/FILLING</code>). On Open Dams during windy conditions (<code>&gt;25 km/h</code>), StilSein smooths surface wave chop automatically to avoid false drain spikes.",
+                '<strong>Distinct Hazard States and Safe Glitch Protection:</strong> Status badges differentiate accurately between <code>HEALTHY</code>, <code>LOW LEVEL</code> (10 to 30%), <code>CRITICAL LOW</code> (≤10% with latched recovery hysteresis up to 12%), <code>OVERFLOW</code> (≥100%, warm amber), and <code>RAPID DRAIN!</code> (≥10%/hour drop across consecutive packets). Stale ultrasonic <code>0%</code> dropouts never trigger false "recovered above critical" alerts.',
               ],
             },
           ],
           blocks_af: [
             {
-              h: "Reservoir Visualisering & Deltas",
+              h: "Oop Dam- vs. Geribde JoJo Tenk-Grafika",
               items: [
-                "<strong>Kleur-Verskuiwende Water &amp; Oorloop:</strong> Water skuif van Diepblou (&gt;60%) → Siaan (30–60%) → Oranje (10–30%) → Slikbruin (≤10%). Teen 100% loop waterdruppels oor die wal.",
-                "<strong>Lewendige Volume vs. Historiese Delta:</strong> Op <code>AKTIEF</code> en <code>TOTAAL</code> wys die groot syfer huidige <code>%</code> en presiese <code>kL</code>. Op <code>6U / 24U / 7D / 30D / 1J</code> wys dit die netto verandering (bv. <span class='text-emerald-400 font-bold'>9.2% ▲</span> of <span class='text-red-400 font-bold'>4.5% ▼</span>).",
-                "<strong>Plaaslike Reën-Bewustheid:</strong> Wanneer 'n gekoppelde reënmeter (of een binne 10km) reën, val reëndruppels ook op daardie dam se skerm.",
+                "<strong>Oop Dam vs. Toe Tenk Fisika:</strong> Elke kaart wys sy kapasiteit en struktuur (<code>OOP DAM</code> of <code>TOE TENK</code>). Oop gronddamme wys grondwalle, reëndruppels tydens plaaslike storms en oorloop-druppels teen 100%. Toe Tenks (JoJo/Sink/Sement) het 'n eie geribde tenk-silhoeët met koepel-deksel, 25/50/75% merke, ondersteuning vir <code>0.0m</code> vol-diepte en 'n rooi 10% merk. Jakkals sal <strong>nooit</strong> verdamping op toe tenks noem nie.",
+                "<strong>Kapasiteit-Geweegde Gemiddeld:</strong> Tik <strong>(i)</strong> op <strong>Gemiddeld</strong> om te sien hoe totale liters deur totale kapasiteit gedeel word (<code>Totale L ÷ Totale Kap</code>). Een klein 5kL tenk sal nooit 'n 500kL dam skeef trek nie.",
+                "<strong>Lewendige Volume vs. Historiese Delta:</strong> Water skuif van Diepblou (&gt;60%) na Siaan (30 tot 60%), Oranje (10 tot 30%) en Slikbruin (≤10%). Op <code>AKTIEF</code> en <code>TOTAAL</code> wys dit <code>%</code> en <code>kL</code>. Op <code>6U / 24U / 7D / 30D / 1J</code> wys dit netto verandering (<span class='text-emerald-400 font-bold'>9.2% ▲</span> / <span class='text-red-400 font-bold'>4.5% ▼</span>).",
               ],
             },
             {
-              h: "Oop Damme vs. Toe Tenks & Aanloopbaan",
+              h: "Water-Aanloopbaan, Winddemping en Duidelike Gevare",
               items: [
-                "<strong>Water-Aanloopbaan (Onder die Kaart):</strong> Bereken hoeveel dae water oor is teen jou huidige verbruikstempo (<code>WATER OOR: X DAE</code>, <code>&gt;3/6 MAANDE</code> of <code>STABIEEL</code>).",
-                "<strong>Wind-Gedempte Oop Damme vs. Toe JoJo Tenks:</strong> Vir <strong>Oop Gronddamme</strong> filtreer StilSein wind-golfies uit die aanloopbaan-berekening. Vir <strong>Toe Tenks (JoJo/Sement)</strong> is daar geen demping nie en Jakkals sal nooit verdamping noem nie.",
-                "<strong>Vinnige Leegloop Alarms:</strong> 'n Daling van ≥10%/uur oor opeenvolgende lesings stuur 'n <code>LEKKASIE!</code> alarm en skep 'n argief-insedent.",
+                "<strong>Water-Aanloopbaan (Onder die Kaart):</strong> Bereken hoeveel dae water oor is (<code>WATER OOR: X DAE</code>, <code>&gt;3/6 MAANDE</code>, <code>LEEG</code> of <code>STABIEEL</code>). Op oop damme tydens sterk wind (<code>&gt;25 km/h</code>) demp StilSein outomaties oppervlak-golfies.",
+                '<strong>Duidelike Gevaar Statusse:</strong> Kentekens onderskei presies tussen <code>GESOND</code>, <code>VLAK LAAG</code> (10 tot 30%), <code>KRITIES LAAG</code> (≤10%), <code>LOOP OOR</code> (≥100%, amber lig) en <code>LEKKASIE!</code> (≥10%/uur vinnige val oor opeenvolgende lesings). Ou <code>0%</code> sensor-foute stuur nooit vals "herstel" boodskappe nie.',
               ],
             },
           ],
           screens: [
             {
               img: "assets/images/mockup_dam_ind_01.png",
-              cap_en: "Dam Water & Runway Cockpit",
-              cap_af: "Damwater & Aanloopbaan",
+              cap_en: "Dam Water and Runway Cockpit",
+              cap_af: "Damwater en Aanloopbaan",
             },
             {
               img: "assets/images/mockup_dam_net_01.png",
@@ -926,8 +1042,8 @@
             },
             {
               img: "assets/images/mockup_dam_ind_02.png",
-              cap_en: "Dam Capacity Curve & Gantt",
-              cap_af: "Dam Kapasiteit & Gantt",
+              cap_en: "Dam Capacity Curve and Gantt",
+              cap_af: "Dam Kapasiteit en Gantt",
             },
             {
               img: "assets/images/mockup_dam_net_02.png",
@@ -943,41 +1059,45 @@
           accent: "emerald",
           short_en: "6. Radar Map",
           short_af: "6. Radar Kaart",
-          title_en: "6. SATELLITE FARM RADAR & LIVE GPS POSITION",
-          title_af: "6. SATELLIET PLAAS RADAR & LEWENDIGE GPS POSISIE",
+          title_en: "6. SATELLITE FARM RADAR AND LIVE GPS POSITION",
+          title_af: "6. SATELLIET PLAAS RADAR EN LEWENDIGE GPS POSISIE",
           intro_en:
-            "Inspect your entire farm on high-resolution Esri satellite imagery. Tap any sensor badge for a floating gauge overlay or track your own bakkie distance from the Gateway.",
+            "Inspect your entire farm on high-resolution Esri satellite imagery with live warning halos on problem pins. Tap any badge for a floating gauge overlay or track your bakkie distance from the Gateway.",
           intro_af:
-            "Bekyk jou hele plaas op hoë-resolusie Esri satellietbeelde. Tik enige sensor vir 'n swewende meter of meet jou eie afstand vanaf die Basisstasie.",
+            "Bekyk jou hele plaas op hoë-resolusie Esri satellietbeelde met lewendige waarskuwings-ringe op probleem-sensors. Tik enige kenteken vir 'n swewende meter of meet jou bakkie se afstand vanaf die Basisstasie.",
           blocks_en: [
             {
-              h: "Map Layers & Live Badges",
+              h: "Map Layers, Alert Halos and Floating Overlays",
               items: [
-                "<strong>Gateway &amp; Range Rings:</strong> Your farmhouse Wolf Gateway anchors concentric 5km, 10km, and 15km LoRaWAN range rings, connected to every camp sensor by dashed RF lines with exact distance tags (<code>km</code>).",
-                "<strong>Rain Bubbles &amp; Floating Overlay:</strong> Active rain gauges expand translucent storm rings and animate falling drops over the badge. Tapping any node blurs the map and drops that sensor's interactive Squircle right on top (swipe down to dismiss).",
+                "<strong>Gateway and Range Rings:</strong> Your Wolf Gateway anchors concentric 5km, 10km, and 15km LoRaWAN range rings, connected to every camp sensor by animated dashed RF lines with exact distance tags (<code>km</code>).",
+                "<strong>Warning Halo Rings:</strong> Sensor badges displaying <code>OFFLINE</code>, active hydraulic <code>HAZARD</code>, or <code>LOW BATT</code> pulse with a clear red or amber outer halo ring so faults stand out immediately across large farms.",
+                "<strong>Rain Rings and Smart Window Badges:</strong> Active rain gauges expand translucent storm rings and animate falling drops over the badge (Pipes and Dams stay clean). On historical timechips (<code>24H</code>, <code>7D</code>, etc.), Pipe markers switch to <code>AVG</code> Bar and Dam markers switch to <code>CHG%</code> delta.",
+                "<strong>Floating Gauge Overlay:</strong> Tap any node to blur the satellite map and open that sensor's interactive Squircle right on top (swipe vertically to dismiss, or tap its sparkline to launch HD charts).",
               ],
             },
             {
-              h: "Bottom Map Settings & Privacy-Safe GPS",
+              h: "Bottom Map Settings and Privacy-Safe GPS",
               items: [
-                "<strong>Filter Controls:</strong> Open <strong>MAP SETTINGS</strong> in the bottom dock to toggle <code>RAIN</code>, <code>PIPE</code>, or <code>DAM</code> markers, hide/show the top-right <code>LEGEND</code>, or tap the crosshair icon to re-center the entire farm.",
-                "<strong>Foreground-Only GPS Position:</strong> Toggle <code>POSITION</code> to show your blue GPS dot and exact <code>km</code> distance from the Gateway. StilSein only checks your GPS while the app is open on screen (never in the background).",
+                "<strong>Filter Controls:</strong> Open <strong>MAP SETTINGS</strong> in the bottom dock to toggle <code>RAIN</code>, <code>PIPE</code>, or <code>DAM</code> markers, show or hide the top-right <code>LEGEND</code>, or tap <strong>CENTER</strong> to refit the entire farm cleanly.",
+                "<strong>Foreground-Only GPS Position:</strong> Toggle <code>POSITION</code> to plot your blue GPS dot and distance from the Gateway (StilSein Blue beyond 20km, orange within 20km). GPS is only accessed while the app is open on screen and never tracked in the background.",
               ],
             },
           ],
           blocks_af: [
             {
-              h: "Kaart Lae & Lewendige Kentekens",
+              h: "Kaart Lae, Waarskuwings-Ringe en Swewende Kajuit",
               items: [
-                "<strong>Basisstasie &amp; Reikwydte-Ringe:</strong> Jou Wolf Basisstasie wys 5km, 10km en 15km LoRaWAN-ringe, gekoppel aan elke kamp-sensor met gestippelde RF-lyne en afstand-etikette (<code>km</code>).",
-                "<strong>Reën-Borrels &amp; Swewende Kajuit:</strong> Aktiewe reënmeters wys storm-borrels en vallende druppels. Tik enige sensor om die kaart te vervaag en daardie sensor se lewendige meter bo-op oop te maak (vee af om toe te maak).",
+                "<strong>Basisstasie en Reikwydte-Ringe:</strong> Jou Wolf Basisstasie wys 5km, 10km en 15km LoRaWAN-ringe, gekoppel aan elke kamp-sensor met gestippelde geanimeerde RF-lyne en afstand-etikette (<code>km</code>).",
+                "<strong>Waarskuwings-Ringe op Probleme:</strong> Sensors wat <code>SEIN VERLOOR</code>, 'n aktiewe <code>GEVAAR</code> of <code>PAP BATTERY</code> wys, pols met 'n duidelike rooi of amber ring sodat foute dadelik oor die hele plaas uitstaan.",
+                "<strong>Reën-Ringe en Slim Tydperk-Kentekens:</strong> Slegs aktiewe reënmeters wys storm-borrels en vallende druppels. Op historiese tydperke (<code>24U</code>, <code>7D</code>) wys Pyp-merkers outomaties <code>AVG</code> Bar en Dam-merkers wys <code>CHG%</code> delta.",
+                "<strong>Swewende Sensor-Kajuit:</strong> Tik enige sensor om die kaart te vervaag en daardie sensor se lewendige meter bo-op oop te maak (vee af om toe te maak, of tik sy grafiek vir HD-detail).",
               ],
             },
             {
-              h: "Kaart Instellings & Privaatheids-Veilige GPS",
+              h: "Kaart Opsies en Privaatheids-Veilige GPS",
               items: [
-                "<strong>Filter Beheer:</strong> Maak <strong>KAART INSTELLINGS</strong> in die onderste balk oop om <code>RAIN</code>, <code>PIPE</code> of <code>DAM</code> merkers aan/af te skakel, die <code>LEGENDE</code> te versteek, of die fokuspunt te sentreer.",
-                "<strong>Slegs-Voorgrond GPS Posisie:</strong> Skakel <code>POSISIE</code> aan om jou blou GPS-kol en presiese afstand (<code>km</code>) vanaf die Basisstasie te sien. StilSein lees GPS slegs terwyl die app oop is.",
+                "<strong>Filter Beheer:</strong> Maak <strong>KAART OPSIES</strong> in die onderste balk oop om <code>RAIN</code>, <code>PIPE</code> of <code>DAM</code> merkers aan of af te skakel, die <code>LEGENDE</code> te versteek, of <strong>SENTREER</strong> te tik om die hele plaas terug te pas.",
+                "<strong>Slegs-Voorgrond GPS Posisie:</strong> Skakel <code>POSISIE</code> aan om jou blou GPS-kol en afstand vanaf die Basisstasie te sien (Blou verder as 20km, Oranje binne 20km). GPS word slegs gelees terwyl die app oop is.",
               ],
             },
           ],
@@ -994,8 +1114,8 @@
             },
             {
               img: "assets/images/mockup_map_03.png",
-              cap_en: "Filter Layers & GPS Dot",
-              cap_af: "Filter Lae & GPS Posisie",
+              cap_en: "Filter Layers and GPS Dot",
+              cap_af: "Filter Lae en GPS Posisie",
             },
             {
               img: "assets/images/mockup_map_04.png",
@@ -1009,43 +1129,53 @@
           id: "ch7",
           code: "CH-07",
           accent: "orange",
-          short_en: "7. Forecast",
-          short_af: "7. Voorspelling",
-          title_en: "7. 7-DAY SATELLITE FORECAST & WIND COMPASS",
-          title_af: "7. 7-DAE SATELLIET VOORSPELLING & WINDKOMPAS",
+          short_en: "7. Forecast & Vyf Ster",
+          short_af: "7. Voorspelling & Vyf Ster",
+          title_en:
+            "7. 7-DAY FORECAST, WIND COMPASS AND VYF STER AGRONOMIC INDEX",
+          title_af:
+            "7. 7-DAE VOORSPELLING, WINDKOMPAS EN VYF STER LANDBOU-INDEKS",
           intro_en:
-            "Hyper-local Open-Meteo satellite forecasts pinned to your farm's exact coordinates, with thermal gradients, hourly rain bars, and compass wind bearings.",
+            "Hyper-local Open-Meteo satellite forecasts pinned to your farm's exact coordinates, powered by the daily Vyf Ster 1 to 5 Star Agronomic and Fire/Frost/Hail Index scored natively via Gemini Decisions, plus 48-hour Advance Weather Scout alerts.",
           intro_af:
-            "Hiper-plaaslike Open-Meteo satellietvoorspellings presies op jou plaas se koördinate, met hitte-gradiënte, uurlikse reënstawe en windrigting-kompasse.",
+            "Hiper-plaaslike Open-Meteo satellietvoorspellings presies op jou plaas se koördinate, aangedryf deur die daaglikse Vyf Ster 1 tot 5 Ster Landbou-, Brand-, Ryp- en Hael-Indeks plus 48-uur vooraf-waarskuwings.",
           blocks_en: [
             {
-              h: "7-Day Overview & Daily Detail Cards",
+              h: "7-Day Outlook, Insight Chips and Triple-Chart Suite",
               items: [
-                "<strong>Overview Squircle:</strong> Highlights every day with expected precipitation in glowing StilSein Blue borders. Tap any day tile (or use the bottom quick-chips) to jump directly to that day.",
-                "<strong>Daily Detail Card &amp; Jakkals Briefing:</strong> Shows Dominant Wind Speed + Compass Bearing (e.g. <code>24km/h ↘️ SE</code>) alongside mini sparklines for Temperature, Rain, and Wind, paired with a dedicated Jakkals daily briefing below the card.",
+                "<strong>7-Day Overview Grid and 7D Total Card:</strong> Animated day cards show rain drops, storm flashes, wind streaks, or clear sun glow, paired with pulsing alert borders for Heatwaves, Flood Risk, Storms, or Gale Winds, plus a <strong>7D TOTAL</strong> summary tile at the end of the carousel.",
+                "<strong>Daily Insight Chips and Briefings:</strong> Each day squircle shows 3 instant chips: peak temperature hour, expected rain time window and probability <code>%</code>, and calm wind hours (ideal for planning field work), paired with Jakkals' focused daily briefing card beneath.",
+                "<strong>Fullscreen Triple-Chart Suite:</strong> Tap any day card for hourly <strong>Thermal Curve</strong> (Blue &lt;15°C to Green, Orange, and Red Heatwave Anchor), <strong>Hourly Rain Bars</strong>, and <strong>Wind Speed and Compass Bearing</strong> (for example <code>24km/h ↘️ SE • 135°</code>). Pinch-zoom or mouse-wheel scroll up to <strong>15x</strong>, and double-tap any strip to expand full-height.",
+                "<strong>48-Hour Advance Weather Scout (06:00 SAST):</strong> Every morning StilSein scans 48 hours ahead against your farm's Flood, Heatwave, and Gale Wind anchors and dispatches push warnings deep-linked directly to that forecast date.",
               ],
             },
             {
-              h: "Fullscreen Triple-Chart Suite",
+              h: "Vyf Ster (5-Star) Daily Agronomic and Risk Index",
               items: [
-                "<strong>1. Thermal Curve (Top):</strong> Color-coded continuously from Cold (Blue &lt;15°C) → Pleasant (Green) → Warm (Orange) → Farm Heatwave Anchor (Red).",
-                "<strong>2. Hourly Rain (Middle) &amp; Wind (Bottom):</strong> Pinch-zoom up to <strong>15x</strong>, double-tap any of the 3 charts to expand it full-height (tap <code>EXIT FULL</code> to return), and scrub any hour to read exact <code>°C</code>, <code>mm</code>, <code>km/h</code>, and compass degrees (e.g. <code>135° SE</code>).",
+                "<strong>5 Tailored 1 to 5 Star Ratings (Omni-Hub and Every Forecast Day):</strong> Built from hourly Open-Meteo physics (CAPE, lifted index, freezing level AGL vs farm elevation, wet-bulb, dew-point, humidity, soil moisture, wind gusts, ET0) plus your farm's actual <strong>Days Since Rain</strong>, scored natively across all 7 forecast days.",
+                "<strong>2 Universal Ratings:</strong> <strong>VELD FIRE (SA Lowveld FDI 0 to 100)</strong> (Green/Blue/Yellow/Orange/Red statutory fire rating) and <strong>FROST / COLD</strong> (radiation frost via dew-point and wet-bulb temps, swapped automatically for a <strong>HERITAGE BRAAI WEATHER</strong> card every <strong>24 September</strong>).",
+                "<strong>3 Dynamic Seasonal Factors Tailored to Your Farm Type:</strong> Selected weekly from 12 models: <em>Hail Risk</em>, <em>Spray Window</em>, <em>ET0 Irrigation Demand</em>, <em>Fungal Disease</em>, <em>Livestock Chill / Lambing</em>, <em>Stock Heat</em>, <em>Tick / Parasite Risk</em>, <em>Harvest Window</em>, <em>Planting / Soil Work</em>, <em>Chill Dormancy Units</em>, <em>Bee Flight / Pollination</em>, and <em>Fruit Sunburn Risk</em>. Severe hail or extreme heat automatically prioritizes those warnings onto that day.",
+                "<strong>Tap Any Row for Plain-Language Detail:</strong> Opens a bottom sheet showing the exact date header (<code>FOR YYYY-MM-DD</code> on future days), site elevation (m ASL), dry days since rain, SA FDI value, raw metrics, plain-language advice, and a <strong>DISCUSS WITH JAKKALS</strong> shortcut.",
               ],
             },
           ],
           blocks_af: [
             {
-              h: "7-Dae Oorsig & Daaglikse Kaarte",
+              h: "7-Dae Oorsig, Dag-Insigte en Drie-Grafiek Aansig",
               items: [
-                "<strong>Oorsig Kaart:</strong> Lig elke dag met verwagte reënval uit met 'n gloeiende StilSein Blou rand. Tik op enige dag (of gebruik die onderste knoppies) om na daardie dag te spring.",
-                "<strong>Dag Detail &amp; Jakkals Kortverslag:</strong> Wys Dominante Windspoed + Kompasrigting (bv. <code>24km/h ↘️ SO</code>) saam met mini-grafieke vir Temperatuur, Reën en Wind, plus 'n unieke Jakkals-opsomming onder die kaart.",
+                "<strong>7-Dae Oorsig Rooster en 7D Totaal Kaart:</strong> Geanimeerde dag-kaarte wys reëndruppels, blits-flitse, wind-strepe of son-gloei, met polsende rande vir Hittegolwe, Vloedrisiko, Storms of Stormwinde, plus 'n <strong>7D TOTAAL</strong> opsommingskaart.",
+                "<strong>Daaglikse Insig-Skyfies en Kortverslag:</strong> Elke dag wys 3 vinnige skyfies: warmste uur, verwagte reënvenster en kans <code>%</code>, en windstil ure, saam met Jakkals se gefokusde dag-opsomming onder die kaart.",
+                "<strong>Volskerm Drie-Grafiek Suite:</strong> Tik enige dag vir uurlikse <strong>Termiese Kromme</strong> (Blou &lt;15°C na Groen, Oranje en Rooi), <strong>Uurlikse Reënstawe</strong>, en <strong>Windspoed en Kompasrigting</strong> (bv. <code>24km/h ↘️ SO • 135°</code>). Knyp-zoem of muiswiel-zoem tot <strong>15x</strong> en dubbel-tik om te vergroot.",
+                "<strong>48-Uur Vooraf Weer-Verkenner (06:00 SAST):</strong> Elke oggend skandeer StilSein 48 uur vooruit teen jou Vloed-, Hitte- en Wind-ankers en stuur waarskuwings wat direk na daardie voorspellingsdatum spring.",
               ],
             },
             {
-              h: "Volskerm Drie-Grafiek Aansig",
+              h: "Vyf Ster Daaglikse Landbou- en Risiko-Indeks",
               items: [
-                "<strong>1. Termiese Kromme (Bo):</strong> Kleurgegradeer vanaf Koud (Blou &lt;15°C) → Ideaal (Groen) → Warm (Oranje) → Hittegolf Drempel (Rooi).",
-                "<strong>2. Uurlikse Reën (Middel) &amp; Wind (Onder):</strong> Knyp-zoem tot <strong>15x</strong>, dubbel-tik enige van die 3 grafieke om dit volhoogte te vergroot (tik <code>SLUIT</code> om terug te keer), en vryf oor enige uur vir presiese <code>°C</code>, <code>mm</code>, <code>km/h</code> en kompasgrade.",
+                "<strong>5 Pasgemaakte 1 tot 5 Ster Graderings (Omni-Hub en Elke Voorspellingsdag):</strong> Gebou uit uurlikse Open-Meteo fisika (CAPE, vriesvlak bo see, natbol, doupunt, lugvog, grondvog, windrukke, ET0) plus jou plaas se ware <strong>Dae Sedert Reën</strong>, oor al 7 dae.",
+                "<strong>2 Universele Graderings:</strong> <strong>VELDBRAND (SA Lowveld FDI 0 tot 100)</strong> (Groen/Blou/Geel/Oranje/Rooi) en <strong>RYP / KOUE</strong> (uitstraling-ryp via natbol en doupunt, word elke <strong>24 September</strong> outomaties geruil vir <strong>NASIONALE BRAAIDAG WEER</strong>).",
+                "<strong>3 Seisoenale Faktore vir Jou Boerderytipe:</strong> Weekliks gekies uit 12 modelle: <em>Haelrisiko</em>, <em>Spuitvenster</em>, <em>ET0 Besproeiingsvraag</em>, <em>Swamrisiko</em>, <em>Vee Koue / Lamtyd</em>, <em>Vee Hitte</em>, <em>Bosluis / Parasiet Risiko</em>, <em>Oesvenster</em>, <em>Grondwerk / Plant</em>, <em>Koue-Eenhede</em>, <em>Byevlug / Bestuiwing</em> en <em>Sonbrand-Risiko</em>.",
+                "<strong>Tik Enige Ry vir Detail:</strong> Wys die presiese datum (<code>VIR YYYY-MM-DD</code> op toekomstige dae), terrein-hoogte (m bo see), dae sedert reën, SA FDI-syfer, gewone-taal boerderyraad en 'n <strong>BESPREEK MET JAKKALS</strong> knoppie.",
               ],
             },
           ],
@@ -1057,8 +1187,8 @@
             },
             {
               img: "assets/images/mockup_forecast_02.png",
-              cap_en: "Daily Rain, Temp & Wind",
-              cap_af: "Daaglikse Reën, Temp & Wind",
+              cap_en: "Daily Rain, Temp and Wind",
+              cap_af: "Daaglikse Reën, Temp en Wind",
             },
             {
               img: "assets/images/mockup_forecast_03.png",
@@ -1079,66 +1209,72 @@
           accent: "blue",
           short_en: "8. HD Charts & Zoom",
           short_af: "8. HD Grafieke & Zoem",
-          title_en: "8. HD CHARTS, 15X PINCH-ZOOM, MINIMAP & GANTT",
-          title_af: "8. HD GRAFIEKE, 15X INZOEM, MINIKAART & GANTT",
+          title_en: "8. HD CHARTS, PINCH-ZOOM, MINIMAP, NODE FILTER AND GANTT",
+          title_af: "8. HD GRAFIEKE, INZOEM, MINIKAART, FILTER EN GANTT",
           intro_en:
-            "Every sensor's analytical workstation. Master touch scrubbing, 5-minute HD drill-down, minimap navigation, and the TopBar ActionDrawer.",
+            "Every sensor's analytical workstation. Master touch scrubbing, mouse-wheel zoom, 5-minute HD drill-down, multi-node filtering, minimap navigation, and the TopBar ActionDrawer.",
           intro_af:
-            "Elke sensor se analitiese werkstasie. Bemeester aanraak-lesings, 5-minute HD-inboor, minikaart-navigasie en die Aksie-Laai.",
+            "Elke sensor se analitiese werkstasie. Bemeester aanraak-lesings, muiswiel-zoem, 5-minute HD-inboor, multi-node filtering, minikaart-navigasie en die Aksie-Laai.",
           blocks_en: [
             {
-              h: "Touch Gestures & Dynamic HD Drill-Down",
+              h: "Touch Gestures, Mouse-Wheel and Dynamic HD Drill-Down",
               items: [
-                "<strong>1-Finger Scrub:</strong> Slide across any line, bar, or Gantt strip to inspect exact SAST date/time, values, <strong>Min–Max Envelope Spread</strong>, pump duty <code>% ON</code>, and incident warnings.",
-                "<strong>2-Finger Pinch &amp; Pan (1.0x–15.0x):</strong> Pinch anywhere to zoom freely while the sticky left Y-axis stays locked in place.",
-                "<strong>Double-Tap Isolation &amp; HD Resolution:</strong> On dual charts, Double-Tap #1 expands that chart full-height. Double-Tap #2 and #3 drill into <strong>Dynamic High-Definition</strong> (down to <strong>5-minute resolution</strong>) centered on the exact timestamp you tapped! Use the TopDock orange <strong>HD Minimap</strong> (tap or drag to jump), <code>&lt; / &gt;</code> edge arrows to step adjacent slices, <code>[←]</code> to step up one level, or <code>RESET</code>.",
+                "<strong>1-Finger Scrub:</strong> Hold and slide across any line, bar, or Gantt strip to read exact SAST date and time, values, <strong>Min-Max Envelope Spread</strong>, pump duty <code>% ON</code>, and incident warnings.",
+                "<strong>2-Finger Pinch and Desktop Mouse-Wheel:</strong> Pinch anywhere on mobile or scroll the mouse wheel on desktop to zoom focally while the sticky left Y-axis stays locked in place.",
+                "<strong>Double-Tap HD Drill-Down Rules:</strong> <code>LIVE</code>, <code>6H</code>, and <code>24H</code> are already at maximum <strong>5-minute HD resolution</strong> (on dual charts, Double-Tap #1 expands full-height and #2 collapses back). On charts longer than 24 hours (<code>7D</code>, <code>30D</code>, <code>1Y</code>, <code>TOTAL</code>), Double-Tap (or tap <strong>HD+</strong> inside <code>▼</code>) drills down step-by-step (<code>2h → 30m → 5m</code>) centered right where you tapped.",
+                "<strong>HD Minimap and Slice Arrows:</strong> When in HD mode, the TopDock shows an orange viewport inside your full timeline. Tap or drag the minimap to jump, tap <code>&lt; / &gt;</code> edge arrows to step adjacent slices, tap <code>[←]</code> to go up one level, or <code>RESET</code>.",
               ],
             },
             {
-              h: "Flush TopBar ActionDrawer (▼) & Visual Color Key",
+              h: "TopBar Drawer (▼), Bottom Node Filter, Gantt and Color Key",
               items: [
-                "<strong>TopBar Controls (▼):</strong> Tap the <code>▼</code> chevron in the top-right to reveal instant Timechip switching, <code>[-] / [+]</code> precision zoom buttons, <code>BAR/%</code> (Pipes) or <code>kL/%</code> (Dams) unit toggle, Jakkals AI shortcut, and Smart PDF/CSV Export (if HD-zoomed, Export auto-selects your exact zoomed timestamps!). Tap <code>?</code> anytime inside the chart for the built-in guide.",
-                "<strong>Visual Color Key:</strong> Solid line + White Beacon Dot = verified telemetry; Shaded Cyan/Blue Band = Min–Max bucket spread; Bold Red Segments = Leaks, Overpressure, Rapid Drain, Overflow, or Signal Loss; Dashed Orange <code>PROJ</code> = short-term trend projection giving the latest reading clear tapping room.",
+                "<strong>Flush TopBar ActionDrawer (▼):</strong> Switch Timechips (locked cleanly until a node reaches enough install age), tap <code>[-] / [+]</code> step zoom, toggle <code>BAR/%</code> (Pipes) or <code>kL/%</code> (Dams), open Jakkals AI (<code>🐾</code>), or launch <strong>Smart Export (<code>↓</code>)</strong> (if zoomed into an HD slice, Export auto-selects <code>CUSTOM</code> with those exact timestamps). Multi-sensor charts auto-refresh live as new packets land. Tap <strong>?</strong> anytime for the built-in Chart User Guide.",
+                "<strong>BottomDock <code>FILTER NODES</code> Drawer:</strong> On multi-sensor charts (Overviews, Daily Logs, and Wolf Cave Battery/Signal), open the bottom bar to toggle individual camps on or off with <code>ALL</code> / <code>CLEAR</code> pills.",
+                "<strong>Gantt Duty Strip and Dam Dual-Tower Bars:</strong> Pipe and Dam charts pair curves with color-coded Gantt strips (masking pre-installation dates cleanly). On Multi-Dam charts, paired bars compare <code>Start</code> vs <code>End</code> volume with <code>Δ kL / %</code> badges. Archived events also display a collapsible <strong><code>ALERT NOTE AT ONSET</code></strong> banner showing Jakkals' exact push message when the event began.",
+                "<strong>Visual Color Key:</strong> Solid line with White Ring = verified telemetry; Shaded Band = Min-Max spread; Bold Red = Leaks, Overpressure, Rapid Drain, Overflow, or Signal Loss; Dashed Orange <code>PROJ</code> = short-term trend projection.",
               ],
             },
           ],
           blocks_af: [
             {
-              h: "Aanraak-Gebare & Dinamiese HD Resolusie",
+              h: "Aanraak-Gebare, Muiswiel en Dinamiese HD Resolusie",
               items: [
-                "<strong>1-Vinger Vryf:</strong> Gly oor enige lyn, staaf of Gantt-balk om presiese SAST datum/tyd, lesings, <strong>Min–Maks Variasie Band</strong>, pomp <code>% AAN</code> en gevare te inspekteer.",
-                "<strong>2-Vinger Knyp &amp; Skuif (1.0x–15.0x):</strong> Knyp om vrylik in te zoem terwyl die linker Y-as vasgespyker bly.",
-                "<strong>Dubbel-Tik Vergroot &amp; HD Boor:</strong> Op dubbel-grafieke maak Dubbel-Tik #1 daardie grafiek volhoogte. Dubbel-Tik #2 en #3 boor in na <strong>Hoë-Resolusie</strong> (tot op <strong>5-minute detail</strong>) presies waar jy getik het! Gebruik die oranje <strong>HD Minikaart</strong> (tik of sleep), <code>&lt; / &gt;</code> pyle vir aangrensende blokke, <code>[←]</code> om een vlak op te gaan, of <code>HERSTEL</code>.",
+                "<strong>1-Vinger Vryf:</strong> Hou en gly oor enige lyn, staaf of Gantt-balk om presiese SAST datum en tyd, lesings, <strong>Min-Maks Variasie Band</strong>, pomp <code>% AAN</code> en gevare te sien.",
+                "<strong>2-Vinger Knyp en Muiswiel:</strong> Knyp op jou foon of rol die muiswiel op rekenaar om fokaal in te zoem terwyl die linker Y-as vasgespyker bly.",
+                "<strong>Dubbel-Tik HD Reëls:</strong> <code>AKTIEF</code>, <code>6U</code> en <code>24U</code> is reeds op maksimum <strong>5-minute HD-detail</strong> (Dubbel-Tik #1 maak volhoogte, #2 sluit terug). Op grafieke langer as 24 uur (<code>7D</code>, <code>30D</code>, <code>1J</code>, <code>TOTAAL</code>) boor Dubbel-Tik (of <strong>HD+</strong> binne <code>▼</code>) in na <code>2u → 30m → 5m</code> presies waar jy getik het.",
+                "<strong>HD Minikaart en Pyle:</strong> In HD-modus wys die Boonste Balk 'n oranje venster binne die volle tydlyn. Tik of sleep die minikaart om te spring, gebruik <code>&lt; / &gt;</code> pyle, <code>[←]</code> om een vlak op te gaan, of <code>HERSTEL</code>.",
               ],
             },
             {
-              h: "Boonste Aksie-Laai (▼) & Visuele Sleutel",
+              h: "Aksie-Laai (▼), Onderste Node-Filter, Gantt en Sleutel",
               items: [
-                "<strong>Aksie-Laai (▼):</strong> Tik <code>▼</code> regs bo om tydperke te wissel, <code>[-] / [+]</code> stapsgewys te zoem, <code>BAR/%</code> (Pype) of <code>kL/%</code> (Damme) te skakel, Jakkals AI te vra, of PDF/CSV uit te voer (as jy HD-ingezoom is, kies Uitvoer outomaties jou presiese snit!). Tik <code>?</code> enige tyd vir hulp.",
-                "<strong>Kleur-Sleutel:</strong> Soliede Lyn + Wit Kol = geverifieerde lesing; Skadu-Band = Min–Maks variasie; Rooi Segmente = Lek, Oordruk, Vinnige Leegloop, Oorloop of Seinverlies; Gestippelde Oranje <code>PROJ</code> = korttermyn projeksie.",
+                "<strong>Boonste Aksie-Laai (▼):</strong> Wissel tydperke (gesluit tot sensor genoeg geskiedenis opgebou het), gebruik <code>[-] / [+]</code> zoem, skakel <code>BAR/%</code> (Pype) of <code>kL/%</code> (Damme), maak Jakkals AI (<code>🐾</code>) oop, of laai PDF/CSV af (as jy HD-ingezoom is, kies Uitvoer outomaties <code>AANPAS</code> vir daardie presiese snit). Multi-sensor grafieke vervars outomaties in lewendige modus. Tik <strong>?</strong> enige tyd vir die ingeboude Grafiek-Gids.",
+                "<strong>Onderste <code>FILTER NODES</code> Balk:</strong> Op multi-grafieke (Oorsigte, Daaglikse Logs en Battery/Sein), skuif die onderste balk oop om spesifieke kampe met <code>ALMAL</code> / <code>GEEN</code> aan of af te skakel.",
+                "<strong>Gantt Looptyd en Dam Staaf-Pare:</strong> Pyp- en Dam-grafieke wys kleur-gekodeerde Gantt-stroke (voor-installasie datums word skoon gemasker). Multi-Dam wys <code>Begin</code> vs <code>Einde</code> volume met <code>Δ kL / %</code> etikette. Argief-gebeure wys ook 'n invoubare <strong><code>KENNISGEWING BY BEGIN</code></strong> strook met Jakkals se presiese oomblik-boodskap.",
+                "<strong>Kleur-Sleutel:</strong> Soliede Lyn met Wit Kol = geverifieerde lesing; Skadu-Band = Min-Maks variasie; Rooi Segmente = Lek, Oordruk, Vinnige Leegloop, Oorloop of Seinverlies; Gestippelde Oranje <code>PROJ</code> = korttermyn projeksie.",
               ],
             },
           ],
           screens: [
             {
               img: "assets/images/mockup_archive_03.png",
-              cap_en: "15x Zoom & HD Minimap",
-              cap_af: "15x Inzoem & HD Minikaart",
+              cap_en: "Zoom and HD Minimap",
+              cap_af: "Inzoem en HD Minikaart",
             },
             {
               img: "assets/images/mockup_pipe_ind_02.png",
-              cap_en: "Pipe Envelope + Gantt",
-              cap_af: "Pyp-Band + Gantt",
+              cap_en: "Pipe Envelope and Gantt",
+              cap_af: "Pyp-Band en Gantt",
             },
             {
               img: "assets/images/mockup_dam_ind_02.png",
-              cap_en: "Dam kL / % + Gantt",
-              cap_af: "Dam kL / % + Gantt",
+              cap_en: "Dam kL / % and Gantt",
+              cap_af: "Dam kL / % en Gantt",
             },
             {
               img: "assets/images/mockup_rain_gauge_02.png",
-              cap_en: "Rain Projection & Bars",
-              cap_af: "Reën Projeksie & Stawe",
+              cap_en: "Rain Projection and Bars",
+              cap_af: "Reën Projeksie en Stawe",
             },
           ],
         },
@@ -1149,43 +1285,59 @@
           accent: "orange",
           short_en: "9. Jakkals & Archive",
           short_af: "9. Jakkals & Argief",
-          title_en: "9. JAKKALS AI ADVISOR & 5-YEAR EVENT ARCHIVE",
-          title_af: "9. JAKKALS KI ADVISEUR & 5-JAAR GEBEURE ARGIEF",
+          title_en: "9. JAKKALS AI, BAKKIE SYNC AND 9-TAB EVENT ARCHIVE",
+          title_af: "9. JAKKALS KI, BAKKIE SYNC EN 9-OORTJIE ARGIEF",
           intro_en:
-            "Turn field telemetry into clear decisions with dual-mode Jakkals AI, and explore every historical storm, leak, heatwave, and system log in the Archive.",
+            "Turn field telemetry into clear decisions with dual-mode Jakkals AI, keep working offline in zero-signal camps via Bakkie Sync, and explore every historical event in the 9-tab Archive.",
           intro_af:
-            "Verander telemetrie in duidelike besluite met tweemodus Jakkals KI, en verken elke storm, lek, hittegolf en stelsellog in die Argief.",
+            "Verander telemetrie in duidelike besluite met tweemodus Jakkals KI, werk sonder sein in die veld met Bakkie Sync, en verken elke historiese gebeurtenis in die 9-oortjie Argief.",
           blocks_en: [
             {
-              h: "Jakkals AI: Ontleed (Analyze) & Gesels (Chat)",
+              h: "Jakkals AI: Ontleed (Analyze), Gesels (Chat) and Oupa Jakkals",
               items: [
-                "<strong>Strategic vs. Plaas-Slim Personality:</strong> Toggle at the top of the Jakkals panel between <strong>Strategic</strong> (crisp, executive agronomic advisor) and <strong>Plaas-Slim</strong> (warm Karoo farm companion). Your choice is saved automatically.",
-                "<strong>Daily Signal Quota (Resets 00:00 SAST):</strong> The energy bar tracks your interactive AI prompts (default 15/day + 4s cooldown). Automated Midnight Briefings and Sunday Reports do <em>not</em> use your daily quota.",
-                "<strong>Analyze Shortcuts &amp; Persistent Chat:</strong> In <strong>ANALYZE</strong>, select any sensor, network, forecast day, or Yesterday's Summary. Jakkals even renders a 1-tap <code>GO TO [NODE]</code> shortcut button straight to flagged sensors! In <strong>CHAT</strong>, ask follow-up questions with edit/retry controls and full episodic memory of past incidents.",
+                "<strong>Strategic vs. Plaas-Slim Personality:</strong> Toggle at the top of Jakkals between <strong>Strategic</strong> (serious, executive agronomic advisor, locked automatically for formal PDF audits) and <strong>Plaas-Slim</strong> (warm Karoo veld companion). Saved automatically.",
+                '<strong>Full Entity and Multi-Window Intelligence:</strong> In <strong>ANALYZE</strong>, inspect <code>ALL_Farm</code>, <strong><code>SYSTEM TOPOLOGY</code></strong> (hydraulic chains, bottlenecks, and standalone nodes), <code>WEATHER &amp; FORECAST</code>, <strong><code>VYF STER</code></strong> (overall or single factor), <code>SIGNAL (RSSI)</code>, <code>BATTERY</code>, Overviews, Averages, or single sensors (including camps whose names contain "all", such as Waterfall or Valley), complete with 1-tap <code>GO TO [NODE]</code> shortcuts. In <strong>CHAT</strong>, Jakkals reads multiple timeframes (<code>24H</code>, <code>7D</code>, <code>30D</code>, <code>TOTAL</code>) directly without making you switch chips, with Edit and Retry controls.',
+                "<strong>Daily Quota, Goldilocks Alerts and Oupa Fallback:</strong> The energy bar tracks daily interactive prompts (default 15/day plus 4s cooldown; resets automatically at 00:00 SAST). Automated Midnight Briefings and Sunday Reports do <em>not</em> use quota, while user AI requests and PDF AI toggles do. Urgent push alerts include a 1-sentence <strong>Goldilocks</strong> contextual tip (12h anti-spam muzzle). If the primary AI model is busy, <strong>Oupa Jakkals</strong> steps in automatically as backup. <em>Always verify critical decisions in the veld.</em>",
               ],
             },
             {
-              h: "The 5-Year Digital Archive (Argief)",
+              h: "Bakkie Sync (Offline Field Queue)",
               items: [
-                "<strong>8 Event Categories:</strong> Swipe across <code>ALL</code>, <code>RAIN 💧</code>, <code>HEAT 🔥</code>, <code>WIND 🌪️</code>, <code>PIPES 🚰</code>, <code>DAMS 🌊</code>, <code>SYSTEM ⚙️</code> (Genesis, Hardware Activations, Weekly Reports), and <code>DIAGNOSTICS 📶</code> (RSSI &gt;4h dropouts &amp; Battery &lt;20% cliffs).",
-                "<strong>Unread Badges &amp; Voice Bubbles:</strong> Unviewed events glow in pulsing Jakkals Orange with a <code>NEW</code> tag. Tap any card to view its isolated timeline chart, tap the download icon for a single-event PDF/CSV, or scroll to the bottom and tap <code>LOAD MORE</code> for older weeks.",
+                "<strong>Chat Offline:</strong> Send a question with zero cell signal. It saves safely locally with a <strong><code>BAKKIE SYNC</code></strong> tap-to-send button (plus <code>✕</code> dismiss) right inside the chat bubble.",
+                "<strong>Analyze Offline:</strong> If you tap Analyze without signal, your latest request replaces any older queued entry (max 1 queued to protect your daily quota) and displays <strong><code>Queued analysis ready - TAP TO VIEW</code></strong> once synced. Quota-blocked entries are never falsely shown as completed analyses.",
+                "<strong>Settings Offline:</strong> Notification mute toggles, 8-hour snooze, and Power Tariff changes queue automatically and flush seamlessly when you drive back into signal (also visible inside Wolf Cave).",
+              ],
+            },
+            {
+              h: "The 5-Year 9-Tab Digital Archive (Argief)",
+              items: [
+                "<strong>9 Filter Tabs:</strong> Swipe across <code>ALL</code>, <code>RAIN 💧</code>, <code>HEAT 🔥</code>, <code>WIND 🌪️</code>, <code>PIPES 🚰</code>, <code>DAMS 🌊</code>, <code>SYSTEM ⚙️</code> (Genesis, Activations, Weekly Reports), <strong><code>JAKKALS 🐾</code></strong> (every saved Ontleed Q&amp;A with a <strong><code>ASK NEW FOLLOW-UP</code></strong> button), and <code>DIAGNOSTICS 📶</code> (RSSI &gt;4h dropouts and Battery &lt;20% cliffs).",
+                "<strong>Accurate Farm Totals, Critical Low and Sunday .ZIP:</strong> Unread cards glow orange with a <code>NEW</code> tag, and a paw icon (<code>🐾</code>) marks events carrying an onset <code>jakkals_note</code>. Daily Dam cards show true summed net farm <code>kL</code> change and capacity-weighted <code>%</code>, and Dam <code>critical_low</code> cards show remaining <code>%</code>/<code>kL</code> (distinct from rapid drain and overflow). Tap the download icon for offline PDF/CSV exports, tap <code>LOAD MORE</code> for older weeks, and receive a signed <strong>14-day 7-Day Raw CSV <code>.ZIP</code> bundle link</strong> every Sunday night via email.",
               ],
             },
           ],
           blocks_af: [
             {
-              h: "Jakkals KI: Ontleed & Gesels",
+              h: "Jakkals KI: Ontleed, Gesels en Oupa Jakkals",
               items: [
-                "<strong>Strategies vs. Plaas-Slim Modus:</strong> Wissel bo in die Jakkals-paneel tussen <strong>Strategies</strong> (bondige, professionele landbou-adviseur) en <strong>Plaas-Slim</strong> (warm Karoo plaas-metgesel). Jou keuse word gestoor.",
-                "<strong>Daaglikse Sein Kwota (Herstel 00:00 SAST):</strong> Die energie-balk wys jou interaktiewe navrae (standaard 15/dag + 4s afkoel). Outomatiese Middernag- en Sondag-verslae gebruik <em>nie</em> jou kwota nie.",
-                "<strong>Direkte Skakels &amp; Kletsgeheue:</strong> In <strong>ONTLEED</strong> kan Jakkals 'n direkte <code>GAAN NA [SENSOR]</code> knoppie wys na probleme. In <strong>GESELS</strong> kan jy vrae vra met wysig/probeer-weer knoppies en geheue van vorige insidente.",
+                "<strong>Strategies vs. Plaas-Slim Modus:</strong> Wissel bo in Jakkals tussen <strong>Strategies</strong> (ernstige, uitvoerende landbou-adviseur, outomaties vasgestel vir PDF-oudits) en <strong>Plaas-Slim</strong> (warm Karoo plaas-metgesel).",
+                "<strong>Volle Topologie- en Multi-Venster Toegang:</strong> In <strong>ONTLEED</strong>, kies <code>HELE PLAAS</code>, <strong><code>STELSEL UITLEG</code></strong> (hidrouliese vloei-kettings en knelpunte), <code>WEER &amp; VOORSPELLING</code>, <strong><code>VYF STER</code></strong>, <code>SEIN (RSSI)</code>, <code>BATTERY</code>, Oorsigte of enkel sensors, met <code>GAAN NA [SENSOR]</code> knoppies. In <strong>GESELS</strong> lees Jakkals verskeie tydperke (<code>24U</code>, <code>7D</code>, <code>30D</code>, <code>TOTAAL</code>) direk met Wysig en Probeer-weer knoppies.",
+                "<strong>Daaglikse Kwota, Goldilocks en Oupa Jakkals:</strong> Die energie-balk wys jou interaktiewe navrae (standaard 15/dag plus 4s afkoel; herstel outomaties 00:00 SAST). Outomatiese Middernag- en Sondag-verslae gebruik <em>nie</em> kwota nie; interaktiewe navrae en PDF KI-skakelaars wel. Dringende alarms sluit 'n 1-sin strategiese wenk in (12u anti-geraas demper). As die hoofmodel besig is, help <strong>Oupa Jakkals</strong> outomaties. <em>Bevestig kritiese besluite altyd in die veld.</em>",
               ],
             },
             {
-              h: "Die 5-Jaar Digitale Argief",
+              h: "Bakkie Sync (Aflyn Veld-Ry)",
               items: [
-                "<strong>8 Gebeure Kategorieë:</strong> Vee tussen <code>ALLES</code>, <code>REËN 💧</code>, <code>HITTE 🔥</code>, <code>WIND 🌪️</code>, <code>PYPE 🚰</code>, <code>DAMME 🌊</code>, <code>STELSEL ⚙️</code> (Inisialisering, Aktiverings, Weeklikse Verslae) en <code>DIAGNOSTIEK 📶</code> (Seinverlies &gt;4u &amp; Battery &lt;20%).",
-                "<strong>Ongeleesde Kentekens &amp; Aflaai:</strong> Nuwe gebeure pols oranje met 'n <code>NUUT</code> kenteken. Tik enige kaart vir sy geïsoleerde grafiek, tik die aflaai-ikoon vir 'n enkel-insedent PDF/CSV, of tik <code>LAAI MEER</code> onderaan vir ouer weke.",
+                "<strong>Gesels Aflyn:</strong> Vra 'n vraag sonder sein. Dit stoor veilig plaaslik met 'n <strong><code>BAKKIE SYNC</code></strong> knoppie (plus <code>✕</code> verwyder) binne die kletsborrel.",
+                "<strong>Ontleed Aflyn:</strong> Jou nuutste Ontleed-navraag vervang enige ouer navraag in die ry (maks 1 om jou kwota te beskerm) en wys <strong><code>Gestoorde ontleding gereed - TIK OM TE KYK</code></strong> sodra jy opvang kry.",
+                "<strong>Instellings Aflyn:</strong> Kennisgewing-skakelaars, 8-uur sluimer en Kragtarief-veranderings stoor ook plaaslik en sinkroniseer outomaties sodra sein terugkeer.",
+              ],
+            },
+            {
+              h: "Die 5-Jaar 9-Oortjie Digitale Argief",
+              items: [
+                "<strong>9 Filter Oortjies:</strong> Vee tussen <code>ALLES</code>, <code>REËN 💧</code>, <code>HITTE 🔥</code>, <code>WIND 🌪️</code>, <code>PYPE 🚰</code>, <code>DAMME 🌊</code>, <code>STELSEL ⚙️</code> (Inisialisering, Aktiverings, Weeklikse Verslae), <strong><code>JAKKALS 🐾</code></strong> (elke gestoorde Ontleed-antwoord met <strong><code>VRA OPVOLG</code></strong> knoppie), en <code>DIAGNOSTIEK 📶</code> (Seinverlies &gt;4u en Battery &lt;20%).",
+                "<strong>Akkurate Plaas-Totale, Krities Laag en Sondag .ZIP:</strong> Nuwe kaarte pols oranje met <code>NUUT</code>, en 'n poot-ikoon (<code>🐾</code>) wys wanneer 'n <code>jakkals_note</code> aangeheg is. Daaglikse Dam-kaarte wys ware gesamentlike netto <code>kL</code> verandering en kapasiteit-geweegde <code>%</code>, en Dam <code>critical_low</code> wys oorblywende <code>%</code>/<code>kL</code>. Tik <code>LAAI MEER</code> vir ouer weke. Elke Sondagaand kry jy ook 'n getekende <strong>14-dae 7-Dae Rou CSV <code>.ZIP</code> skakel</strong> per e-pos.",
               ],
             },
           ],
@@ -1197,8 +1349,8 @@
             },
             {
               img: "assets/images/mockup_jakkals_02.png",
-              cap_en: "Color-Coded Insights & Shortcuts",
-              cap_af: "Insigte & Direkte Skakels",
+              cap_en: "Color-Coded Insights and Shortcuts",
+              cap_af: "Insigte en Direkte Skakels",
             },
             {
               img: "assets/images/mockup_jakkals_03.png",
@@ -1229,61 +1381,81 @@
           accent: "cyan",
           short_en: "10. Cave, PDF & Web",
           short_af: "10. Grot, PDF & Web",
-          title_en: "10. WOLF CAVE, VECTOR PDF EXPORTS & 3-PANE WEB",
-          title_af: "10. WOLF-GROT, VEKTOR PDF UITVOERE & 3-PANEEL WEB",
+          title_en:
+            "10. WOLF CAVE, POWER TARIFF, PDF EXPORTS, DELETION AND 3-PANE WEB",
+          title_af:
+            "10. WOLF-GROT, KRAGTARIEF, PDF UITVOERE, UITWISSING EN WEB",
           intro_en:
-            "Fine-tune notifications & 8-hour snooze, inspect battery/RSSI diagnostics, compile executive PDFs, expand your network, or run StilSein on your office monitor.",
+            "Manage alerts and 8-hour snooze, Eskom or Municipal power tariffs, diagnostic sensor pickers, subscription references, offline vector PDFs, OTP account deletion, and the 3-Pane Desktop Web Portal.",
           intro_af:
-            "Stel kennisgewings & 8-uur sluimer, inspekteer battery/RSSI diagnostiek, genereer PDF-verslae, brei jou netwerk uit of werk vanaf jou rekenaar.",
+            "Bestuur alarms en 8-uur sluimer, Eskom of Munisipale tariewe, diagnostiek sensor-kiesers, intekening-verwysings, aflyn PDF-verslae, OTP rekening-uitwissing en die 3-Paneel Web Portaal.",
           blocks_en: [
             {
-              h: "Wolf Cave Settings & Network Expansion",
+              h: "Wolf Cave Settings, Power Tariff and Diagnostics",
               items: [
-                "<strong>Granular Alerts &amp; 8-Hour Veld Snooze:</strong> Mute or enable push channels individually (Rain, Dams, Pipes, Health), or tap <strong>SNOOZE ALARMS (8 HOURS)</strong> during pipe repairs.",
-                "<strong>Diagnostics, Cache Sync &amp; Preferences:</strong> View each sensor's installation age, green/orange/red health dot, and double-tap Battery/RSSI graphs for fullscreen history. Switch Light/Dark themes, EN/AF language, or tap <strong>CLEAR CACHE &amp; SYNC</strong> to force a fresh vault download.",
-                "<strong>Subscription &amp; Upsell Cart:</strong> View your live MRR and tap <strong>EXPAND NETWORK (+ ADD NODE)</strong> to request new sensors via map pin-dropper, hydraulic link selectors, and local installers.",
+                "<strong>Granular Alerts and 8-Hour Veld Snooze:</strong> Mute or enable channels individually (Rain, Dams, Pipes, Health), or tap <strong>SNOOZE ALARMS (8 HOURS)</strong> during pipe repairs.",
+                "<strong>Pump Power and Tariff:</strong> Choose between <strong>Eskom Direct (Ruraflex TOU)</strong>, <strong>Municipal TOU</strong> (tap custom Winter/Summer peak hours plus a <strong>Weekdays Only</strong> switch and empty-hour warning), or <strong>Solar / Diesel / Flat Tariff</strong> (disables peak alerts).",
+                "<strong>Hardware Diagnostics and Sensor Multi-Picker:</strong> Check install age and health dots (Green, Orange, Red) for every node. Double-tap (or tap expand) on the Battery or RSSI mini-chart to launch the <strong><code>CRITICAL / ALL / CLEAR</code> sensor picker</strong> before plotting fullscreen.",
+                "<strong>Subscription, Expansion and Persistent Preferences:</strong> View your live MRR, account status badge, due date, tap-to-copy EFT reference, bank details (when due or in grace), and <strong>EXPAND NETWORK (+ ADD NODE)</strong> (DIY kits currently marked Coming Soon). Switch Light/Dark theme, EN/AF language, <strong>Sound</strong> and <strong>Vibrate</strong> (saved permanently on device), <strong>CLEAR CACHE &amp; SYNC</strong>, Privacy/Terms links, and Logout.",
               ],
             },
             {
-              h: "Executive PDFs, Custom Exports & 3-Pane Web",
+              h: "OTP Account Deletion and 30-Day Recovery",
               items: [
-                "<strong>2-Mode Export Panel:</strong> Switch between <strong>EXECUTIVE AUDIT</strong> (compiles a complete 7-day dossier: System Health, Rain Totals, Pipe Runtime ON/OFF %, Dam kL Deltas, 14-day Weather, mirroring the automatic Sunday Night Protocol) and <strong>CUSTOM EXPORT</strong> (any timechip or custom range, multi-node filter, <code>Include Jakkals AI</code> quota switch, vector PDF charts, or raw CSV).",
-                "<strong>Ultrawide 3-Pane Web Portal:</strong> Open StilSein on a desktop browser (&gt;850px dual-pane / ≥1400px triple-pane) with draggable vertical splitters: Left locked 3x3 Omni-Hub, Middle Radar Map / Gauges, and Right Embedded HD Chart.",
+                "<strong>2-Step Security (Delete Account and Data):</strong> Type your exact Farm Name to email a 6-digit OTP to the registered account owner (valid 10 minutes; demo farms safely reset only your local session without altering shared demo data).",
+                "<strong>Immediate Deactivation and 30-Day Grace Window:</strong> Once verified, your Farm Key stops working immediately and your farm hibernates for 30 days before permanent POPIA purge (email <code>admin@stilsein.co.za</code> within 30 days to restore). Minimal billing invoice snapshots are retained solely as required by South African tax law (SARS 5-year rule).",
+              ],
+            },
+            {
+              h: "2-Mode Vector PDF / CSV Exports and 3-Pane Web Portal",
+              items: [
+                "<strong>Executive Audit PDF:</strong> Compiles a full 7-day dossier: System Health, honest Camp Rain Totals (never overwriting a dry <code>0.0mm</code> hardware gauge with satellite estimates), Pipe Runtime, <strong>Eskom Peak %</strong>, Dry-Pump flags, Dam <code>kL</code> balances, <strong>Vyf Ster Agronomic Index</strong> table, and 14-day Weather (with optional Jakkals AI toggle showing remaining quota).",
+                "<strong>Custom Export and Offline Incident PDFs:</strong> Pick any timechip or custom range, choose single nodes, Overviews, or Diagnostics (<code>Battery %</code>, <code>Signal RSSI</code>, or <strong><code>Battery + Signal</code></strong>), filter camps with the funnel icon, and export Vector PDF or CSV. Mixed-farm <strong>All Camps</strong> exports automatically split charts by unit (<code>mm</code>, <code>Bar</code>, <code>%</code>) and plot accurately by <strong>timestamp</strong> so newer or gapped sensors align cleanly. Degree symbols (<code>°C</code>) render natively, and Archive incident PDFs/CSVs compile <strong>100% on-device offline</strong> when AI is toggled off.",
+                "<strong>Ultrawide 3-Pane Web Portal:</strong> Open on desktop (&gt;850px dual-pane / ≥1400px triple-pane) with draggable vertical splitters: Left locked 3x3 Omni-Hub, Middle Radar Map or Gauges, and Right Embedded HD Chart, plus a top-right <strong>Fullscreen</strong> toggle.",
               ],
             },
           ],
           blocks_af: [
             {
-              h: "Wolf-Grot Instellings & Netwerk Uitbreiding",
+              h: "Wolf-Grot Instellings, Kragtarief en Diagnostiek",
               items: [
-                "<strong>Kennisgewings &amp; 8-Uur Sluimer:</strong> Skakel alarms per module aan/af (Reën, Damme, Pype, Gesondheid), of druk <strong>SLUIMER ALARMS (8 UUR)</strong> tydens pypherstelwerk.",
-                "<strong>Diagnostiek, Kasgeheue &amp; Voorkeure:</strong> Sien elke sensor se ouderdom, groen/oranje/rooi status-kol, en dubbel-tik Battery/RSSI grafieke vir volskerm-geskiedenis. Wissel Donker/Lig tema, EN/AF taal, of tik <strong>MAAK KASGEHEUE SKOON</strong> vir 'n vars sinkronisasie.",
-                "<strong>Intekening &amp; Uitbreiding:</strong> Sien jou maandelikse MRR en tik <strong>BREI NETWERK UIT (+ VOEG BY)</strong> om nuwe sensors via kaart-pennetjies en plaaslike installeerders by te voeg.",
+                "<strong>Kennisgewings en 8-Uur Sluimer:</strong> Skakel alarms per module aan of af (Reën, Damme, Pype, Gesondheid), of druk <strong>SLUIMER ALARMS (8 UUR)</strong> tydens pypherstelwerk.",
+                "<strong>Pomp Krag en Tarief:</strong> Kies tussen <strong>Eskom Direk (Ruraflex TOU)</strong>, <strong>Munisipale TOU</strong> (kies eie Winter/Somer spitsure plus 'n <strong>Slegs Weeksdae</strong> skakelaar), of <strong>Sonkrag / Diesel / Vaste Tarief</strong>.",
+                "<strong>Diagnostiek en Sensor-Kieser:</strong> Kyk na installasie-ouderdom en gesondheidskolle (Groen, Oranje, Rooi). Dubbel-tik die Battery- of RSSI-grafiek vir die <strong><code>KRITIES / ALMAL / GEEN</code> sensor-kieser</strong> voor volskerm oopmaak.",
+                "<strong>Intekening, Uitbreiding en Voorkeure:</strong> Sien jou MRR, rekeningstatus, sperdatum, tik-om-te-kopieer EFT-verwysing, bankbesonderhede (wanneer betaalbaar) en <strong>BREI NETWERK UIT (+ VOEG BY)</strong>. Wissel Donker/Lig tema, EN/AF taal, <strong>Klank</strong> en <strong>Vibrasie</strong> (permanent gestoor), <strong>MAAK KASGEHEUE SKOON</strong>, Privaatheid/Voorwaardes en Teken Uit.",
               ],
             },
             {
-              h: "Uitvoerende PDFs, Pasgemaakte Uitvoer & 3-Paneel Web",
+              h: "OTP Rekening-Uitwissing en 30-Dae Hersteltyd",
               items: [
-                "<strong>2-Modus Uitvoer Paneel:</strong> Kies tussen <strong>UITVOERENDE OUDIT</strong> (7-dae verslag met Gesondheid, Reëntotale, Pomp AAN/AF %, Dam kL balanse en 14-dae Weer, dieselfde as Sondagaand se outomatiese verslag) en <strong>AANPASBAAR</strong> (enige tydperk, sensor-filter, opsionele Jakkals KI-skakelaar, vektor PDF grafieke of rou CSV).",
-                "<strong>Wyeskerm 3-Paneel Web Portaal:</strong> Gebruik StilSein op jou kantoorrekenaar met verskuifbare verdelers: Linker Omni-Hub, Middel Satelliet Radar / Meters, en Regter Ingeboude HD-Grafiek.",
+                "<strong>2-Stap Sekuriteit (Vee Rekening en Data Uit):</strong> Tik jou presiese Plaasnaam in om 'n 6-syfer OTP na die eienaar se e-pos te stuur (10 min geldig; demo-plase herstel net jou plaaslike sessie veilig).",
+                "<strong>Onmiddellike Deaktivering en 30-Dae Genadetyd:</strong> Na verifikasie deaktiveer jou Plaas Sleutel dadelik en jou plaas hiberneer vir 30 dae voor permanente POPIA uitwissing (kontak <code>admin@stilsein.co.za</code> binne 30 dae vir herstel). Minimale faktuur-rekords word slegs vir Suid-Afrikaanse belastingwet (SARS 5-jaar reël) behou.",
+              ],
+            },
+            {
+              h: "2-Modus Vektor PDF / CSV Uitvoere en 3-Paneel Web",
+              items: [
+                "<strong>Uitvoerende Oudit PDF:</strong> 7-dae verslag met Gesondheid, eerlike Reëntotale (oorskryf nooit 'n droë <code>0.0mm</code> meter met satelliet-reën nie), Pomptyd, <strong>Eskom Spits %</strong>, Dam <code>kL</code> balanse, <strong>Vyf Ster Landbou-Indeks</strong> tabel en 14-dae Weer (met opsionele Jakkals KI-kwotaskakelaar).",
+                "<strong>Aanpasbare en Aflyn Insident PDFs:</strong> Kies enige tydperk, enkel sensors, Oorsigte of Diagnostiek (<code>Battery %</code>, <code>Sein RSSI</code>, of <strong><code>Battery + Sein</code></strong>), filter kampe met die tregter-ikoon, en voer Vektor PDF of CSV uit. Gemengde <strong>Alle Kampe</strong> uitvoere skei grafieke outomaties volgens eenheid (<code>mm</code>, <code>Bar</code>, <code>%</code>) en plot volgens <strong>tydstempel</strong> sodat sensors presies oplyn. Argief insident PDFs en CSVs word <strong>100% aflyn op jou toestel</strong> saamgestel as KI af is.",
+                "<strong>Wyeskerm 3-Paneel Web Portaal:</strong> Op rekenaar (&gt;850px dubbel / ≥1400px drie-paneel) met verskuifbare verdelers: Linker Omni-Hub, Middel Radar of Meters, Regter Ingeboude HD-Grafiek, plus 'n <strong>Volskerm</strong> knoppie regs bo.",
               ],
             },
           ],
           screens: [
             {
               img: "assets/images/mockup_wolfcave_01.png",
-              cap_en: "Wolf Cave & 8h Snooze",
-              cap_af: "Wolf-Grot & 8u Sluimer",
+              cap_en: "Wolf Cave and 8h Snooze",
+              cap_af: "Wolf-Grot en 8u Sluimer",
             },
             {
               img: "assets/images/mockup_wolfcave_02.png",
-              cap_en: "Battery & RSSI Diagnostics",
-              cap_af: "Battery & RSSI Diagnostiek",
+              cap_en: "Battery and RSSI Diagnostics",
+              cap_af: "Battery en RSSI Diagnostiek",
             },
             {
               img: "assets/images/mockup_upsell_01.png",
-              cap_en: "Network Expansion & MRR",
-              cap_af: "Netwerk Uitbreiding & MRR",
+              cap_en: "Network Expansion and MRR",
+              cap_af: "Netwerk Uitbreiding en MRR",
             },
             {
               img: "assets/images/export_page_pdf_mockup.png",
@@ -1292,10 +1464,67 @@
             },
             {
               img: "assets/images/export_page_incident_mockup.png",
-              cap_en: "3-Pane Desktop Web Portal",
-              cap_af: "3-Paneel Rekenaar Portaal",
+              cap_en: "3-Pane Desktop / Export View",
+              cap_af: "3-Paneel Web / Uitvoer Aansig",
             },
           ],
+        },
+
+        {
+          id: "ch11",
+          code: "CH-11",
+          accent: "emerald",
+          short_en: "11. Field FAQ",
+          short_af: "11. Veld Gids & Hulp",
+          title_en: "11. QUICK TROUBLESHOOTING, FIELD FAQ AND HQ SUPPORT",
+          title_af: "11. VINNIGE FOUTOPLOSSING, VRAE EN HQ ONDERSTEUNING",
+          intro_en:
+            "Common questions from South African farms so you can resolve field checks quickly before phoning support.",
+          intro_af:
+            "Algemene vrae vanaf Suid-Afrikaanse plase sodat jy vinnig dinge in die veld kan nagaan voor jy hulp skakel.",
+          blocks_en: [
+            {
+              h: "Where Do I Go To Find...?",
+              items: [
+                "<strong>Why didn't I get a push alarm?</strong> Check <em>Wolf Cave → Notifications</em> toggles, confirm no orange <strong>8-Hour Snooze</strong> banner is active at the top, and verify phone OS notification permissions (including separate Rain, Pipe/Dam, Battery, and Signal channels on Android).",
+                "<strong>Sensor shows <code>OFFLINE (&gt;4H)</code> or weak RSSI (<code>&lt;-105 dBm</code>):</strong> Inspect the sensor battery or solar panel, antenna connection and water ingress, tree canopy growth blocking line-of-sight, and confirm the LoRaWAN Gateway has power and internet backhaul.",
+                "<strong>Red <code>&gt;24H SIGNAL LOST</code> vs orange <code>OFFLINE CACHE</code>:</strong> <strong>Red</strong> means the field hardware stopped sending uplinks to the cloud. <strong>Orange</strong> means your phone hasn't had signal to sync fresh cloud data. Pull down once back in range.",
+                "<strong>My readings look stale after a farm expansion:</strong> Open <em>Wolf Cave → Clear Cache &amp; Sync</em> to pull newly provisioned sensors immediately.",
+                "<strong>Why is Jakkals AI greyed out?</strong> Either you hit your daily quota (resets automatically at <strong>00:00 SAST</strong>) or the 4-second cooldown timer is active. Automated midnight briefings, Sunday reports, and raw PDF/CSV exports still work normally.",
+              ],
+            },
+            {
+              h: "Direct StilSein HQ Support and Hardware Guides",
+              items: [
+                "<strong>WhatsApp Support:</strong> <a href='https://wa.me/27718162636' target='_blank' rel='noopener noreferrer' class='text-[#25D366] font-bold underline'>+27 71 816 2636</a> (fastest for urgent field checks and DIY custom kits).",
+                "<strong>Email HQ:</strong> <a href='mailto:admin@stilsein.co.za' class='text-stilsein-blue font-bold underline'>admin@stilsein.co.za</a> (billing, reactivation within 30 days, topography updates, technical queries).",
+                "<strong>Private LNS / TTN Setup:</strong> Follow our step-by-step webhook manual at <a href='ttn_gids.html' class='text-jakkals-orange font-bold underline'>stilsein.co.za/ttn_gids.html</a>.",
+                "<strong>Company and Legal:</strong> StilSein Industries (Pty) Ltd • CIPC: <code>2026/801527/07</code> • 23 Prospect Hill, Gqeberha, 6001, South Africa • <a href='privacy.html' class='text-stilsein-blue underline'>Privacy Policy</a> • <a href='terms.html' class='text-stilsein-blue underline'>Terms of Service</a>.",
+              ],
+            },
+          ],
+          blocks_af: [
+            {
+              h: "Waar Gaan Ek Om Te Vind...?",
+              items: [
+                "<strong>Hoekom het ek nie 'n kennisgewing gekry nie?</strong> Gaan <em>Wolf-Grot → Kennisgewings</em> skakelaars na, bevestig geen oranje <strong>8-Uur Sluimer</strong> banier is bo aktief nie, en kyk na jou foon se stelsel-toestemmings (insluitend aparte Reën-, Pyp/Dam-, Battery- en Sein-kanale op Android).",
+                "<strong>Sensor wys <code>SEIN VERLOOR (&gt;4U)</code> of swak RSSI (<code>&lt;-105 dBm</code>):</strong> Inspekteer battery of sonpaneel, antenna-koppeling en vog, bome wat die siglyn blokkeer, en bevestig die Basisstasie het krag en internet.",
+                "<strong>Verskil tussen rooi <code>&gt;24U SEIN VERLOOR</code> en oranje <code>AFLYN GEHEUE</code>:</strong> <strong>Rooi</strong> beteken die veldsensor het opgehou opdaterings stuur. <strong>Oranje</strong> beteken jou foon het nie internetsein gehad nie. Trek die skerm af sodra jy opvang kry.",
+                "<strong>Nuwe sensors wys nie dadelik nie:</strong> Gaan na <em>Wolf-Grot → Maak Kasgeheue Skoon</em> om jou vars netwerk dadelik af te laai.",
+                "<strong>Hoekom is Jakkals KI grys?</strong> Jou daaglikse kwota is bereik (herstel outomaties om <strong>00:00 SAST</strong>) of die 4-sekonde afkoeltyd loop. Outomatiese middernag-verslae en rou PDF/CSV uitvoere werk steeds normaal.",
+              ],
+            },
+            {
+              h: "Direkte StilSein HQ Hulp en Hardeware Gidse",
+              items: [
+                "<strong>WhatsApp Hulp:</strong> <a href='https://wa.me/27718162636' target='_blank' rel='noopener noreferrer' class='text-[#25D366] font-bold underline'>+27 71 816 2636</a> (vinnigste vir veld-ondersteuning en DIY pasgemaakte stelle).",
+                "<strong>E-pos HQ:</strong> <a href='mailto:admin@stilsein.co.za' class='text-stilsein-blue font-bold underline'>admin@stilsein.co.za</a> (rekeninge, heraktivering binne 30 dae, topografie-opdaterings, tegniese navrae).",
+                "<strong>Privaat LNS / TTN Opstelling:</strong> Volg ons stap-vir-stap gids by <a href='ttn_gids.html' class='text-jakkals-orange font-bold underline'>stilsein.co.za/ttn_gids.html</a>.",
+                "<strong>Maatskappy en Wetlik:</strong> StilSein Industries (Pty) Ltd • CIPC: <code>2026/801527/07</code> • 23 Prospect Hill, Gqeberha, 6001, Suid-Afrika • <a href='privacy.html' class='text-stilsein-blue underline'>Privaatheidsbeleid</a> • <a href='terms.html' class='text-stilsein-blue underline'>Diensvoorwaardes</a>.",
+              ],
+            },
+          ],
+          screens: [],
         },
       ];
 
@@ -1339,6 +1568,82 @@
 
       const openChapterIds = new Set(["ch1"]);
 
+      function escapeAttr(str) {
+        return String(str || "")
+          .replace(/<[^>]+>/g, " ")
+          .replace(/&/g, " ")
+          .replace(/"/g, " ")
+          .replace(/'/g, " ")
+          .replace(/\s+/g, " ")
+          .toLowerCase();
+      }
+
+      function escapeRegExp(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }
+
+      function highlightTextNodes(rootEl, terms) {
+        if (!rootEl || !terms.length) return 0;
+        const pattern = new RegExp(
+          "(" + terms.map(escapeRegExp).join("|") + ")",
+          "gi",
+        );
+        const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            const tag = node.parentNode?.nodeName;
+            if (
+              tag === "SCRIPT" ||
+              tag === "STYLE" ||
+              tag === "MARK" ||
+              tag === "BUTTON" ||
+              tag === "SVG"
+            ) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          },
+        });
+
+        const targets = [];
+        let curr;
+        while ((curr = walker.nextNode())) {
+          pattern.lastIndex = 0;
+          if (pattern.test(curr.nodeValue)) {
+            targets.push(curr);
+          }
+        }
+
+        let matchCount = 0;
+        targets.forEach((textNode) => {
+          const text = textNode.nodeValue;
+          pattern.lastIndex = 0;
+          const frag = document.createDocumentFragment();
+          let lastIdx = 0;
+          let m;
+          while ((m = pattern.exec(text)) !== null) {
+            if (m.index > lastIdx) {
+              frag.appendChild(
+                document.createTextNode(text.slice(lastIdx, m.index)),
+              );
+            }
+            const mark = document.createElement("mark");
+            mark.className = "stilsein-hl";
+            mark.textContent = m[0];
+            frag.appendChild(mark);
+            lastIdx = m.index + m[0].length;
+            matchCount++;
+          }
+          if (lastIdx < text.length) {
+            frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+          }
+          textNode.parentNode.replaceChild(frag, textNode);
+        });
+        return matchCount;
+      }
+
       function renderManual() {
         const lang = window.currentLang || "en";
         const labels = uiLabels[lang] || uiLabels.en;
@@ -1360,7 +1665,6 @@
         const tickerEl = document.getElementById("ticker-text");
         if (tickerEl) tickerEl.innerText = window.i18nPhrases[0];
 
-        // Render Quick-Jump Pills
         document.getElementById("chapter-jump-pills").innerHTML =
           MANUAL_CHAPTERS.map((ch) => {
             const st = ACCENT_MAP[ch.accent] || ACCENT_MAP.blue;
@@ -1374,7 +1678,6 @@
             `;
           }).join("");
 
-        // Render All 10 Chapters
         const container = document.getElementById("manual-chapters-container");
         container.innerHTML = MANUAL_CHAPTERS.map((ch, chIdx) => {
           const st = ACCENT_MAP[ch.accent] || ACCENT_MAP.blue;
@@ -1382,12 +1685,13 @@
           const intro = lang === "af" ? ch.intro_af : ch.intro_en;
           const blocks = lang === "af" ? ch.blocks_af : ch.blocks_en;
           const isOpen = openChapterIds.has(ch.id);
+          const hasScreens = Array.isArray(ch.screens) && ch.screens.length > 0;
 
           const blocksHtml = blocks
             .map(
               (blk) => `
               <div class="bg-stilsein-dark/65 border border-white/10 rounded-xl p-4 sm:p-5">
-                <h4 class="${st.text} font-octasquares font-bold text-[11px] tracking-[0.18em] uppercase mb-3">${blk.h}</h4>
+                <h4 class="${st.text} font-octasquares font-bold text-[11px] tracking-[0.16em] uppercase mb-3">${blk.h}</h4>
                 <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 leading-relaxed list-disc pl-4">
                   ${blk.items.map((it) => `<li>${it}</li>`).join("")}
                 </ul>
@@ -1396,49 +1700,66 @@
             )
             .join("");
 
-          const screensHtml = ch.screens
-            .map((sc, scIdx) => {
-              const scCap = lang === "af" ? sc.cap_af : sc.cap_en;
-              const isLandscapeMock =
-                sc.img.includes("desktop") || sc.img.includes("export_pdf");
-              const frameCls = isLandscapeMock
-                ? "h-44 sm:h-48 w-auto max-w-[260px]"
-                : "h-56 sm:h-64 w-auto aspect-[1/2]";
-              return `
-                <button
-                  type="button"
-                  onclick="openChapterLightbox(${chIdx}, ${scIdx})"
-                  class="shrink-0 flex flex-col items-center group cursor-pointer bg-stilsein-dark/45 border border-white/10 hover:${st.pillBorder} rounded-xl p-3 transition-all"
-                >
-                  <div class="${frameCls} flex items-center justify-center mb-2">
-                    <img
-                      src="${sc.img}"
-                      alt="${scCap}"
-                      loading="lazy"
-                      onerror="this.style.opacity=0.25"
-                      class="w-full h-full object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.85)] group-hover:scale-[1.03] transition-transform"
-                    />
-                  </div>
-                  <span class="text-[10px] font-bold ${st.text} uppercase tracking-wider max-w-[160px] truncate">${scCap}</span>
-                </button>
-              `;
-            })
-            .join("");
+          const screensHtml = hasScreens
+            ? ch.screens
+                .map((sc, scIdx) => {
+                  const scCap = lang === "af" ? sc.cap_af : sc.cap_en;
+                  const isLandscapeMock =
+                    sc.img.includes("desktop") ||
+                    sc.img.includes("export_page_");
+                  const frameCls = isLandscapeMock
+                    ? "h-44 sm:h-48 w-auto max-w-[260px] sm:max-w-[280px]"
+                    : "h-56 sm:h-64 w-auto aspect-[1/2]";
+                  return `
+                    <button
+                      type="button"
+                      onclick="openChapterLightbox(${chIdx}, ${scIdx})"
+                      class="shrink-0 flex flex-col items-center group cursor-pointer bg-stilsein-dark/45 border border-white/10 hover:${st.pillBorder} rounded-xl p-3 transition-all"
+                    >
+                      <div class="${frameCls} flex items-center justify-center mb-2">
+                        <img
+                          src="${sc.img}"
+                          alt="${scCap}"
+                          loading="lazy"
+                          onerror="this.style.opacity=0.25"
+                          class="w-full h-full object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.85)] group-hover:scale-[1.03] transition-transform"
+                        />
+                      </div>
+                      <span class="text-[10px] font-bold ${st.text} uppercase tracking-wider max-w-[180px] text-center leading-tight">${scCap}</span>
+                    </button>
+                  `;
+                })
+                .join("")
+            : "";
+
+          const searchBlob = escapeAttr(
+            ch.title_en +
+              " " +
+              ch.title_af +
+              " " +
+              ch.intro_en +
+              " " +
+              ch.intro_af +
+              " " +
+              JSON.stringify(ch.blocks_en) +
+              " " +
+              JSON.stringify(ch.blocks_af),
+          );
 
           return `
             <article
               id="card-${ch.id}"
-              data-search="${(title + " " + intro + " " + JSON.stringify(blocks)).replace(/<[^>]+>/g, "").toLowerCase()}"
+              data-search="${searchBlob}"
               class="manual-chapter-card glass-card panel-texture rounded-2xl border ${st.border} border-t-2 ${st.top} overflow-hidden transition-all"
             >
               <button
                 type="button"
                 onclick="toggleChapter('${ch.id}')"
-                class="w-full px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-white/[0.03] transition-colors text-left"
+                class="w-full px-4 sm:px-7 py-4 sm:py-5 flex items-center justify-between gap-3 sm:gap-4 hover:bg-white/[0.03] transition-colors text-left"
               >
-                <div class="flex items-center gap-4 min-w-0">
-                  <span class="shrink-0 text-[10px] font-mono font-bold px-2.5 py-1 rounded-md ${st.bg} ${st.text} border ${st.border}">${ch.code}</span>
-                  <h2 class="text-white font-garet font-bold tracking-wider text-sm sm:text-base md:text-lg truncate">${title}</h2>
+                <div class="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0">
+                  <span class="shrink-0 mt-0.5 sm:mt-0 text-[10px] font-mono font-bold px-2 sm:px-2.5 py-1 rounded-md ${st.bg} ${st.text} border ${st.border}">${ch.code}</span>
+                  <h2 class="text-white font-garet font-bold tracking-wide sm:tracking-wider text-xs sm:text-base md:text-lg leading-snug break-words">${title}</h2>
                 </div>
                 <svg
                   id="icon-${ch.id}"
@@ -1452,23 +1773,33 @@
               </button>
 
               <div id="content-${ch.id}" class="accordion-content bg-[#141920]/50 ${isOpen ? "expanded" : ""}">
-                <div class="accordion-inner px-5 sm:px-7">
-                  <p class="text-xs sm:text-sm text-stilsein-muted leading-relaxed mb-5">${intro}</p>
+                <div class="accordion-inner px-4 sm:px-7">
+                  <p class="manual-searchable text-xs sm:text-sm text-stilsein-muted leading-relaxed mb-5">${intro}</p>
 
-                  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <div class="lg:col-span-7 space-y-4">
+                  ${
+                    hasScreens
+                      ? `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+                      <div class="manual-searchable lg:col-span-7 space-y-4">
+                        ${blocksHtml}
+                      </div>
+                      <div class="lg:col-span-5 min-w-0">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                          <span class="text-[10px] font-mono ${st.text} uppercase tracking-widest">IN-APP SCREENS (${ch.screens.length})</span>
+                          <span class="text-[9px] font-mono text-gray-500">${labels.tap_zoom}</span>
+                        </div>
+                        <div class="flex items-stretch gap-3 overflow-x-auto pb-2 stilsein-scroll">
+                          ${screensHtml}
+                        </div>
+                      </div>
+                    </div>
+                  `
+                      : `
+                    <div class="manual-searchable grid grid-cols-1 md:grid-cols-2 gap-4">
                       ${blocksHtml}
                     </div>
-                    <div class="lg:col-span-5">
-                      <div class="flex items-center justify-between mb-2">
-                        <span class="text-[10px] font-mono ${st.text} uppercase tracking-widest">IN-APP SCREENS (${ch.screens.length})</span>
-                        <span class="text-[9px] font-mono text-gray-500">${labels.tap_zoom}</span>
-                      </div>
-                      <div class="flex items-stretch gap-3 overflow-x-auto pb-2 stilsein-scroll">
-                        ${screensHtml}
-                      </div>
-                    </div>
-                  </div>
+                  `
+                  }
                 </div>
               </div>
             </article>
@@ -1517,43 +1848,116 @@
         });
       }
 
+      function clearManualSearch() {
+        const input = document.getElementById("manual-search");
+        if (input) {
+          input.value = "";
+          input.focus();
+        }
+        filterManualChapters();
+      }
+
       function filterManualChapters() {
-        const q = (document.getElementById("manual-search")?.value || "")
-          .trim()
-          .toLowerCase();
-        document.querySelectorAll(".manual-chapter-card").forEach((card) => {
-          if (!q) {
-            card.classList.remove("hidden");
-            return;
+        const rawQ = (
+          document.getElementById("manual-search")?.value || ""
+        ).trim();
+        const q = rawQ.toLowerCase();
+        const clearBtn = document.getElementById("search-clear-btn");
+        const matchBar = document.getElementById("search-match-bar");
+        const matchStats = document.getElementById("search-match-stats");
+        const noRes = document.getElementById("manual-no-results");
+        const lang = window.currentLang || "en";
+
+        if (clearBtn) {
+          if (q) clearBtn.classList.remove("hidden");
+          else clearBtn.classList.add("hidden");
+        }
+
+        // Always re-render clean DOM first so highlights never nest or corrupt
+        renderManual();
+
+        if (!q) {
+          if (matchBar) {
+            matchBar.classList.add("hidden");
+            matchBar.classList.remove("flex");
           }
+          if (noRes) noRes.classList.add("hidden");
+          return;
+        }
+
+        const terms = q
+          .split(/\s+/)
+          .filter((t) => t.length >= 2)
+          .sort((a, b) => b.length - a.length);
+
+        let visibleChapters = 0;
+        let totalHighlights = 0;
+
+        document.querySelectorAll(".manual-chapter-card").forEach((card) => {
           const haystack = card.getAttribute("data-search") || "";
-          if (haystack.includes(q)) {
+          const isMatch = terms.length
+            ? terms.every((t) => haystack.includes(t))
+            : haystack.includes(q);
+
+          if (isMatch) {
             card.classList.remove("hidden");
+            visibleChapters++;
             const id = card.id.replace("card-", "");
-            if (!openChapterIds.has(id)) toggleChapter(id);
+            if (!openChapterIds.has(id)) {
+              openChapterIds.add(id);
+              document
+                .getElementById(`content-${id}`)
+                ?.classList.add("expanded");
+              document
+                .getElementById(`icon-${id}`)
+                ?.classList.add("rotate-180");
+            }
+            if (terms.length) {
+              const titleEl = card.querySelector("h2");
+              if (titleEl)
+                totalHighlights += highlightTextNodes(titleEl, terms);
+              card.querySelectorAll(".manual-searchable").forEach((zone) => {
+                totalHighlights += highlightTextNodes(zone, terms);
+              });
+            }
           } else {
             card.classList.add("hidden");
           }
         });
+
+        if (noRes) {
+          if (visibleChapters === 0) noRes.classList.remove("hidden");
+          else noRes.classList.add("hidden");
+        }
+
+        if (matchBar && matchStats) {
+          if (visibleChapters > 0) {
+            matchStats.innerText =
+              lang === "af"
+                ? `${visibleChapters} hoofstuk(ke) • ${totalHighlights} treffer(s)`
+                : `${visibleChapters} chapter(s) • ${totalHighlights} match(es)`;
+            matchBar.classList.remove("hidden");
+            matchBar.classList.add("flex");
+          } else {
+            matchBar.classList.add("hidden");
+            matchBar.classList.remove("flex");
+          }
+        }
       }
 
       function toggleManualLang() {
         window.currentLang = window.currentLang === "en" ? "af" : "en";
         localStorage.setItem("stilsein_lang", window.currentLang);
-        renderManual();
         filterManualChapters();
       }
 
-      // ----------------------------------------------------------
-      // LIGHTBOX WITH TOUCH SWIPE & < > ARROWS
-      // ----------------------------------------------------------
       let lightboxList = [];
       let lightboxIdx = 0;
 
       function openChapterLightbox(chIdx, scIdx) {
         const lang = window.currentLang || "en";
         const ch = MANUAL_CHAPTERS[chIdx];
-        if (!ch) return;
+        if (!ch || !ch.screens?.length) return;
         lightboxList = ch.screens.map((s) => ({
           src: s.img,
           caption: lang === "af" ? s.cap_af : s.cap_en,
@@ -1637,9 +2041,6 @@
         else if (!closed && e.key === "ArrowLeft") stepLightbox(-1);
       });
 
-      // ----------------------------------------------------------
-      // NAVBAR & LIVING TICKER
-      // ----------------------------------------------------------
       const menuBtn = document.getElementById("mobile-menu-btn");
       const mobileMenu = document.getElementById("mobile-menu");
       menuBtn.addEventListener("click", () => {
@@ -1703,9 +2104,6 @@
         }
       }, 5000);
 
-      // ----------------------------------------------------------
-      // STILSEIN WATER-GUIDED CANVAS (SHARED WITH INDEX & VENNOTE)
-      // ----------------------------------------------------------
       (function initStilSeinWaterCanvas() {
         const canvas = document.getElementById("stilsein-particle-canvas");
         if (!canvas) return;
@@ -2001,7 +2399,6 @@
         animId = requestAnimationFrame(tick);
       })();
 
-      // Initialize Manual
       renderManual();
     </script>
   </body>

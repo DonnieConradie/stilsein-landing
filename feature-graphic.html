@@ -1,0 +1,1596 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StilSein — Google Play Feature Graphic Studio (1024×500)</title>
+    <link rel="icon" type="image/png" href="assets/images/wolf_icon.png" />
+
+    <style>
+      @font-face {
+        font-family: "TTOctasquares";
+        src: url("assets/fonts/TTOctasquares-Bold.ttf") format("truetype");
+        font-weight: bold;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Garet";
+        src: url("assets/fonts/Garet-Bold.otf") format("opentype");
+        font-weight: bold;
+        font-display: block;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      :root {
+        --dark: #141920;
+        --card: #1e2530;
+        --blue: #91acc8;
+        --cyan: #22d3ee;
+        --orange: #ff9e4a;
+        --emerald: #34d399;
+        --text: #e4e8ec;
+        --muted: #adbab7;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background: #0d1117;
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body.preview-light {
+        background: #f1f3f4;
+        color: #1f2937;
+      }
+
+      /* =========================================================
+         STUDIO WRAPPER (Hidden automatically when ?export=1)
+         ========================================================= */
+      .studio-shell {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 24px 20px 48px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .studio-bar {
+        width: 100%;
+        background: rgba(24, 30, 39, 0.96);
+        border: 1px solid rgba(145, 172, 200, 0.25);
+        border-radius: 8px;
+        padding: 14px 18px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        color: #e4e8ec;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      }
+
+      .studio-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .studio-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--blue);
+        margin-right: 2px;
+      }
+
+      .s-btn,
+      .s-select {
+        appearance: none;
+        background: #11161d;
+        color: #e4e8ec;
+        border: 1px solid rgba(145, 172, 200, 0.28);
+        border-radius: 4px;
+        padding: 6px 10px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .s-btn:hover,
+      .s-select:hover {
+        border-color: var(--orange);
+      }
+      .s-btn.active {
+        background: var(--orange);
+        color: #141920;
+        border-color: var(--orange);
+      }
+      .s-btn.active-blue {
+        background: var(--blue);
+        color: #141920;
+        border-color: var(--blue);
+      }
+
+      .studio-stage-wrap {
+        padding: 14px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px dashed rgba(145, 172, 200, 0.22);
+        overflow-x: auto;
+        max-width: 100%;
+      }
+      body.preview-light .studio-stage-wrap {
+        background: #ffffff;
+        border-color: rgba(0, 0, 0, 0.14);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      }
+
+      .studio-note {
+        width: 100%;
+        max-width: 1024px;
+        background: rgba(24, 30, 39, 0.92);
+        border: 1px solid rgba(145, 172, 200, 0.22);
+        border-left: 3px solid var(--orange);
+        border-radius: 6px;
+        padding: 14px 18px;
+        font-size: 12px;
+        line-height: 1.55;
+        color: #cbd5e1;
+      }
+      .studio-note code {
+        background: #0d1117;
+        color: var(--orange);
+        padding: 2px 6px;
+        border-radius: 3px;
+        font-size: 11px;
+      }
+
+      /* Clean headless export mode (?export=1) */
+      html.export-mode,
+      body.export-mode {
+        width: 1024px;
+        height: 500px;
+        min-height: 500px;
+        margin: 0;
+        padding: 0;
+        background: #141920 !important;
+        overflow: hidden !important;
+      }
+      body.export-mode .studio-shell {
+        margin: 0;
+        padding: 0;
+        max-width: none;
+        display: block;
+      }
+      body.export-mode .studio-bar,
+      body.export-mode .studio-note {
+        display: none !important;
+      }
+      body.export-mode .studio-stage-wrap {
+        padding: 0;
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        background: transparent;
+        overflow: hidden;
+      }
+
+      /* =========================================================
+         EXACT 1024 x 500 PLAY STORE FEATURE GRAPHIC ARTBOARD
+         ========================================================= */
+      #feature-graphic {
+        width: 1024px;
+        height: 500px;
+        position: relative;
+        overflow: hidden;
+        background-color: #131820;
+        user-select: none;
+        flex-shrink: 0;
+      }
+
+      .fg-bg-texture {
+        position: absolute;
+        inset: 0;
+        background-image: url("assets/images/bg_texture_dark.png?v=2");
+        background-repeat: repeat;
+        opacity: 0.9;
+        z-index: 0;
+      }
+
+      /* Unclipped Full-Canvas Atmospheric Poster Lighting */
+      .fg-ambient-glows {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background:
+          radial-gradient(
+            ellipse 52% 54% at 50% 24%,
+            rgba(145, 172, 200, 0.22) 0%,
+            rgba(145, 172, 200, 0) 74%
+          ),
+          radial-gradient(
+            circle 290px at 154px 190px,
+            rgba(145, 172, 200, 0.23) 0%,
+            rgba(145, 172, 200, 0) 75%
+          ),
+          radial-gradient(
+            circle 290px at 864px 205px,
+            rgba(255, 158, 74, 0.24) 0%,
+            rgba(255, 158, 74, 0) 75%
+          ),
+          radial-gradient(
+            ellipse 54% 26% at 50% 72%,
+            rgba(34, 211, 238, 0.09) 0%,
+            rgba(34, 211, 238, 0) 76%
+          );
+      }
+
+      .fg-drafting-grid {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(145, 172, 200, 0.048) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(145, 172, 200, 0.048) 1px,
+            transparent 1px
+          );
+        background-size: 24px 24px;
+        -webkit-mask-image: radial-gradient(
+          ellipse 94% 90% at 50% 48%,
+          black 48%,
+          transparent 100%
+        );
+        mask-image: radial-gradient(
+          ellipse 94% 90% at 50% 48%,
+          black 48%,
+          transparent 100%
+        );
+      }
+
+      /* Full-Canvas Atmospheric SVG (Koppie Ridge, Rain Streaks, Radar, Sunset Contours) */
+      .fg-full-scenery-svg {
+        position: absolute;
+        inset: 0;
+        width: 1024px;
+        height: 500px;
+        z-index: 3;
+        pointer-events: none;
+      }
+
+      .fg-ground-texture {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 168px;
+        z-index: 4;
+        background-image: url("assets/images/panel_texture.png?v=2");
+        background-repeat: repeat;
+        opacity: 0.24;
+        mix-blend-mode: overlay;
+      }
+
+      .fg-outer-hairline {
+        position: absolute;
+        inset: 14px;
+        border: 1px solid rgba(145, 172, 200, 0.14);
+        border-radius: 4px;
+        z-index: 5;
+        pointer-events: none;
+      }
+      .fg-outer-hairline::before,
+      .fg-outer-hairline::after {
+        content: "";
+        position: absolute;
+        width: 14px;
+        height: 14px;
+      }
+      .fg-outer-hairline::before {
+        top: -1px;
+        left: -1px;
+        border-top: 2px solid rgba(145, 172, 200, 0.55);
+        border-left: 2px solid rgba(145, 172, 200, 0.55);
+      }
+      .fg-outer-hairline::after {
+        bottom: -1px;
+        right: -1px;
+        border-bottom: 2px solid rgba(255, 158, 74, 0.55);
+        border-right: 2px solid rgba(255, 158, 74, 0.55);
+      }
+
+      /* Shared StilSein Industrial Chassis Styles (Center Hero Card ONLY) */
+      .stilsein-panel {
+        background-color: rgba(24, 31, 41, 0.92);
+        background-image: url("assets/images/panel_texture.png?v=2");
+        background-repeat: repeat;
+        background-blend-mode: overlay;
+        border: 1px solid rgba(145, 172, 200, 0.28);
+        border-radius: 6px;
+        box-shadow:
+          0 22px 44px rgba(0, 0, 0, 0.72),
+          0 0 36px rgba(145, 172, 200, 0.11),
+          inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        position: relative;
+      }
+
+      .chassis-reticle::before,
+      .chassis-reticle::after {
+        content: "";
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        pointer-events: none;
+        z-index: 4;
+      }
+      .chassis-reticle::before {
+        top: -1px;
+        left: -1px;
+        border-top: 2px solid rgba(145, 172, 200, 0.85);
+        border-left: 2px solid rgba(145, 172, 200, 0.85);
+      }
+      .chassis-reticle::after {
+        bottom: -1px;
+        right: -1px;
+        border-bottom: 2px solid rgba(255, 158, 74, 0.88);
+        border-right: 2px solid rgba(255, 158, 74, 0.88);
+      }
+
+      /* =========================================================
+         SHARED CENTER CORE (Golden Ratio: 282px | 460px | 282px)
+         ========================================================= */
+      .center-stage {
+        position: absolute;
+        left: 282px;
+        width: 460px;
+        top: 0;
+        height: 500px;
+        z-index: 14;
+      }
+
+      .brand-lockup {
+        position: absolute;
+        top: 44px;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 13px;
+      }
+      .brand-lockup img {
+        height: 36px;
+        width: auto;
+        object-fit: contain;
+        filter: drop-shadow(0 0 12px rgba(145, 172, 200, 0.34));
+      }
+      .brand-wordmark {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .brand-title {
+        font-family: "TTOctasquares", sans-serif;
+        font-size: 21px;
+        font-weight: 700;
+        letter-spacing: 0.34em;
+        line-height: 1;
+        color: #ffffff;
+      }
+      .brand-title span {
+        color: var(--blue);
+      }
+      .brand-sub {
+        font-family: "Segoe UI", Roboto, sans-serif;
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 0.38em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+
+      .brand-divider {
+        position: absolute;
+        top: 90px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 210px;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(255, 158, 74, 0.9) 50%,
+          transparent 100%
+        );
+      }
+
+      .hero-copy-block {
+        position: absolute;
+        top: 108px;
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .eyebrow-pill {
+        font-family: "TTOctasquares", sans-serif;
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--orange);
+        margin-bottom: 10px;
+      }
+
+      .hero-headline {
+        font-family: "Garet", "Segoe UI", sans-serif;
+        font-size: 31px;
+        font-weight: 700;
+        line-height: 1.13;
+        letter-spacing: -0.01em;
+        color: #ffffff;
+        margin: 0 0 10px;
+        text-shadow: 0 4px 18px rgba(0, 0, 0, 0.72);
+      }
+      .hero-headline.af {
+        font-size: 29px;
+      }
+      .c-blue {
+        color: var(--blue);
+      }
+      .c-cyan {
+        color: var(--cyan);
+      }
+      .c-orange {
+        color: var(--orange);
+      }
+
+      .hero-subtitle {
+        font-size: 13px;
+        line-height: 1.42;
+        color: #d4dce6;
+        max-width: 408px;
+        margin: 0;
+        font-weight: 500;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+      }
+
+      /* Single Center 3-Module Chassis Panel pinned cleanly at Golden Ratio y = 309px */
+      .module-chassis {
+        position: absolute;
+        top: 309px;
+        left: 6px;
+        width: 448px;
+        height: 106px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        z-index: 3;
+      }
+
+      .mod-col {
+        padding: 12px 10px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+      }
+      .mod-col + .mod-col {
+        border-left: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .mod-col::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 16%;
+        right: 16%;
+        height: 2px;
+        border-radius: 0 0 2px 2px;
+      }
+      .mod-col.rain::before {
+        background: var(--blue);
+      }
+      .mod-col.pipe::before {
+        background: var(--cyan);
+      }
+      .mod-col.dam::before {
+        background: var(--orange);
+      }
+
+      .mod-icon {
+        width: 24px;
+        height: 24px;
+        margin-bottom: 6px;
+      }
+      .mod-tag {
+        font-family: "TTOctasquares", sans-serif;
+        font-size: 9px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        margin-bottom: 3px;
+      }
+      .mod-name {
+        font-family: "Garet", "Segoe UI", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: #ffffff;
+        line-height: 1.15;
+      }
+
+      .bottom-cap-strip {
+        position: absolute;
+        top: 432px;
+        left: 0;
+        right: 0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        color: var(--muted);
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+      .bottom-cap-dot {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--orange);
+      }
+
+      /* =========================================================
+         MODE A (PRIMARY): PLAY-STRICT POSTER COMPOSITION
+         No boxy side drawers — Organic Radar + Telemetry Wave Left,
+         Grand Windpomp on Karoo Ridge + Dam Wave Right!
+         ========================================================= */
+      #layout-strict,
+      #layout-phones {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+      }
+      .is-hidden {
+        display: none !important;
+      }
+
+      /* Large Wolf Radar Guardian centered cleanly at (154, 184) */
+      .wolf-poster-mark {
+        position: absolute;
+        left: 81px;
+        top: 111px;
+        width: 146px;
+        height: 146px;
+        object-fit: contain;
+        z-index: 9;
+        opacity: 0.28;
+        filter: drop-shadow(0 0 22px rgba(145, 172, 200, 0.42));
+        pointer-events: none;
+      }
+
+      /* Grand Karoo Windpomp standing organically on the Koppie Ridge (x = 714..1014, feet at y = 334) */
+      .windpomp-poster-mark {
+        position: absolute;
+        left: 714px;
+        top: 94px;
+        width: 300px;
+        height: 240px; /* Proper 5:4 ratio so tower stands ~220px tall! */
+        object-fit: contain;
+        object-position: bottom center;
+        z-index: 9;
+        opacity: 0.52;
+        filter: brightness(0) invert(1)
+          drop-shadow(0 0 18px rgba(255, 158, 74, 0.34));
+        pointer-events: none;
+      }
+
+      /* Frameless Left Poster Telemetry Overlay (x = 54..258, y = 332..442) */
+      .poster-telemetry-left {
+        position: absolute;
+        left: 54px;
+        top: 332px;
+        width: 204px;
+        height: 110px;
+        z-index: 13;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      /* Frameless Right Poster Reservoir Overlay (x = 766..970, y = 332..442) */
+      .poster-telemetry-right {
+        position: absolute;
+        right: 54px;
+        top: 332px;
+        width: 204px;
+        height: 110px;
+        z-index: 13;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .poster-stat-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 14px;
+      }
+      .poster-stat {
+        display: flex;
+        align-items: baseline;
+        gap: 4px;
+      }
+      .ps-num {
+        font-family: "Garet", "Segoe UI", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: #ffffff;
+        line-height: 1;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+      }
+      .ps-unit {
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .ps-sep {
+        width: 1px;
+        height: 16px;
+        background: rgba(255, 255, 255, 0.18);
+        align-self: center;
+      }
+
+      .poster-wave-svg {
+        width: 204px;
+        height: 44px;
+        display: block;
+      }
+
+      .poster-micro-tag {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .live-dot {
+        width: 5.5px;
+        height: 5.5px;
+        border-radius: 50%;
+      }
+      .live-dot.emerald {
+        background: var(--emerald);
+        box-shadow: 0 0 8px rgba(52, 211, 153, 0.9);
+      }
+      .live-dot.orange {
+        background: var(--orange);
+        box-shadow: 0 0 8px rgba(255, 158, 74, 0.9);
+      }
+
+      /* =========================================================
+         MODE B (COMPARISON): DUAL FLANKING PHONES
+         ========================================================= */
+      .phone-slot {
+        position: absolute;
+        top: 50px;
+        width: 200px;
+        height: 400px;
+        z-index: 11;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .phone-slot.left {
+        left: 54px;
+      }
+      .phone-slot.right {
+        right: 54px;
+      }
+      .phone-slot img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        position: relative;
+        z-index: 2;
+      }
+      .phone-slot.left img {
+        filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.9))
+          drop-shadow(0 0 18px rgba(145, 172, 200, 0.16));
+      }
+      .phone-slot.right img {
+        filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.9))
+          drop-shadow(0 0 18px rgba(255, 158, 74, 0.16));
+      }
+      .phone-contact-shadow {
+        position: absolute;
+        bottom: -6px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 150px;
+        height: 18px;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(0, 0, 0, 0.78) 0%,
+          rgba(0, 0, 0, 0) 72%
+        );
+        z-index: 1;
+      }
+      .phones-windpomp-anchor {
+        position: absolute;
+        top: 124px;
+        right: 268px;
+        width: 162px;
+        height: 185px;
+        pointer-events: none;
+        z-index: 9;
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+      }
+      .phones-windpomp-anchor img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: bottom right;
+        filter: brightness(0) invert(1)
+          drop-shadow(0 0 12px rgba(145, 172, 200, 0.35));
+        opacity: 0.19;
+      }
+
+      /* =========================================================
+         INSPECTION OVERLAYS (Turn OFF before export!)
+         ========================================================= */
+      .overlay-safe {
+        position: absolute;
+        inset: 0;
+        z-index: 50;
+        pointer-events: none;
+        display: none;
+      }
+      .overlay-safe.visible {
+        display: block;
+      }
+      .safe-cutoff-box {
+        position: absolute;
+        top: 44px;
+        bottom: 44px;
+        left: 50px;
+        right: 50px;
+        border: 2px dashed rgba(239, 68, 68, 0.85);
+        box-shadow: 0 0 0 999px rgba(239, 68, 68, 0.1);
+      }
+      .safe-tag {
+        position: absolute;
+        top: -20px;
+        left: 0;
+        background: rgba(239, 68, 68, 0.92);
+        color: #ffffff;
+        font-size: 10px;
+        font-family: monospace;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 2px;
+      }
+      .play-btn-ghost {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 96px;
+        height: 96px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        border: 2px dashed rgba(255, 255, 255, 0.85);
+        background: rgba(0, 0, 0, 0.45);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 9px;
+        font-family: monospace;
+        color: #ffffff;
+        text-align: center;
+      }
+
+      .overlay-golden {
+        position: absolute;
+        inset: 0;
+        z-index: 51;
+        pointer-events: none;
+        display: none;
+      }
+      .overlay-golden.visible {
+        display: block;
+      }
+      .phi-v1 {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 282px;
+        border-left: 1px dashed rgba(255, 158, 74, 0.85);
+      }
+      .phi-v2 {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 742px;
+        border-left: 1px dashed rgba(255, 158, 74, 0.85);
+      }
+      .phi-h1 {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 309px;
+        border-top: 1px dashed rgba(145, 172, 200, 0.9);
+      }
+      .phi-tag {
+        position: absolute;
+        background: rgba(255, 158, 74, 0.92);
+        color: #141920;
+        font-size: 9px;
+        font-family: monospace;
+        font-weight: 800;
+        padding: 1px 5px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="studio-shell">
+      <!-- STUDIO CONTROLS (Never included in ?export=1 capture) -->
+      <div class="studio-bar">
+        <div class="studio-group">
+          <span class="studio-label">Layout</span>
+          <button
+            type="button"
+            id="btn-mode-strict"
+            class="s-btn active"
+            onclick="setMode('strict')"
+          >
+            Play-Strict Poster (Golden Ratio)
+          </button>
+          <button
+            type="button"
+            id="btn-mode-phones"
+            class="s-btn"
+            onclick="setMode('phones')"
+          >
+            Dual Phones (Compare)
+          </button>
+        </div>
+
+        <div class="studio-group" id="phone-pickers" style="display: none">
+          <span class="studio-label">Left</span>
+          <select
+            id="sel-left-phone"
+            class="s-select"
+            onchange="setPhone('left', this.value)"
+          >
+            <option value="assets/images/mockup_gateway_01.png">
+              3x3 Hub (mockup_gateway_01)
+            </option>
+            <option value="assets/images/mockup_rain_gauge_01.png">
+              Rain Gauge (mockup_rain_gauge_01)
+            </option>
+            <option value="assets/images/mockup_pipe_ind_01.png">
+              Pipe Pressure (mockup_pipe_ind_01)
+            </option>
+            <option value="assets/images/mockup_map_01.png">
+              Satellite Radar (mockup_map_01)
+            </option>
+          </select>
+
+          <span class="studio-label" style="margin-left: 4px">Right</span>
+          <select
+            id="sel-right-phone"
+            class="s-select"
+            onchange="setPhone('right', this.value)"
+          >
+            <option value="assets/images/mockup_dam_ind_01.png">
+              Dam Level (mockup_dam_ind_01)
+            </option>
+            <option value="assets/images/mockup_pipe_ind_01.png">
+              Pipe Pressure (mockup_pipe_ind_01)
+            </option>
+            <option value="assets/images/mockup_rain_gauge_01.png">
+              Rain Gauge (mockup_rain_gauge_01)
+            </option>
+            <option value="assets/images/mockup_jakkals_02.png">
+              Jakkals AI (mockup_jakkals_02)
+            </option>
+          </select>
+        </div>
+
+        <div class="studio-group">
+          <button
+            type="button"
+            id="btn-lang"
+            class="s-btn"
+            onclick="toggleLang()"
+          >
+            Lang: EN
+          </button>
+          <button
+            type="button"
+            id="btn-bg"
+            class="s-btn"
+            onclick="togglePreviewBg()"
+          >
+            Play Bg: Dark
+          </button>
+          <button
+            type="button"
+            id="btn-safe"
+            class="s-btn"
+            onclick="toggleOverlay('safe')"
+          >
+            Safe Zone
+          </button>
+          <button
+            type="button"
+            id="btn-phi"
+            class="s-btn"
+            onclick="toggleOverlay('golden')"
+          >
+            Golden Ratio
+          </button>
+        </div>
+      </div>
+
+      <!-- =======================================================
+           EXACT 1024 × 500 GOOGLE PLAY FEATURE GRAPHIC
+           ======================================================= -->
+      <div class="studio-stage-wrap">
+        <div id="feature-graphic">
+          <div class="fg-bg-texture"></div>
+          <div class="fg-ambient-glows"></div>
+          <div class="fg-drafting-grid"></div>
+
+          <!-- FULL-BLEED UNCLIPPED POSTER SCENERY LAYER (1024 x 500) -->
+          <svg
+            class="fg-full-scenery-svg"
+            viewBox="0 0 1024 500"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="koppieFar" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(145,172,200,0.11)" />
+                <stop offset="100%" stop-color="rgba(145,172,200,0.01)" />
+              </linearGradient>
+              <linearGradient id="koppieRidge" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1D2634" stop-opacity="0.92" />
+                <stop offset="45%" stop-color="#131922" stop-opacity="0.96" />
+                <stop offset="100%" stop-color="#0D1117" stop-opacity="1" />
+              </linearGradient>
+              <radialGradient id="radarFade" cx="154" cy="184" r="165" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="white" stop-opacity="1" />
+                <stop offset="70%" stop-color="white" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="white" stop-opacity="0" />
+              </radialGradient>
+              <mask id="radarMask">
+                <rect x="0" y="0" width="350" height="360" fill="url(#radarFade)" />
+              </mask>
+              <radialGradient id="sunsetDiscFull" cx="864" cy="188" r="145" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="rgba(255,158,74,0.28)" />
+                <stop offset="50%" stop-color="rgba(145,172,200,0.08)" />
+                <stop offset="100%" stop-color="rgba(255,158,74,0)" />
+              </radialGradient>
+            </defs>
+
+            <!-- Delicate Diagonal Rain Streaks (Left Sky Atmosphere) -->
+            <g stroke="rgba(145,172,200,0.20)" stroke-width="1.1" stroke-linecap="round">
+              <line x1="48" y1="42" x2="40" y2="66" />
+              <line x1="92" y1="74" x2="82" y2="104" />
+              <line x1="212" y1="54" x2="204" y2="80" />
+              <line x1="68" y1="224" x2="60" y2="248" />
+              <line x1="238" y1="112" x2="230" y2="136" />
+              <line x1="126" y1="44" x2="120" y2="62" />
+              <line x1="252" y1="218" x2="244" y2="242" />
+            </g>
+
+            <!-- Subtle Atmospheric Telemetry Horizon Sine Waves -->
+            <path
+              d="M0,316 Q170,294 360,318 T720,310 T1024,316"
+              fill="none"
+              stroke="rgba(145,172,200,0.16)"
+              stroke-width="1.2"
+            />
+            <path
+              d="M0,336 Q240,356 480,332 T860,342 T1024,328"
+              fill="none"
+              stroke="rgba(34,211,238,0.11)"
+              stroke-width="1.1"
+            />
+
+            <!-- Far South African Karoo Flat-Topped Koppie Silhouette -->
+            <path
+              d="M0,500 L0,336 L86,328 L156,298 L244,298 L314,332 L512,344 L708,332 L792,294 L908,294 L968,326 L1024,330 L1024,500 Z"
+              fill="url(#koppieFar)"
+            />
+
+            <!-- Foreground Koppie Ground Plane (Rises gently under Windpomp at x=864, y=328) -->
+            <path
+              d="M0,500 L0,346 Q150,334 310,342 L720,342 Q855,326 1024,338 L1024,500 Z"
+              fill="url(#koppieRidge)"
+              opacity="0.88"
+            />
+            <!-- Subtle Rim Highlight along Horizon Ridge -->
+            <path
+              d="M0,346 Q150,334 310,342 L720,342 Q855,326 1024,338"
+              fill="none"
+              stroke="rgba(145,172,200,0.18)"
+              stroke-width="1"
+            />
+
+            <!-- STRICT MODE SCENIC GRAPHICS (Unclipped on full 1024x500 canvas!) -->
+            <g id="scenery-strict">
+              <!-- Left Unclipped LoRaWAN Radar Rings centered on Wolf (154, 184) -->
+              <g mask="url(#radarMask)">
+                <line x1="154" y1="24" x2="154" y2="340" stroke="rgba(145,172,200,0.16)" stroke-width="1" stroke-dasharray="3 5" />
+                <line x1="0" y1="184" x2="314" y2="184" stroke="rgba(145,172,200,0.16)" stroke-width="1" stroke-dasharray="3 5" />
+                <circle cx="154" cy="184" r="64" stroke="rgba(145,172,200,0.24)" stroke-width="1.1" fill="none" />
+                <circle cx="154" cy="184" r="98" stroke="rgba(145,172,200,0.22)" stroke-width="1.1" stroke-dasharray="4 4" fill="none" />
+                <circle cx="154" cy="184" r="134" stroke="rgba(34,211,238,0.18)" stroke-width="1" stroke-dasharray="2 6" fill="none" />
+                <path d="M154,184 L236,120 A104,104 0 0,1 258,184 Z" fill="rgba(145,172,200,0.08)" />
+              </g>
+              <!-- 3 Orbiting Field Node Beacons -->
+              <circle cx="78" cy="116" r="3.5" fill="#91ACC8" />
+              <circle cx="78" cy="116" r="7.5" stroke="rgba(145,172,200,0.45)" stroke-width="1" fill="none" />
+              <circle cx="240" cy="128" r="3" fill="#22D3EE" />
+              <circle cx="216" cy="264" r="3.5" fill="#FF9E4A" />
+
+              <!-- Right Unclipped Karoo Sunset Halo + Contour Rings behind Windpomp (864, 188) -->
+              <circle cx="864" cy="188" r="145" fill="url(#sunsetDiscFull)" />
+              <circle cx="864" cy="188" r="84" stroke="rgba(255,158,74,0.22)" stroke-width="1" stroke-dasharray="4 4" fill="none" />
+              <circle cx="864" cy="188" r="118" stroke="rgba(145,172,200,0.15)" stroke-width="1" stroke-dasharray="2 6" fill="none" />
+
+              <!-- Warm Karoo Dust / Sun Motes on Right Horizon -->
+              <circle cx="776" cy="144" r="1.5" fill="#FF9E4A" opacity="0.45" />
+              <circle cx="942" cy="112" r="1.8" fill="#FF9E4A" opacity="0.4" />
+              <circle cx="964" cy="238" r="1.4" fill="#91ACC8" opacity="0.4" />
+              <circle cx="784" cy="272" r="1.6" fill="#FF9E4A" opacity="0.35" />
+
+              <!-- Subtle Dashed Sky Signal Curves Linking Wolf & Windpomp toward Center -->
+              <path d="M254,168 Q276,146 300,146" fill="none" stroke="rgba(145,172,200,0.34)" stroke-width="1.2" stroke-dasharray="3 4" />
+              <path d="M724,146 Q748,146 770,168" fill="none" stroke="rgba(255,158,74,0.34)" stroke-width="1.2" stroke-dasharray="3 4" />
+
+              <!-- Subtle Horizon Podium Ticks Extending From Center 3-Module Chassis (y=362) -->
+              <line x1="258" y1="362" x2="288" y2="362" stroke="rgba(145,172,200,0.35)" stroke-width="1" stroke-dasharray="2 4" />
+              <line x1="736" y1="362" x2="766" y2="362" stroke="rgba(255,158,74,0.35)" stroke-width="1" stroke-dasharray="2 4" />
+            </g>
+          </svg>
+
+          <div class="fg-ground-texture"></div>
+          <div class="fg-outer-hairline"></div>
+
+          <!-- ===================================================
+               MODE A (PRIMARY): PLAY-STRICT POSTER COMPOSITION
+               =================================================== -->
+          <div id="layout-strict">
+            <!-- Large Balanced Wolf Watermark -->
+            <img
+              src="assets/images/wolf_white.png"
+              alt=""
+              class="wolf-poster-mark"
+            />
+
+            <!-- Grand Unobstructed Windpomp Standing on Karoo Ridge -->
+            <img
+              src="assets/images/windpomp_watermark.png"
+              alt=""
+              class="windpomp-poster-mark"
+            />
+
+            <!-- FRAMELESS LEFT TELEMETRY WAVE (No Heavy Drawer Box!) -->
+            <div class="poster-telemetry-left">
+              <div class="poster-stat-row">
+                <div class="poster-stat">
+                  <span class="ps-num c-blue">42.8</span>
+                  <span id="s-left-u1" class="ps-unit c-blue">mm</span>
+                </div>
+                <span class="ps-sep"></span>
+                <div class="poster-stat">
+                  <span class="ps-num c-cyan">3.4</span>
+                  <span id="s-left-u2" class="ps-unit c-cyan">bar</span>
+                </div>
+              </div>
+
+              <!-- Live Telemetry Waveform SVG -->
+              <svg class="poster-wave-svg" viewBox="0 0 204 44" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="telWaveGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="rgba(145,172,200,0.34)" />
+                    <stop offset="100%" stop-color="rgba(145,172,200,0)" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M2,34 Q28,34 44,24 T84,18 T126,10 T166,22 T202,16 L202,42 L2,42 Z"
+                  fill="url(#telWaveGrad)"
+                />
+                <path
+                  d="M2,34 Q28,34 44,24 T84,18 T126,10 T166,22 T202,16"
+                  stroke="#91ACC8"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <!-- Subtle Rainfall Pulse Bars -->
+                <line x1="44" y1="40" x2="44" y2="30" stroke="rgba(145,172,200,0.45)" stroke-width="2" stroke-linecap="round" />
+                <line x1="84" y1="40" x2="84" y2="26" stroke="rgba(34,211,238,0.5)" stroke-width="2" stroke-linecap="round" />
+                <line x1="126" y1="40" x2="126" y2="18" stroke="rgba(145,172,200,0.65)" stroke-width="2" stroke-linecap="round" />
+                <circle cx="126" cy="10" r="3.5" fill="#22D3EE" />
+                <circle cx="126" cy="10" r="7" stroke="rgba(34,211,238,0.4)" stroke-width="1" />
+              </svg>
+
+              <div class="poster-micro-tag">
+                <span class="live-dot emerald"></span>
+                <span id="s-left-foot">LORAWAN® 15KM TELEMETRY</span>
+              </div>
+            </div>
+
+            <!-- FRAMELESS RIGHT RESERVOIR WAVE (No Heavy Drawer Box!) -->
+            <div class="poster-telemetry-right">
+              <div class="poster-stat-row">
+                <div class="poster-stat">
+                  <span class="ps-num c-orange">78%</span>
+                  <span class="ps-unit c-orange">94 kL</span>
+                </div>
+                <span class="ps-sep"></span>
+                <div class="poster-stat">
+                  <span class="ps-num">42d</span>
+                  <span id="s-right-u2" class="ps-unit" style="color:#ADBAB7">LEFT</span>
+                </div>
+              </div>
+
+              <!-- Organic Dam Water Wave SVG -->
+              <svg class="poster-wave-svg" viewBox="0 0 204 44" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="damWaveGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="rgba(255,158,74,0.32)" />
+                    <stop offset="65%" stop-color="rgba(145,172,200,0.16)" />
+                    <stop offset="100%" stop-color="rgba(20,25,32,0)" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M2,20 Q34,11 68,20 T136,20 T202,16 L202,42 L2,42 Z"
+                  fill="url(#damWaveGrad)"
+                />
+                <path
+                  d="M2,20 Q34,11 68,20 T136,20 T202,16"
+                  stroke="#FF9E4A"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M2,27 Q42,35 84,26 T166,28 T202,24"
+                  stroke="rgba(145,172,200,0.55)"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                />
+                <circle cx="136" cy="20" r="3.5" fill="#FF9E4A" />
+                <circle cx="136" cy="20" r="7" stroke="rgba(255,158,74,0.4)" stroke-width="1" />
+              </svg>
+
+              <div class="poster-micro-tag">
+                <span class="live-dot orange"></span>
+                <span id="s-right-foot">JAKKALS AI • 24/7 WATCH</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===================================================
+               MODE B (COMPARISON): DUAL FLANKING PHONES
+               =================================================== -->
+          <div id="layout-phones" class="is-hidden">
+            <div class="phone-slot left">
+              <div class="phone-contact-shadow"></div>
+              <img
+                id="img-left-phone"
+                src="assets/images/mockup_gateway_01.png"
+                alt="StilSein App Left Screen"
+              />
+            </div>
+
+            <div class="phone-slot right">
+              <div class="phone-contact-shadow"></div>
+              <img
+                id="img-right-phone"
+                src="assets/images/mockup_dam_ind_01.png"
+                alt="StilSein App Right Screen"
+              />
+            </div>
+          </div>
+
+          <!-- ===================================================
+               SHARED CENTRAL GOLDEN RATIO CORE (x = 282 .. 742)
+               =================================================== -->
+          <div class="center-stage">
+            <div class="brand-lockup">
+              <img src="assets/images/wolf_white.png" alt="StilSein Logo" />
+              <div class="brand-wordmark">
+                <div class="brand-title">STIL<span>SEIN</span></div>
+                <div class="brand-sub">DATA SONDER GRENSE</div>
+              </div>
+            </div>
+            <div class="brand-divider"></div>
+
+            <div
+              id="phones-windpomp"
+              class="phones-windpomp-anchor is-hidden"
+              aria-hidden="true"
+            >
+              <img src="assets/images/windpomp_watermark.png" alt="" />
+            </div>
+
+            <div class="hero-copy-block">
+              <div id="a-eyebrow" class="eyebrow-pill">
+                FARM WATER MONITORING
+              </div>
+              <h1 id="a-headline" class="hero-headline">
+                ONE APP FOR EVERY<br />
+                <span class="c-blue">DROP</span>,
+                <span class="c-cyan">PIPE</span> &amp;
+                <span class="c-orange">DAM</span>
+              </h1>
+              <p id="a-subtitle" class="hero-subtitle">
+                Long-range LoRaWAN® rainfall, pipe pressure &amp; dam level
+                telemetry with Jakkals AI insights.
+              </p>
+            </div>
+
+            <!-- The Signature 3-Module Center Chassis Box (Kept Exactly as Requested) -->
+            <div class="module-chassis stilsein-panel chassis-reticle">
+              <div class="mod-col rain">
+                <svg
+                  class="mod-icon"
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <rect
+                    x="11"
+                    y="6"
+                    width="14"
+                    height="20"
+                    rx="3"
+                    stroke="#91ACC8"
+                    stroke-width="1.8"
+                  />
+                  <path
+                    d="M11 16 Q14.5 14 18 16 T25 16 L25 23 Q25 26 22 26 L14 26 Q11 26 11 23 Z"
+                    fill="#91ACC8"
+                    fill-opacity="0.35"
+                  />
+                  <line
+                    x1="6"
+                    y1="8"
+                    x2="4.5"
+                    y2="12.5"
+                    stroke="#91ACC8"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                  <line
+                    x1="8"
+                    y1="15"
+                    x2="6.5"
+                    y2="19.5"
+                    stroke="#91ACC8"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <div class="mod-tag c-blue">WEERWOLF</div>
+                <div id="a-mod-rain" class="mod-name">Rainfall mm</div>
+              </div>
+
+              <div class="mod-col pipe">
+                <svg
+                  class="mod-icon"
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 20 H8 V21 H24 V20 H28 V26 H24 V25 H8 V26 H4 Z"
+                    stroke="#22D3EE"
+                    stroke-width="1.6"
+                  />
+                  <line
+                    x1="16"
+                    y1="21"
+                    x2="16"
+                    y2="16"
+                    stroke="#22D3EE"
+                    stroke-width="1.8"
+                  />
+                  <circle
+                    cx="16"
+                    cy="10"
+                    r="6"
+                    stroke="#22D3EE"
+                    stroke-width="1.8"
+                  />
+                  <line
+                    x1="16"
+                    y1="10"
+                    x2="19.5"
+                    y2="6.8"
+                    stroke="#FF9E4A"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="16" cy="10" r="1.2" fill="#22D3EE" />
+                </svg>
+                <div class="mod-tag c-cyan">DRUKWOLF</div>
+                <div id="a-mod-pipe" class="mod-name">Pipe Bar &amp; Leaks</div>
+              </div>
+
+              <div class="mod-col dam">
+                <svg
+                  class="mod-icon"
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 8 L8.5 24 H23.5 L28 8"
+                    stroke="#FF9E4A"
+                    stroke-width="1.9"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M6.5 15 Q11 12.8 16 15 T25.5 15 L23.5 24 H8.5 Z"
+                    fill="#91ACC8"
+                    fill-opacity="0.38"
+                  />
+                  <path
+                    d="M6 15 Q11 12.8 16 15 T26 15"
+                    stroke="#91ACC8"
+                    stroke-width="1.6"
+                  />
+                </svg>
+                <div class="mod-tag c-orange">WATERWOLF</div>
+                <div id="a-mod-dam" class="mod-name">Dam % &amp; Runway</div>
+              </div>
+            </div>
+
+            <div id="a-foot" class="bottom-cap-strip">
+              <span>OFFLINE BAKKIE SYNC</span>
+              <span class="bottom-cap-dot"></span>
+              <span>5-YEAR ARCHIVE</span>
+              <span class="bottom-cap-dot"></span>
+              <span>JAKKALS AI</span>
+            </div>
+          </div>
+
+          <!-- INSPECTION OVERLAYS (Hidden by default) -->
+          <div id="overlay-safe" class="overlay-safe">
+            <div class="safe-cutoff-box">
+              <span class="safe-tag">PLAY STORE SAFE ZONE (924×412)</span>
+            </div>
+            <div class="play-btn-ghost">
+              <span>▶ PLAY BTN</span>
+              <span>96×96</span>
+              <span>(If Video)</span>
+            </div>
+          </div>
+
+          <div id="overlay-golden" class="overlay-golden">
+            <div class="phi-v1">
+              <span class="phi-tag" style="top: 8px; left: 4px"
+                >x=282 (282:460 = 1:φ)</span
+              >
+            </div>
+            <div class="phi-v2">
+              <span class="phi-tag" style="top: 8px; right: 4px">x=742</span>
+            </div>
+            <div class="phi-h1">
+              <span class="phi-tag" style="left: 8px; top: 4px"
+                >y=309 (309:191 = φ)</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-note">
+        <strong style="color: #ffffff">Google Play Console Checklist:</strong>
+        Turn off <code>Safe Zone</code> and <code>Golden Ratio</code> before
+        capturing. Suggested Play Store Alt Text (max 140 chars):
+        <code
+          >StilSein farm water monitoring app showing live LoRaWAN rainfall, pipe
+          pressure, dam levels, and Jakkals AI.</code
+        >
+      </div>
+    </div>
+
+    <script>
+      const state = {
+        mode: "strict",
+        lang: "en",
+        left: "assets/images/mockup_gateway_01.png",
+        right: "assets/images/mockup_dam_ind_01.png",
+        bg: "dark",
+        safe: false,
+        golden: false,
+      };
+
+      const COPY = {
+        en: {
+          aEyebrow: "FARM WATER MONITORING",
+          aHeadline:
+            'ONE APP FOR EVERY<br /><span class="c-blue">DROP</span>, <span class="c-cyan">PIPE</span> &amp; <span class="c-orange">DAM</span>',
+          aSub: "Long-range LoRaWAN® rainfall, pipe pressure &amp; dam level telemetry with Jakkals AI insights.",
+          aRain: "Rainfall mm",
+          aPipe: "Pipe Bar &amp; Leaks",
+          aDam: "Dam % &amp; Runway",
+          aFoot:
+            "<span>OFFLINE BAKKIE SYNC</span><span class='bottom-cap-dot'></span><span>5-YEAR ARCHIVE</span><span class='bottom-cap-dot'></span><span>JAKKALS AI</span>",
+          sLeftU1: "mm",
+          sLeftU2: "bar",
+          sLeftFoot: "LORAWAN® 15KM TELEMETRY",
+          sRightU2: "LEFT",
+          sRightFoot: "JAKKALS AI • 24/7 WATCH",
+        },
+        af: {
+          aEyebrow: "PLAAS-WATERMONITERING",
+          aHeadline:
+            'EEN APP VIR ELKE<br /><span class="c-blue">DRUPPEL</span>, <span class="c-cyan">PYP</span> &amp; <span class="c-orange">DAM</span>',
+          aSub: "Langafstand LoRaWAN® reënval, pypdruk &amp; damvlak-telemetrie met Jakkals KI-insigte.",
+          aRain: "Reënval mm",
+          aPipe: "Pyp Bar &amp; Lekke",
+          aDam: "Dam % &amp; Dae Oor",
+          aFoot:
+            "<span>AFLYN BAKKIE SYNC</span><span class='bottom-cap-dot'></span><span>5-JAAR ARGIEF</span><span class='bottom-cap-dot'></span><span>JAKKALS KI</span>",
+          sLeftU1: "mm",
+          sLeftU2: "bar",
+          sLeftFoot: "LORAWAN® 15KM TELEMETRIE",
+          sRightU2: "OOR",
+          sRightFoot: "JAKKALS KI • 24/7 WAG",
+        },
+      };
+
+      function render() {
+        const isStrict = state.mode === "strict";
+        document
+          .getElementById("layout-strict")
+          .classList.toggle("is-hidden", !isStrict);
+        document
+          .getElementById("scenery-strict")
+          .classList.toggle("is-hidden", !isStrict);
+        document
+          .getElementById("layout-phones")
+          .classList.toggle("is-hidden", isStrict);
+        document
+          .getElementById("phones-windpomp")
+          .classList.toggle("is-hidden", isStrict);
+
+        document
+          .getElementById("btn-mode-strict")
+          .classList.toggle("active", isStrict);
+        document
+          .getElementById("btn-mode-phones")
+          .classList.toggle("active", !isStrict);
+        document.getElementById("phone-pickers").style.display = isStrict
+          ? "none"
+          : "flex";
+
+        document.getElementById("img-left-phone").src = state.left;
+        document.getElementById("img-right-phone").src = state.right;
+
+        const c = COPY[state.lang] || COPY.en;
+        const aHead = document.getElementById("a-headline");
+        aHead.innerHTML = c.aHeadline;
+        aHead.classList.toggle("af", state.lang === "af");
+
+        document.getElementById("a-eyebrow").innerText = c.aEyebrow;
+        document.getElementById("a-subtitle").innerHTML = c.aSub;
+        document.getElementById("a-mod-rain").innerHTML = c.aRain;
+        document.getElementById("a-mod-pipe").innerHTML = c.aPipe;
+        document.getElementById("a-mod-dam").innerHTML = c.aDam;
+        document.getElementById("a-foot").innerHTML = c.aFoot;
+
+        document.getElementById("s-left-u1").innerText = c.sLeftU1;
+        document.getElementById("s-left-u2").innerText = c.sLeftU2;
+        document.getElementById("s-left-foot").innerText = c.sLeftFoot;
+        document.getElementById("s-right-u2").innerText = c.sRightU2;
+        document.getElementById("s-right-foot").innerText = c.sRightFoot;
+
+        document.getElementById("btn-lang").innerText =
+          "Lang: " + state.lang.toUpperCase();
+        document.getElementById("btn-bg").innerText =
+          state.bg === "dark" ? "Play Bg: Dark" : "Play Bg: Light";
+        document.body.classList.toggle("preview-light", state.bg === "light");
+
+        document
+          .getElementById("overlay-safe")
+          .classList.toggle("visible", state.safe);
+        document
+          .getElementById("overlay-golden")
+          .classList.toggle("visible", state.golden);
+        document
+          .getElementById("btn-safe")
+          .classList.toggle("active-blue", state.safe);
+        document
+          .getElementById("btn-phi")
+          .classList.toggle("active-blue", state.golden);
+      }
+
+      function setMode(m) {
+        state.mode = m;
+        render();
+      }
+      function setPhone(side, src) {
+        state[side] = src;
+        render();
+      }
+      function toggleLang() {
+        state.lang = state.lang === "en" ? "af" : "en";
+        render();
+      }
+      function togglePreviewBg() {
+        state.bg = state.bg === "dark" ? "light" : "dark";
+        render();
+      }
+      function toggleOverlay(which) {
+        state[which] = !state[which];
+        render();
+      }
+
+      (function initFromQuery() {
+        const p = new URLSearchParams(window.location.search);
+        if (p.get("mode") === "phones") state.mode = "phones";
+        if (p.get("lang") === "af") state.lang = "af";
+        if (p.get("left")) {
+          state.left = "assets/images/" + p.get("left") + ".png";
+          document.getElementById("sel-left-phone").value = state.left;
+        }
+        if (p.get("right")) {
+          state.right = "assets/images/" + p.get("right") + ".png";
+          document.getElementById("sel-right-phone").value = state.right;
+        }
+        if (p.get("export") === "1") {
+          state.safe = false;
+          state.golden = false;
+          document.documentElement.classList.add("export-mode");
+          document.body.classList.add("export-mode");
+        }
+        render();
+      })();
+    </script>
+  </body>
+</html>
