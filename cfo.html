@@ -97,30 +97,33 @@
   >
     <!-- TOP NAV -->
     <nav
-      class="sticky top-0 z-40 bg-[#141920]/90 backdrop-blur-xl border-b border-stilsein-blue/25 min-h-[72px] py-2.5 sm:py-3 flex items-center px-3 sm:px-6 overflow-x-clip"
+      class="sticky top-0 z-40 relative bg-[#141920]/90 backdrop-blur-xl border-b border-stilsein-blue/25 h-[64px] sm:h-[72px] flex items-center px-3 sm:px-6"
     >
       <div
-        class="max-w-7xl mx-auto w-full flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 min-w-0"
+        class="max-w-7xl mx-auto w-full flex items-center justify-between gap-3 flex-nowrap min-w-0"
       >
         <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
           <img
             src="assets/images/wolf_white.png"
             alt="StilSein"
-            class="h-8 sm:h-10 w-auto shrink-0"
+            class="h-8 sm:h-9 w-auto shrink-0 block"
             onerror="this.classList.add('hidden')"
           />
-          <div class="min-w-0">
-            <div
-              class="text-white font-bold font-brand-title text-sm sm:text-base leading-tight tracking-[0.18em] sm:tracking-[0.3em] truncate"
-            >
-              STIL<span class="text-stilsein-blue">SEIN</span>
+          <div class="flex flex-col justify-center min-w-0">
+            <div class="flex items-center gap-1.5 flex-nowrap leading-none">
               <span
-                class="text-jakkals-orange text-[11px] sm:text-xs tracking-[0.16em] sm:tracking-[0.2em] ml-1"
-                >CFO</span
+                class="text-white font-bold font-brand-title text-sm sm:text-base leading-none tracking-[0.18em] sm:tracking-[0.28em] whitespace-nowrap"
               >
+                STIL<span class="text-stilsein-blue">SEIN</span>
+              </span>
+              <span
+                class="inline-flex items-center text-jakkals-orange font-octasquares text-[9px] sm:text-[10px] tracking-[0.16em] px-1.5 py-0.5 rounded-[3px] bg-jakkals-orange/10 border border-jakkals-orange/35 leading-none whitespace-nowrap"
+              >
+                CFO
+              </span>
             </div>
             <div
-              class="text-[9px] sm:text-[10px] font-mono text-stilsein-muted tracking-[0.08em] sm:tracking-[0.2em] uppercase leading-snug mt-0.5 truncate"
+              class="text-[9px] sm:text-[10px] font-mono text-stilsein-muted tracking-[0.06em] sm:tracking-[0.16em] uppercase leading-none mt-1.5 truncate"
             >
               <span class="sm:hidden">MRR • PAYOUTS • PURGE</span>
               <span class="hidden sm:inline"
@@ -129,37 +132,120 @@
             </div>
           </div>
         </div>
-        <div
-          id="nav-actions"
-          class="hidden flex-wrap items-center justify-end gap-1.5 sm:gap-3 w-full sm:w-auto shrink-0"
-        >
-          <span
-            id="last-updated-lbl"
-            class="hidden md:inline text-[11px] font-mono text-gray-400"
-          ></span>
+
+        <div id="nav-actions" class="hidden items-center shrink-0">
+          <!-- Desktop inline actions (>= 1024px) -->
+          <div class="hidden lg:flex items-center gap-2.5">
+            <span
+              id="last-updated-lbl"
+              class="text-[11px] font-mono text-gray-400 whitespace-nowrap mr-1"
+            ></span>
+            <button
+              id="backup-meta-btn"
+              type="button"
+              onclick="triggerMetadataBackup()"
+              class="px-3 py-2 rounded-[4px] bg-stilsein-card border border-jakkals-orange/45 text-jakkals-orange hover:bg-jakkals-orange hover:text-stilsein-dark text-xs font-bold uppercase tracking-wider transition-colors whitespace-nowrap"
+            >
+              Backup Drive
+            </button>
+            <button
+              type="button"
+              onclick="loadOverview()"
+              class="px-3 py-2 rounded-[4px] bg-stilsein-card border border-stilsein-blue/35 text-stilsein-blue hover:bg-stilsein-blue hover:text-stilsein-dark text-xs font-bold uppercase tracking-wider transition-colors whitespace-nowrap"
+            >
+              Refresh
+            </button>
+            <button
+              type="button"
+              onclick="cfoLogout()"
+              class="px-3 py-2 rounded-[4px] bg-red-500/10 border border-red-400/40 text-red-400 hover:bg-red-500 hover:text-white text-xs font-bold uppercase tracking-wider transition-colors whitespace-nowrap"
+            >
+              Logout
+            </button>
+          </div>
+
+          <!-- Mobile / Narrow hamburger trigger (< 1024px) -->
           <button
-            id="backup-meta-btn"
+            id="nav-hamburger-btn"
             type="button"
-            onclick="triggerMetadataBackup()"
-            class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-[4px] bg-stilsein-card border border-jakkals-orange/45 text-jakkals-orange hover:bg-jakkals-orange hover:text-stilsein-dark text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-colors whitespace-nowrap"
+            onclick="toggleMobileNav(event)"
+            aria-label="Menu"
+            aria-expanded="false"
+            aria-controls="nav-mobile-menu"
+            class="flex lg:hidden items-center justify-center w-9 h-9 rounded-[4px] bg-stilsein-card border border-stilsein-blue/35 text-stilsein-blue hover:border-jakkals-orange hover:text-jakkals-orange transition-colors shrink-0"
           >
-            Backup Drive
-          </button>
-          <button
-            type="button"
-            onclick="loadOverview()"
-            class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-[4px] bg-stilsein-card border border-stilsein-blue/35 text-stilsein-blue hover:bg-stilsein-blue hover:text-stilsein-dark text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-colors whitespace-nowrap"
-          >
-            Refresh
-          </button>
-          <button
-            type="button"
-            onclick="cfoLogout()"
-            class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-[4px] bg-red-500/10 border border-red-400/40 text-red-400 hover:bg-red-500 hover:text-white text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-colors whitespace-nowrap"
-          >
-            Logout
+            <svg
+              id="nav-icon-open"
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+            <svg
+              id="nav-icon-close"
+              class="w-5 h-5 hidden"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
           </button>
         </div>
+      </div>
+
+      <!-- Mobile / Narrow Dropdown Menu (< 1024px) -->
+      <div
+        id="nav-mobile-menu"
+        class="hidden lg:hidden absolute right-3 top-full mt-2 w-56 stilsein-panel-orange p-2.5 space-y-2 z-50"
+      >
+        <div
+          id="last-updated-lbl-mobile"
+          class="text-[10px] font-mono text-gray-400 px-2 pb-1.5 border-b border-white/10"
+        ></div>
+        <button
+          id="backup-meta-btn-mobile"
+          type="button"
+          onclick="
+            closeMobileNav();
+            triggerMetadataBackup();
+          "
+          class="w-full text-left px-3 py-2.5 rounded-[4px] bg-stilsein-dark border border-jakkals-orange/45 text-jakkals-orange hover:bg-jakkals-orange hover:text-stilsein-dark text-xs font-bold uppercase tracking-wider transition-colors"
+        >
+          Backup Drive
+        </button>
+        <button
+          type="button"
+          onclick="
+            closeMobileNav();
+            loadOverview();
+          "
+          class="w-full text-left px-3 py-2.5 rounded-[4px] bg-stilsein-dark border border-stilsein-blue/35 text-stilsein-blue hover:bg-stilsein-blue hover:text-stilsein-dark text-xs font-bold uppercase tracking-wider transition-colors"
+        >
+          Refresh
+        </button>
+        <button
+          type="button"
+          onclick="
+            closeMobileNav();
+            cfoLogout();
+          "
+          class="w-full text-left px-3 py-2.5 rounded-[4px] bg-red-500/10 border border-red-400/40 text-red-400 hover:bg-red-500 hover:text-white text-xs font-bold uppercase tracking-wider transition-colors"
+        >
+          Logout
+        </button>
       </div>
     </nav>
 
@@ -727,10 +813,55 @@
         return `${Math.floor(tot / 12)}-${String((tot % 12) + 1).padStart(2, "0")}-01`;
       }
 
+      function setMobileNavOpen(open) {
+        const menu = document.getElementById("nav-mobile-menu");
+        const btn = document.getElementById("nav-hamburger-btn");
+        const iconOpen = document.getElementById("nav-icon-open");
+        const iconClose = document.getElementById("nav-icon-close");
+        if (!menu || !btn) return;
+        menu.classList.toggle("hidden", !open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (iconOpen) iconOpen.classList.toggle("hidden", open);
+        if (iconClose) iconClose.classList.toggle("hidden", !open);
+      }
+
+      function toggleMobileNav(e) {
+        if (e) e.stopPropagation();
+        const menu = document.getElementById("nav-mobile-menu");
+        if (!menu) return;
+        setMobileNavOpen(menu.classList.contains("hidden"));
+      }
+
+      function closeMobileNav() {
+        setMobileNavOpen(false);
+      }
+
+      document.addEventListener("click", (e) => {
+        const menu = document.getElementById("nav-mobile-menu");
+        const btn = document.getElementById("nav-hamburger-btn");
+        if (!menu || menu.classList.contains("hidden")) return;
+        if (!menu.contains(e.target) && (!btn || !btn.contains(e.target))) {
+          closeMobileNav();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeMobileNav();
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth >= 1024) closeMobileNav();
+      });
+
       async function triggerMetadataBackup() {
-        const btn = document.getElementById("backup-meta-btn");
-        btn.disabled = true;
-        btn.innerText = "BACKING UP...";
+        const btns = [
+          document.getElementById("backup-meta-btn"),
+          document.getElementById("backup-meta-btn-mobile"),
+        ].filter(Boolean);
+        btns.forEach((b) => {
+          b.disabled = true;
+          b.innerText = "BACKING UP...";
+        });
         try {
           const res = await apiFetch("/api/admin/backup_metadata", {
             method: "POST",
@@ -742,8 +873,10 @@
         } catch (err) {
           showCfoToast(`Backup error: ${err.message}`, true);
         } finally {
-          btn.disabled = false;
-          btn.innerText = "Backup Drive";
+          btns.forEach((b) => {
+            b.disabled = false;
+            b.innerText = "Backup Drive";
+          });
         }
       }
 
@@ -816,6 +949,7 @@
         if (listEl) listEl.innerHTML = "";
         sessionStorage.removeItem("stilsein_cfo_token");
         document.getElementById("dashboard-view").classList.add("hidden");
+        closeMobileNav();
         document.getElementById("nav-actions").classList.add("hidden");
         document.getElementById("nav-actions").classList.remove("flex");
         document.getElementById("login-view").classList.remove("hidden");
@@ -868,8 +1002,10 @@
       function renderAll() {
         if (!overviewData) return;
         const k = overviewData.kpis || {};
-        document.getElementById("last-updated-lbl").innerText =
-          `SAST: ${overviewData.today_sast}`;
+        const sastTxt = `SAST: ${overviewData.today_sast}`;
+        document.getElementById("last-updated-lbl").innerText = sastTxt;
+        const mobLbl = document.getElementById("last-updated-lbl-mobile");
+        if (mobLbl) mobLbl.innerText = sastTxt;
         document.getElementById("kpi-mrr").innerText =
           `R${Math.round(k.total_active_mrr || 0).toLocaleString()}`;
         document.getElementById("kpi-collected").innerText =
