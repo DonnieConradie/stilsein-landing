@@ -366,6 +366,14 @@
         >
           Invoices &amp; Bank
         </button>
+        <button
+          type="button"
+          onclick="switchTab('alerts')"
+          data-tab="alerts"
+          class="cfo-tab px-4 py-2 rounded-[4px] text-xs font-bold uppercase tracking-wider border transition-colors"
+        >
+          Team Alerts
+        </button>
       </div>
 
       <!-- TAB 1: SUBSCRIPTIONS -->
@@ -581,6 +589,49 @@
           </table>
         </div>
       </section>
+
+      <!-- TAB 5: TEAM ALERTS (R0/MO HQ NOTIFICATIONS REGISTRY) -->
+      <section id="tab-alerts" class="hidden space-y-4">
+        <div
+          class="stilsein-panel-orange p-5 flex flex-wrap items-center justify-between gap-3"
+        >
+          <div class="space-y-1">
+            <h2
+              class="text-sm font-bold text-jakkals-orange font-octasquares tracking-widest uppercase"
+            >
+              HQ TEAM ALERTS (R0/MO CHANNELS)
+            </h2>
+            <p class="text-xs text-stilsein-muted leading-relaxed">
+              Manage recipients for Resend Email, Fleet Manager FCM push tokens,
+              and optional private
+              <code class="text-stilsein-blue">ntfy.sh</code>
+              topics. If the table is empty, alerts fall back to
+              <code class="text-gray-300">admin@stilsein.co.za</code>.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onclick="addBlankHqRecipient()"
+              class="px-3.5 py-2 rounded-[4px] bg-jakkals-orange text-stilsein-dark font-black text-xs uppercase tracking-wider hover:bg-white transition-colors"
+            >
+              + Add Recipient
+            </button>
+            <button
+              type="button"
+              onclick="loadTeamAlerts()"
+              class="px-3.5 py-2 rounded-[4px] bg-stilsein-card border border-stilsein-blue/40 text-stilsein-blue font-bold text-xs uppercase tracking-wider hover:bg-stilsein-blue hover:text-stilsein-dark transition-colors"
+            >
+              Reload Alerts
+            </button>
+          </div>
+        </div>
+        <div
+          id="hq-alerts-status"
+          class="text-[11px] font-mono text-gray-400 px-1"
+        ></div>
+        <div id="hq-recipients-list" class="space-y-4"></div>
+      </section>
     </main>
 
     <!-- TOAST FEEDBACK BANNER -->
@@ -627,6 +678,8 @@
       let payoutGroupByKey = {};
       let toastTimer = null;
       let activeReconcileIdemKey = "";
+      let hqRecipients = [];
+      let hqAlertsLoading = false;
 
       function showCfoToast(msg, isError = false) {
         const el = document.getElementById("cfo-toast");
@@ -734,6 +787,10 @@
 
       function cfoLogout() {
         cfoToken = "";
+        hqRecipients = [];
+        hqAlertsLoading = false;
+        const listEl = document.getElementById("hq-recipients-list");
+        if (listEl) listEl.innerHTML = "";
         sessionStorage.removeItem("stilsein_cfo_token");
         document.getElementById("dashboard-view").classList.add("hidden");
         document.getElementById("nav-actions").classList.add("hidden");
@@ -762,7 +819,7 @@
 
       function switchTab(tab) {
         activeTab = tab;
-        ["subs", "payouts", "deleted", "invoices"].forEach((t) => {
+        ["subs", "payouts", "deleted", "invoices", "alerts"].forEach((t) => {
           document
             .getElementById(`tab-${t}`)
             .classList.toggle("hidden", t !== tab);
@@ -775,6 +832,9 @@
               : "bg-stilsein-card text-stilsein-muted border-white/10 hover:text-white"
           }`;
         });
+        if (tab === "alerts") {
+          loadTeamAlerts();
+        }
       }
 
       function setSubFilter(f) {
@@ -1407,6 +1467,340 @@
           btn.innerText = "SAVE EFT BANK DETAILS";
         } finally {
           btn.disabled = false;
+        }
+      }
+
+      const HQ_EVENT_LABELS = {
+        new_quote: "New Quote / Upsell",
+        stalled_lead: "Stalled Lead (Installer)",
+        installer_configured: "Installer Configured",
+        new_installer: "New Installer App",
+        payment_reconciled: "Payment Reconciled",
+        account_overdue: "Account Overdue / Suspended",
+        website_contact: "Website Contact Form",
+        account_deleted_purge: "Deletion / OTP / Purge",
+        system_error: "System / Backup Error",
+      };
+      const HQ_EVENT_KEYS = Object.keys(HQ_EVENT_LABELS);
+      const HQ_NTFY_RE = /^[A-Za-z0-9_-]{8,64}$/;
+
+      function generateRandomNtfyTopic() {
+        const alphabet = "abcdefghijklmnopqrstuvwxyz0123456789";
+        const bytes = new Uint8Array(12);
+        crypto.getRandomValues(bytes);
+        let out = "stilsein-hq-";
+        for (const b of bytes) out += alphabet[b % alphabet.length];
+        return out;
+      }
+
+      async function loadTeamAlerts() {
+        if (hqAlertsLoading || !cfoToken) return;
+        hqAlertsLoading = true;
+        const stEl = document.getElementById("hq-alerts-status");
+        if (stEl) stEl.innerText = "Loading HQ notification recipients...";
+        try {
+          const res = await apiFetch("/api/cfo/notification_recipients");
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+          hqRecipients = Array.isArray(data.recipients) ? data.recipients : [];
+          renderTeamAlerts();
+          if (stEl) {
+            stEl.innerText = `Loaded ${hqRecipients.length} recipient(s) • 9 event keys active.`;
+          }
+        } catch (err) {
+          if (!cfoToken) return;
+          if (stEl)
+            stEl.innerText = `Failed to load recipients: ${err.message}`;
+          showCfoToast(`Team Alerts load error: ${err.message}`, true);
+        } finally {
+          hqAlertsLoading = false;
+        }
+      }
+
+      function addBlankHqRecipient() {
+        const defaultPrefs = {};
+        HQ_EVENT_KEYS.forEach((k) => {
+          defaultPrefs[k] = true;
+        });
+        hqRecipients.unshift({
+          id: "",
+          name: "",
+          email: "",
+          phone: "",
+          role: "cfo",
+          enabled: true,
+          ntfy_topic: "",
+          fcm_token_count: 0,
+          prefs_json: defaultPrefs,
+        });
+        renderTeamAlerts();
+      }
+
+      function renderTeamAlerts() {
+        const listEl = document.getElementById("hq-recipients-list");
+        if (!listEl) return;
+        if (!hqRecipients.length) {
+          listEl.innerHTML = `<div class="stilsein-panel p-8 text-center text-xs text-gray-400">No recipients configured. Fallback email <code class="text-jakkals-orange">admin@stilsein.co.za</code> is active.</div>`;
+          return;
+        }
+        listEl.innerHTML = hqRecipients
+          .map((r, idx) => {
+            const roleBadge =
+              r.role === "cfo"
+                ? "bg-stilsein-blue/20 border-stilsein-blue/50 text-stilsein-blue"
+                : "bg-jakkals-orange/20 border-jakkals-orange/50 text-jakkals-orange";
+            const devCount = Number(r.fcm_token_count) || 0;
+            const prefsHtml = HQ_EVENT_KEYS.map((k) => {
+              const checked =
+                r.prefs_json && r.prefs_json[k] === true ? "checked" : "";
+              return `
+                <label class="flex items-center gap-2 stilsein-well px-3 py-2 cursor-pointer text-[11px] text-gray-200 hover:border-stilsein-blue/40 transition-colors">
+                  <input type="checkbox" data-pref="${k}" ${checked} class="w-3.5 h-3.5 accent-orange-400" />
+                  <span>${esc(HQ_EVENT_LABELS[k])}</span>
+                </label>`;
+            }).join("");
+
+            return `
+              <div id="hq-rec-${idx}" data-id="${esc(r.id || "")}" class="stilsein-panel p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-sm font-bold text-white font-garet">${esc(r.name || "New Recipient")}</span>
+                    <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase ${roleBadge}">${esc(r.role || "admin")}</span>
+                    <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-mono">📱 ${devCount} FCM device(s)</span>
+                  </div>
+                  <label class="flex items-center gap-2 cursor-pointer text-[11px] font-bold uppercase tracking-wider text-white">
+                    <input type="checkbox" class="hq-enabled w-4 h-4 accent-orange-400" ${r.enabled !== false ? "checked" : ""} />
+                    Enabled
+                  </label>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                  <div>
+                    <label class="block text-[10px] font-mono text-gray-400 mb-1">NAME</label>
+                    <input type="text" class="hq-name w-full stilsein-well p-2.5 text-white" value="${esc(r.name)}" placeholder="e.g. Rian" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-mono text-gray-400 mb-1">EMAIL</label>
+                    <input type="email" class="hq-email w-full stilsein-well p-2.5 text-white" value="${esc(r.email)}" placeholder="name@stilsein.co.za" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-mono text-gray-400 mb-1">PHONE (META WA FUTURE)</label>
+                    <input type="text" class="hq-phone w-full stilsein-well p-2.5 text-white font-mono" value="${esc(r.phone)}" placeholder="27..." />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-mono text-gray-400 mb-1">ROLE</label>
+                    <select class="hq-role w-full stilsein-well p-2.5 text-white">
+                      <option value="admin" ${r.role === "admin" ? "selected" : ""}>admin</option>
+                      <option value="cfo" ${r.role === "cfo" ? "selected" : ""}>cfo</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="text-xs">
+                  <label class="block text-[10px] font-mono text-gray-400 mb-1">PRIVATE NTFY.SH TOPIC (OPTIONAL • 8–64 CHARS: A–Z, 0–9, - OR _)</label>
+                  <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" class="hq-ntfy flex-1 stilsein-well p-2.5 text-white font-mono" value="${esc(r.ntfy_topic)}" placeholder="stilsein-hq-xxxxxxxxxxxx" />
+                    <button
+                      type="button"
+                      onclick="hqGenNtfyTopic(${idx})"
+                      class="px-3.5 py-2.5 rounded-[4px] bg-stilsein-dark border border-jakkals-orange/50 text-jakkals-orange font-bold text-[11px] uppercase tracking-wider hover:bg-jakkals-orange hover:text-stilsein-dark transition-colors whitespace-nowrap"
+                    >
+                      Generate Random Topic
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="text-[10px] font-mono text-stilsein-blue uppercase tracking-widest mb-2">
+                    SUBSCRIBED ALERT EVENTS
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                    ${prefsHtml}
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-white/10">
+                  <button
+                    type="button"
+                    id="hq-save-btn-${idx}"
+                    onclick="hqSaveRecipient(${idx})"
+                    class="px-4 py-2 rounded-[4px] bg-stilsein-blue text-stilsein-dark font-black text-[11px] uppercase tracking-wider hover:bg-white transition-colors"
+                  >
+                    Save
+                  </button>
+                  ${
+                    r.id
+                      ? `<button
+                          type="button"
+                          id="hq-test-btn-${idx}"
+                          onclick="hqSendTestAlert(${idx})"
+                          class="px-4 py-2 rounded-[4px] bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-bold text-[11px] uppercase tracking-wider hover:bg-emerald-500 hover:text-stilsein-dark transition-colors"
+                        >
+                          Send Test Alert
+                        </button>
+                        <button
+                          type="button"
+                          onclick="hqDeleteRecipient(${idx})"
+                          class="sm:ml-auto px-3.5 py-2 rounded-[4px] bg-red-500/15 border border-red-400/40 text-red-400 font-bold text-[11px] uppercase tracking-wider hover:bg-red-500 hover:text-white transition-colors"
+                        >
+                          Delete
+                        </button>`
+                      : `<button
+                          type="button"
+                          onclick="hqDiscardNewRecipient(${idx})"
+                          class="sm:ml-auto px-3.5 py-2 rounded-[4px] bg-red-500/15 border border-red-400/40 text-red-400 font-bold text-[11px] uppercase tracking-wider hover:bg-red-500 hover:text-white transition-colors"
+                        >
+                          Cancel
+                        </button>`
+                  }
+                </div>
+                <div id="hq-rec-msg-${idx}" class="text-[11px] font-mono text-gray-400"></div>
+              </div>`;
+          })
+          .join("");
+      }
+
+      function hqGenNtfyTopic(idx) {
+        const card = document.getElementById(`hq-rec-${idx}`);
+        const msg = document.getElementById(`hq-rec-msg-${idx}`);
+        if (!card) return;
+        const input = card.querySelector(".hq-ntfy");
+        if (!input) return;
+        input.value = generateRandomNtfyTopic();
+        if (msg) {
+          msg.className = "text-[11px] font-mono text-jakkals-orange";
+          msg.innerText = `Subscribe your phone ntfy app to "${input.value}", then click SAVE.`;
+        }
+      }
+
+      function hqDiscardNewRecipient(idx) {
+        hqRecipients.splice(idx, 1);
+        renderTeamAlerts();
+      }
+
+      async function hqSaveRecipient(idx) {
+        const card = document.getElementById(`hq-rec-${idx}`);
+        const btn = document.getElementById(`hq-save-btn-${idx}`);
+        const msg = document.getElementById(`hq-rec-msg-${idx}`);
+        if (!card || !btn) return;
+
+        const name = card.querySelector(".hq-name").value.trim();
+        const email = card.querySelector(".hq-email").value.trim();
+        const phone = card.querySelector(".hq-phone").value.trim();
+        const role = card.querySelector(".hq-role").value;
+        const enabled = card.querySelector(".hq-enabled").checked;
+        const ntfyTopic = card.querySelector(".hq-ntfy").value.trim();
+
+        if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showCfoToast("Please enter a valid name and email address.", true);
+          return;
+        }
+        if (ntfyTopic && !HQ_NTFY_RE.test(ntfyTopic)) {
+          showCfoToast(
+            "ntfy topic must be 8–64 chars (A–Z, 0–9, - or _).",
+            true,
+          );
+          return;
+        }
+
+        const prefs = {};
+        card.querySelectorAll("input[data-pref]").forEach((cb) => {
+          prefs[cb.getAttribute("data-pref")] = cb.checked;
+        });
+
+        const payload = {
+          ...(card.dataset.id ? { id: card.dataset.id } : {}),
+          name,
+          email,
+          phone,
+          role,
+          enabled,
+          ntfy_topic: ntfyTopic,
+          prefs_json: prefs,
+        };
+
+        btn.disabled = true;
+        btn.innerText = "SAVING...";
+        if (msg) {
+          msg.className = "text-[11px] font-mono text-stilsein-blue";
+          msg.innerText = "Saving recipient...";
+        }
+        try {
+          const res = await apiFetch("/api/cfo/notification_recipients", {
+            method: "POST",
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+          hqRecipients[idx] = data.recipient;
+          renderTeamAlerts();
+          showCfoToast(`Saved ${data.recipient.name} (${data.status}).`);
+        } catch (err) {
+          if (msg) {
+            msg.className = "text-[11px] font-mono text-red-400";
+            msg.innerText = `Save failed: ${err.message}`;
+          }
+          showCfoToast(`Save error: ${err.message}`, true);
+          btn.disabled = false;
+          btn.innerText = "Save";
+        }
+      }
+
+      async function hqSendTestAlert(idx) {
+        const r = hqRecipients[idx];
+        const btn = document.getElementById(`hq-test-btn-${idx}`);
+        const msg = document.getElementById(`hq-rec-msg-${idx}`);
+        if (!r || !r.id || !btn) return;
+        btn.disabled = true;
+        btn.innerText = "SENDING...";
+        if (msg) {
+          msg.className = "text-[11px] font-mono text-stilsein-blue";
+          msg.innerText = "Dispatching test across Email, FCM & ntfy...";
+        }
+        try {
+          const res = await apiFetch("/api/cfo/test_hq_notification", {
+            method: "POST",
+            body: JSON.stringify({ id: r.id }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+          const d = data.delivery || {};
+          const ntfyTxt = d.ntfy_sent ? "OK" : r.ntfy_topic ? "FAIL" : "OFF";
+          const summary = `Email: ${d.email_sent ? "OK" : "FAIL"} • FCM: ${d.fcm_sent || 0} sent (${d.fcm_pruned || 0} pruned) • ntfy: ${ntfyTxt}`;
+          if (msg) {
+            msg.className = "text-[11px] font-mono text-emerald-300";
+            msg.innerText = summary;
+          }
+          showCfoToast(`Test alert sent to ${r.name}: ${summary}`);
+        } catch (err) {
+          if (msg) {
+            msg.className = "text-[11px] font-mono text-red-400";
+            msg.innerText = `Test failed: ${err.message}`;
+          }
+          showCfoToast(`Test alert error: ${err.message}`, true);
+        } finally {
+          btn.disabled = false;
+          btn.innerText = "Send Test Alert";
+        }
+      }
+
+      async function hqDeleteRecipient(idx) {
+        const r = hqRecipients[idx];
+        if (!r || !r.id) return;
+        if (!confirm(`Delete HQ alert recipient "${r.name || r.email}"?`))
+          return;
+        try {
+          const res = await apiFetch(
+            `/api/cfo/notification_recipients?id=${encodeURIComponent(r.id)}`,
+            { method: "DELETE" },
+          );
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+          hqRecipients.splice(idx, 1);
+          renderTeamAlerts();
+          showCfoToast(`Deleted ${r.name || r.email}.`);
+        } catch (err) {
+          showCfoToast(`Delete error: ${err.message}`, true);
         }
       }
 
