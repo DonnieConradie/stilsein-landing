@@ -294,7 +294,7 @@
               Click <strong>Create stilsein webhook</strong>. Your LoRaWAN
               sensors will immediately stream encrypted uplinks into your
               StilSein dashboard. Ensure each sensor's <code>DevEUI</code> in
-              TTN matches the hardware registry in your WeerWolf app.
+              TTN matches the hardware registry in your StilSein app.
             </p>
           </div>
         </div>
@@ -406,7 +406,39 @@
                   >Tick <strong>Uplink message</strong> only.</span
                 >
               </li>
+              <li>
+                <strong class="text-white">Payload Formatters:</strong>
+                <code class="text-jakkals-orange ml-1">None</code>
+                <span
+                  class="text-stilsein-muted text-xs"
+                  data-dict="c_s3_fmt_note"
+                  >(leave Uplink Formatter disabled so raw
+                  <code>frm_payload</code> decodes natively at the Edge)</span
+                >
+              </li>
             </ul>
+            <div
+              class="bg-jakkals-orange/10 border border-jakkals-orange/45 rounded-xl p-4 text-xs text-gray-200 leading-relaxed mb-4"
+            >
+              <div
+                class="text-jakkals-orange font-bold uppercase tracking-wider text-[11px] mb-1"
+                data-dict="fmt_warn_title"
+              >
+                Important: Leave Payload Formatters Set to 'None'
+              </div>
+              <p data-dict="fmt_warn_desc">
+                In The Things Stack (TTN) and ChirpStack, keep
+                <strong>Payload Formatters (Uplink)</strong> set to
+                <code class="text-jakkals-orange">None</code>. StilSein decodes
+                raw Base64 LoRaWAN payloads natively at the Edge via
+                <code>masterDecodePayload</code>; custom LNS JavaScript decoders
+                can emit mismatched field names or units and break parsing.
+                <em>Exception:</em> for raw 9-byte
+                <strong>Dragino PS-LB</strong> pressure probes, contact StilSein
+                HQ for probe-range Bar conversion (without an LNS Bar value,
+                only battery heartbeats are logged).
+              </p>
+            </div>
             <div
               class="bg-[#0A0D14] border border-green-400/60 rounded-xl p-4 text-center font-mono text-green-400 text-sm md:text-base mb-4 select-all"
             >
@@ -571,7 +603,7 @@
             "Paste the secret token provided in your StilSein onboarding confirmation email.",
           t1_s3_title: "Create Webhook & Verify Telemetry",
           t1_s3_desc:
-            "Click <strong>Create stilsein webhook</strong>. Your LoRaWAN sensors will immediately stream encrypted uplinks into your StilSein dashboard. Ensure each sensor's <code>DevEUI</code> in TTN matches the hardware registry in your WeerWolf app.",
+            "Click <strong>Create stilsein webhook</strong>. Your LoRaWAN sensors will immediately stream encrypted uplinks into your StilSein dashboard. Ensure each sensor's <code>DevEUI</code> in TTN matches the hardware registry in your StilSein app.",
           c_s1_title: "Access Your Webhooks",
           c_s1_desc:
             "Log into your TTN / Private LNS Console and navigate to <strong>Applications → Webhooks → + Add webhook</strong>.",
@@ -583,12 +615,17 @@
             "(paste the Webhook Secret Token from StilSein HQ — <code>X-StilSein-Auth</code> &amp; <code>Authorization: Bearer</code> are also accepted)",
           c_s3_event:
             "Tick <strong>Uplink message</strong> only (or configure Uplink HTTP integration in ChirpStack).",
+          c_s3_fmt_note:
+            "(leave Uplink Formatter disabled so raw <code>frm_payload</code> decodes natively at the Edge)",
+          fmt_warn_title: "Important: Leave Payload Formatters Set to 'None'",
+          fmt_warn_desc:
+            "In The Things Stack (TTN) and ChirpStack, keep <strong>Payload Formatters (Uplink)</strong> set to <code class='text-jakkals-orange'>None</code>. StilSein decodes raw Base64 LoRaWAN payloads natively at the Edge via <code>masterDecodePayload</code>; custom LNS JavaScript decoders can emit mismatched field names or units and break parsing. <em>Exception:</em> for raw 9-byte <strong>Dragino PS-LB</strong> pressure probes, contact StilSein HQ for probe-range Bar conversion (without an LNS Bar value, only battery heartbeats are logged).",
           c_s4_title: "Save and Ignite",
           c_s4_desc:
             "Click <strong>Add webhook</strong> at the bottom of the page. Your hardware will begin streaming encrypted telemetry to StilSein immediately.",
           hw_title: "Supported Hardware & Edge Decoders",
           hw_desc:
-            "StilSein natively accepts both <strong>The Things Stack (TTN v3)</strong> and <strong>ChirpStack (v3/v4)</strong> JSON webhooks, decoding both pre-decoded JSON and raw LoRaWAN Base64 payloads (<code>frm_payload</code> / <code>data</code>) directly at the Cloudflare Edge for:",
+            "StilSein natively accepts both <strong>The Things Stack (TTN v3)</strong> and <strong>ChirpStack (v3/v4)</strong> JSON webhooks, decoding raw LoRaWAN Base64 payloads (<code>frm_payload</code> / <code>data</code>) directly at the Cloudflare Edge (leave LNS Payload Formatters set to <code>None</code>) for:",
         },
         af: {
           nav_back: "Terug na Hoofblad",
@@ -609,7 +646,7 @@
             "Plak die geheime sleutel (token) wat in jou StilSein aktiverings-epos verskaf is.",
           t1_s3_title: "Stoor Webhook & Verifieer Sein",
           t1_s3_desc:
-            "Klik <strong>Create stilsein webhook</strong>. Jou LoRaWAN-sensors sal dadelik geënkripteerde data na jou StilSein dashboard stroom. Maak seker elke sensor se <code>DevEUI</code> stem ooreen met die WeerWolf app.",
+            "Klik <strong>Create stilsein webhook</strong>. Jou LoRaWAN-sensors sal dadelik geënkripteerde data na jou StilSein dashboard stroom. Maak seker elke sensor se <code>DevEUI</code> stem ooreen met die StilSein app.",
           c_s1_title: "Gaan na Webhooks",
           c_s1_desc:
             "Teken in op jou TTN / Privaat LNS Konsole en kies <strong>Applications → Webhooks → + Add webhook</strong>.",
@@ -621,12 +658,17 @@
             "(plak die Webhook Geheime Sleutel van StilSein HQ — <code>X-StilSein-Auth</code> &amp; <code>Authorization: Bearer</code> word ook aanvaar)",
           c_s3_event:
             "Merk slegs <strong>Uplink message</strong> (of stel Uplink HTTP-integrasie op in ChirpStack).",
+          c_s3_fmt_note:
+            "(los Uplink Formatter gedeaktiveer sodat rou <code>frm_payload</code> direk op die Edge ontsyfer word)",
+          fmt_warn_title: "Belangrik: Los Payload Formatters op 'None'",
+          fmt_warn_desc:
+            "In The Things Stack (TTN) en ChirpStack, los <strong>Payload Formatters (Uplink)</strong> op <code class='text-jakkals-orange'>None</code>. StilSein ontsyfer rou Base64 LoRaWAN-pakkies direk op die Edge via <code>masterDecodePayload</code>; pasgemaakte LNS JavaScript-dekodeerders kan verkeerde veldname of eenhede stuur en ontleding breek. <em>Uitsondering:</em> vir rou 9-greep <strong>Dragino PS-LB</strong> druksensors, kontak StilSein HQ vir Bar-omskakeling (sonder 'n LNS Bar-waarde word slegs battery-lesings gelog).",
           c_s4_title: "Stoor en Aktiveer",
           c_s4_desc:
             "Klik <strong>Add webhook</strong> onderaan die bladsy. Jou hardeware sal onmiddellik geënkripteerde telemetrie begin stuur.",
           hw_title: "Ondersteunde Hardeware & Edge Dekodeerders",
           hw_desc:
-            "StilSein aanvaar beide <strong>The Things Stack (TTN v3)</strong> en <strong>ChirpStack (v3/v4)</strong> JSON webhooks, en ontsyfer vooraf-gedekodeerde JSON sowel as rou LoRaWAN Base64 vragte (<code>frm_payload</code> / <code>data</code>) direk op die Cloudflare Edge vir:",
+            "StilSein aanvaar beide <strong>The Things Stack (TTN v3)</strong> en <strong>ChirpStack (v3/v4)</strong> JSON webhooks, en ontsyfer rou LoRaWAN Base64 vragte (<code>frm_payload</code> / <code>data</code>) direk op die Cloudflare Edge (los LNS Payload Formatters op <code>None</code>) vir:",
         },
       };
 

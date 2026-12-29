@@ -322,6 +322,34 @@
         </button>
       </div>
 
+      <!-- BANK DETAILS PLACEHOLDER WARNING BANNER -->
+      <div
+        id="bank-alert-banner"
+        class="hidden stilsein-panel bg-amber-950/50 border-jakkals-orange p-4 flex flex-wrap items-center justify-between gap-3 min-w-0"
+      >
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="text-xl shrink-0">⚠️</span>
+          <div class="min-w-0">
+            <div
+              class="text-xs font-black text-jakkals-orange uppercase tracking-widest font-octasquares break-words"
+            >
+              ACTION REQUIRED — FNB EFT DEPOSIT ACCOUNT NOT CONFIGURED
+            </div>
+            <div class="text-xs text-amber-100 mt-0.5 break-words">
+              Automated DUE SOON and GRACE PERIOD invoice emails are suppressed
+              until a real account number replaces the placeholder.
+            </div>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="switchTab('invoices')"
+          class="px-4 py-2 rounded-[4px] bg-jakkals-orange text-stilsein-dark font-black text-xs uppercase tracking-wider hover:bg-white transition-colors"
+        >
+          SET BANK DETAILS &rarr;
+        </button>
+      </div>
+
       <!-- KPI STRIP -->
       <div
         class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-4 min-w-0"
@@ -607,6 +635,14 @@
             Displayed on automated monthly EFT invoices and statements. (Deposit
             account details only — never card details).
           </p>
+          <div
+            id="bank-placeholder-warn"
+            class="hidden mb-4 p-3 rounded-[4px] bg-amber-950/60 border border-jakkals-orange text-amber-100 text-[11px] leading-snug"
+          >
+            <strong class="text-jakkals-orange">Placeholder detected:</strong>
+            Enter your real FNB deposit account number below to enable automated
+            <code>DUE_SOON</code> and <code>GRACE_PERIOD</code> EFT emails.
+          </div>
           <form onsubmit="saveBankDetails(event)" class="space-y-3 text-xs">
             <div>
               <label class="block text-[10px] font-mono text-gray-400 mb-1"
@@ -880,6 +916,16 @@
         }
       }
 
+      function updateBankPlaceholderWarn(bd) {
+        const rawAcct = String(bd?.account_number || "").trim();
+        const isPlaceholder =
+          !rawAcct || rawAcct.toUpperCase().includes("UPDATE");
+        const topWarn = document.getElementById("bank-alert-banner");
+        const formWarn = document.getElementById("bank-placeholder-warn");
+        if (topWarn) topWarn.classList.toggle("hidden", !isPlaceholder);
+        if (formWarn) formWarn.classList.toggle("hidden", !isPlaceholder);
+      }
+
       function esc(str) {
         return String(str ?? "")
           .replace(/&/g, "&amp;")
@@ -1048,6 +1094,7 @@
         document.getElementById("bank-number").value = bd.account_number || "";
         document.getElementById("bank-branch").value =
           bd.branch_code || "250655";
+        updateBankPlaceholderWarn(bd);
 
         switchTab(activeTab);
         renderSubscriptions();
@@ -1588,7 +1635,15 @@
           if (!res.ok) throw new Error(d.error || "Purge failed");
           closeActionModal();
           await loadOverview();
-          showCfoToast(`Permanently purged ${hibKey}`);
+          if (res.status === 202 || d.status === "partial") {
+            showCfoToast(
+              d.message ||
+                `Partial purge (${d.purged_telemetry_rows || 0} rows). Run purge again for ${hibKey}.`,
+              true,
+            );
+          } else {
+            showCfoToast(`Permanently purged ${hibKey}`);
+          }
         } catch (err) {
           showCfoToast("Purge error: " + err.message, true);
           btn.disabled = false;
@@ -1616,6 +1671,10 @@
           });
           const d = await res.json().catch(() => ({}));
           if (!res.ok) throw new Error(d.error || "Save failed");
+          if (overviewData) {
+            overviewData.bank_details = d.bank_details || {};
+          }
+          updateBankPlaceholderWarn(d.bank_details || {});
           btn.innerText = "SAVED ✓";
           showCfoToast("EFT bank details updated.");
           setTimeout(() => {

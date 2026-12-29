@@ -1386,9 +1386,9 @@
           title_af:
             "10. WOLF-GROT, KRAGTARIEF, PDF UITVOERE, UITWISSING EN WEB",
           intro_en:
-            "Manage alerts and 8-hour snooze, Eskom or Municipal power tariffs, diagnostic sensor pickers, subscription references, offline vector PDFs, OTP account deletion, and the 3-Pane Desktop Web Portal.",
+            "Manage alerts and 8-hour snooze, Team Access (Voorman / Operator keys), Eskom or Municipal power tariffs, diagnostic sensor pickers, subscription references, offline vector PDFs, OTP account deletion, and the 3-Pane Desktop Web Portal.",
           intro_af:
-            "Bestuur alarms en 8-uur sluimer, Eskom of Munisipale tariewe, diagnostiek sensor-kiesers, intekening-verwysings, aflyn PDF-verslae, OTP rekening-uitwissing en die 3-Paneel Web Portaal.",
+            "Bestuur alarms en 8-uur sluimer, Span Toegang (Voorman / Operateur sleutels), Eskom of Munisipale tariewe, diagnostiek sensor-kiesers, intekening-verwysings, aflyn PDF-verslae, OTP rekening-uitwissing en die 3-Paneel Web Portaal.",
           blocks_en: [
             {
               h: "Wolf Cave Settings, Power Tariff and Diagnostics",
@@ -1397,6 +1397,15 @@
                 "<strong>Pump Power and Tariff:</strong> Choose between <strong>Eskom Direct (Ruraflex TOU)</strong>, <strong>Municipal TOU</strong> (tap custom Winter/Summer peak hours plus a <strong>Weekdays Only</strong> switch and empty-hour warning), or <strong>Solar / Diesel / Flat Tariff</strong> (disables peak alerts).",
                 "<strong>Hardware Diagnostics and Sensor Multi-Picker:</strong> Check install age and health dots (Green, Orange, Red) for every node. Double-tap (or tap expand) on the Battery or RSSI mini-chart to launch the <strong><code>CRITICAL / ALL / CLEAR</code> sensor picker</strong> before plotting fullscreen.",
                 "<strong>Subscription, Expansion and Persistent Preferences:</strong> View your live MRR, account status badge, due date, tap-to-copy EFT reference, bank details (when due or in grace), and <strong>EXPAND NETWORK (+ ADD NODE)</strong> (DIY kits currently marked Coming Soon). Switch Light/Dark theme, EN/AF language, <strong>Sound</strong> and <strong>Vibrate</strong> (saved permanently on device), <strong>CLEAR CACHE &amp; SYNC</strong>, Privacy/Terms links, and Logout.",
+              ],
+            },
+            {
+              h: "Team Access: Voorman and Operator Keys (OPS)",
+              items: [
+                "<strong>Owner-Managed Access (Max 10 Keys):</strong> Inside <strong>Wolf Cave → Team Access</strong>, farm owners can issue scoped operator keys (format <code>FARM-OPS-1234</code>, label up to 60 characters) for foremen or managers. Operators sign in through the standard Farm Key login screen. Team Access cannot be edited on the public Demo farm.",
+                "<strong>What Operators Can Access:</strong> Live dashboards, Rain, Pipe, and Dam gauges, Satellite Radar, Forecast and Vyf Ster ratings, HD charts, Battery/RSSI health, operational Archive events (rain, pipe, dam, heat, wind, signal, and battery), and real-time push alerts via the farm's separate operator push topic.",
+                "<strong>Built-In Owner Protections:</strong> Operator keys cannot run Jakkals AI, export PDF/CSV reports or download weekly <code>.ZIP</code> bundles, snooze or mute farm alarms, change Power/TOU tariffs, submit Farm Builder or expansion quotes, manage team keys, or request account deletion. Owner billing details, contact info, the parent Farm Key, and saved AI/system archive logs stay hidden.",
+                "<strong>Pause, Rename or Revoke Instantly:</strong> Owners can rename, temporarily disable, re-enable, or permanently delete any operator key. Disabling or deleting a key blocks login immediately and automatically rotates the operator push topic so removed devices stop receiving future alerts without changing your owner Farm Key. OTP account deletion also deactivates all operator keys automatically.",
               ],
             },
             {
@@ -1423,6 +1432,15 @@
                 "<strong>Pomp Krag en Tarief:</strong> Kies tussen <strong>Eskom Direk (Ruraflex TOU)</strong>, <strong>Munisipale TOU</strong> (kies eie Winter/Somer spitsure plus 'n <strong>Slegs Weeksdae</strong> skakelaar), of <strong>Sonkrag / Diesel / Vaste Tarief</strong>.",
                 "<strong>Diagnostiek en Sensor-Kieser:</strong> Kyk na installasie-ouderdom en gesondheidskolle (Groen, Oranje, Rooi). Dubbel-tik die Battery- of RSSI-grafiek vir die <strong><code>KRITIES / ALMAL / GEEN</code> sensor-kieser</strong> voor volskerm oopmaak.",
                 "<strong>Intekening, Uitbreiding en Voorkeure:</strong> Sien jou MRR, rekeningstatus, sperdatum, tik-om-te-kopieer EFT-verwysing, bankbesonderhede (wanneer betaalbaar) en <strong>BREI NETWERK UIT (+ VOEG BY)</strong>. Wissel Donker/Lig tema, EN/AF taal, <strong>Klank</strong> en <strong>Vibrasie</strong> (permanent gestoor), <strong>MAAK KASGEHEUE SKOON</strong>, Privaatheid/Voorwaardes en Teken Uit.",
+              ],
+            },
+            {
+              h: "Span Toegang: Voorman en Operateur Sleutels (OPS)",
+              items: [
+                "<strong>Eienaar-Bestuurde Toegang (Maks 10 Sleutels):</strong> Binne <strong>Wolf-Grot → Span Toegang</strong> kan plaaseienaars beperkte operateursleutels skep (formaat <code>FARM-OPS-1234</code>, naam tot 60 karakters) vir voormanne of bestuurders. Operateurs teken in op die gewone Plaas Sleutel skerm. Span Toegang kan nie op die publieke Demo-plaas gewysig word nie.",
+                "<strong>Wat Operateurs Kan Sien:</strong> Lewendige paneelborde, Reën-, Pyp- en Dam-meters, Satelliet Radar, Voorspelling en Vyf Ster graderings, HD-grafieke, Battery/RSSI gesondheid, operasionele Argief-gebeure (reën, pyp, dam, hitte, wind, sein en battery) en lewendige kennisgewings op die plaas se eie operateur-kanaal.",
+                "<strong>Ingeboude Eienaar-Beskerming:</strong> Operateursleutels kan nie Jakkals KI gebruik, PDF/CSV verslae of weeklikse <code>.ZIP</code> pakkette aflaai, alarms sluimer of demp, Kragtarief-profiele wysig, Plaas-Bouer of uitbreidings indien, spansleutels bestuur, of rekening-uitwissing aanvra nie. Eienaar-fakturering, kontakbesonderhede, die hoof Plaas Sleutel en gestoorde KI-/stelsel-argiewe bly versteek.",
+                "<strong>Pouseer, Hernoem of Herroep Onmiddellik:</strong> Eienaars kan enige sleutel hernoem, tydelik deaktiveer, weer aanskakel of permanent uitvee. Deaktivering of uitwissing blokkeer toegang dadelik en roteer outomaties die operateur kennisgewing-kanaal sodat verwyderde fone geen verdere alarms kry nie, sonder om jou eie Plaas Sleutel te verander. OTP rekening-uitwissing deaktiveer ook alle operateursleutels outomaties.",
               ],
             },
             {

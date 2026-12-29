@@ -177,6 +177,15 @@
     </div>
 
     <script>
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
       const urlParams = new URLSearchParams(window.location.search);
       const quoteId = urlParams.get("id");
       const installerToken = urlParams.get("token") || "";
@@ -191,7 +200,7 @@
           ? `&token=${encodeURIComponent(installerToken)}`
           : "";
         fetch(
-          `https://api.stilsein.co.za/api/installer/quote?id=${quoteId}${tokenQuery}`,
+          `https://api.stilsein.co.za/api/installer/quote?id=${encodeURIComponent(quoteId)}${tokenQuery}`,
         )
           .then((res) => res.json())
           .then((data) => {
@@ -256,7 +265,7 @@
         // Gateway Marker
         L.marker([quoteData.gateway_lat, quoteData.gateway_lon])
           .addTo(map)
-          .bindPopup(`<b>Gateway: ${quoteData.farm_name}</b>`);
+          .bindPopup(`<b>Gateway: ${esc(quoteData.farm_name)}</b>`);
 
         // Render Forms & Node Markers
         const formContainer = document.getElementById("nodes-form");
@@ -323,7 +332,7 @@
             draggable: true,
           })
             .addTo(map)
-            .bindPopup(`<b>${safeName}</b><br>${safeType}`);
+            .bindPopup(`<b>${esc(safeName)}</b><br>${esc(safeType)}`);
 
           // Dragging marker updates text inputs
           marker.on("dragend", function (e) {
@@ -345,7 +354,7 @@
           <div class="p-4 bg-black/20 rounded-xl border border-white/5">
             <h3 class="text-white font-bold mb-3 flex items-center gap-2">
               <span class="w-6 h-6 rounded-full bg-stilsein-blue/20 flex items-center justify-center text-xs">${i + 1}</span>
-              ${safeName.toUpperCase()} <span class="text-gray-500 font-normal text-xs ml-2">(${safeType})</span>
+              ${esc(safeName.toUpperCase())} <span class="text-gray-500 font-normal text-xs ml-2">(${esc(safeType)})</span>
             </h3>
 
             <div class="mb-4 p-3 bg-stilsein-blue/10 border border-stilsein-blue/30 rounded-lg">
@@ -379,14 +388,14 @@
             
              <div class="mb-4">
               <label class="block text-xs text-stilsein-blue mb-1">Node Name</label>
-              <input type="text" id="name_${i}" value="${safeName}" class="w-full bg-black/40 border border-white/10 rounded p-2 text-white text-sm" required>
+              <input type="text" id="name_${i}" value="${esc(safeName)}" class="w-full bg-black/40 border border-white/10 rounded p-2 text-white text-sm" required>
             </div>
             ${
               n.installerNote
                 ? `
             <div class="mb-4 p-3 bg-jakkals-orange/10 border border-jakkals-orange/30 rounded-lg">
               <span class="text-jakkals-orange text-[10px] font-bold uppercase tracking-wider block mb-1">Farmer's Note:</span>
-              <p class="text-white text-sm italic">"${n.installerNote}"</p>
+              <p class="text-white text-sm italic">"${esc(n.installerNote)}"</p>
             </div>
             `
                 : ""
@@ -394,7 +403,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <div>
                 <label class="block text-xs text-stilsein-blue mb-1">DevEUI ${euiUI.bdg}</label>
-                <input type="text" id="eui_${i}" value="${!n.devEUI || n.devEUI === "PENDING_INSTALLER" || n.devEUI === " " ? "" : n.devEUI || n.devEui || ""}" oninput="clearEuiError(${i}); validateForm()" class="w-full ${euiUI.cls} rounded p-2 text-white font-mono text-sm uppercase" placeholder="Enter 16-char EUI" required>
+                <input type="text" id="eui_${i}" value="${!n.devEUI || n.devEUI === "PENDING_INSTALLER" || n.devEUI === " " ? "" : esc(n.devEUI || n.devEui || "")}" oninput="clearEuiError(${i}); validateForm()" class="w-full ${euiUI.cls} rounded p-2 text-white font-mono text-sm uppercase" placeholder="Enter 16-char EUI" required>
                 <p id="eui_err_${i}" class="hidden text-jakkals-orange text-[11px] font-bold mt-1"></p>
               </div>
               <div>
@@ -408,14 +417,14 @@
             </div>
             
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div><label class="block text-[10px] text-gray-400 mb-1">Interval (Mins) ${intervalUI.bdg}</label><input type="number" id="int_${i}" value="${n.interval === "PENDING" ? "" : n.interval || "10"}" oninput="validateForm()" class="w-full ${intervalUI.cls} rounded p-2 text-white text-xs" required></div>
+              <div><label class="block text-[10px] text-gray-400 mb-1">Interval (Mins) ${intervalUI.bdg}</label><input type="number" id="int_${i}" value="${n.interval === "PENDING" ? "" : esc(n.interval !== undefined && n.interval !== null && n.interval !== "" ? n.interval : "10")}" oninput="validateForm()" class="w-full ${intervalUI.cls} rounded p-2 text-white text-xs" required></div>
         `;
 
           if (isRain) {
-            html += `<div><label class="block text-[10px] text-gray-400 mb-1">Bucket Size (mm) ${bucketUI.bdg}</label><input type="number" step="0.1" id="buck_${i}" value="${n.bucketSize || "0.2"}" oninput="validateForm()" class="w-full ${bucketUI.cls} rounded p-2 text-white text-xs" required></div>`;
+            html += `<div><label class="block text-[10px] text-gray-400 mb-1">Bucket Size (mm) ${bucketUI.bdg}</label><input type="number" step="0.1" id="buck_${i}" value="${esc(n.bucketSize !== undefined && n.bucketSize !== null && n.bucketSize !== "" ? n.bucketSize : "0.2")}" oninput="validateForm()" class="w-full ${bucketUI.cls} rounded p-2 text-white text-xs" required></div>`;
           } else if (isPipe) {
-            html += `<div><label class="block text-[10px] text-gray-400 mb-1">Min Bar (Leak) ${pminUI.bdg}</label><input type="number" step="0.1" id="pmin_${i}" value="${n.minBar || "1.5"}" oninput="validateForm()" class="w-full ${pminUI.cls} rounded p-2 text-white text-xs" required></div>`;
-            html += `<div><label class="block text-[10px] text-gray-400 mb-1">Max Bar (Block) ${pmaxUI.bdg}</label><input type="number" step="0.1" id="pmax_${i}" value="${n.maxBar || "5.0"}" oninput="validateForm()" class="w-full ${pmaxUI.cls} rounded p-2 text-white text-xs" required></div>`;
+            html += `<div><label class="block text-[10px] text-gray-400 mb-1">Min Bar (Leak) ${pminUI.bdg}</label><input type="number" step="0.1" id="pmin_${i}" value="${esc(n.minBar !== undefined && n.minBar !== null && n.minBar !== "" ? n.minBar : "1.5")}" oninput="validateForm()" class="w-full ${pminUI.cls} rounded p-2 text-white text-xs" required></div>`;
+            html += `<div><label class="block text-[10px] text-gray-400 mb-1">Max Bar (Block) ${pmaxUI.bdg}</label><input type="number" step="0.1" id="pmax_${i}" value="${esc(n.maxBar !== undefined && n.maxBar !== null && n.maxBar !== "" ? n.maxBar : "5.0")}" oninput="validateForm()" class="w-full ${pmaxUI.cls} rounded p-2 text-white text-xs" required></div>`;
           } else if (isDam) {
             const isTankVal = n.is_tank === true || n.isTank === true;
             html += `
@@ -429,20 +438,20 @@
                   <option value="true" ${isTankVal ? "selected" : ""}>Closed Tank (JoJo / Concrete)</option>
                 </select>
               </div>`;
-            html += `<div><label class="block text-[10px] text-gray-400 mb-1">Capacity (Liters) ${capUI.bdg}</label><input type="number" id="dcap_${i}" value="${n.capacity || "100000"}" class="w-full ${capUI.cls} rounded p-2 text-white text-xs"></div>`;
-            html += `<div><label class="block text-[10px] text-gray-400 mb-1">Depth 0% (m) ${emptyUI.bdg}</label><input type="number" step="0.1" id="dempty_${i}" value="${n.depthEmpty || "5.0"}" class="w-full ${emptyUI.cls} rounded p-2 text-white text-xs"></div>`;
-            html += `<div><label class="block text-[10px] text-gray-400 mb-1">Depth 100% (m) ${fullUI.bdg}</label><input type="number" step="0.1" id="dfull_${i}" value="${n.depthFull || "0.5"}" class="w-full ${fullUI.cls} rounded p-2 text-white text-xs"></div>`;
+            html += `<div><label class="block text-[10px] text-gray-400 mb-1">Capacity (Liters) ${capUI.bdg}</label><input type="number" id="dcap_${i}" value="${esc(n.capacity !== undefined && n.capacity !== null && n.capacity !== "" ? n.capacity : "100000")}" class="w-full ${capUI.cls} rounded p-2 text-white text-xs"></div>`;
+            html += `<div><label class="block text-[10px] text-gray-400 mb-1">Depth 0% (m) ${emptyUI.bdg}</label><input type="number" step="0.1" id="dempty_${i}" value="${esc(n.depthEmpty !== undefined && n.depthEmpty !== null && n.depthEmpty !== "" ? n.depthEmpty : "5.0")}" class="w-full ${emptyUI.cls} rounded p-2 text-white text-xs"></div>`;
+            html += `<div><label class="block text-[10px] text-gray-400 mb-1">Depth 100% (m) ${fullUI.bdg}</label><input type="number" step="0.1" id="dfull_${i}" value="${esc(n.depthFull !== undefined && n.depthFull !== null && n.depthFull !== "" ? n.depthFull : "0.5")}" class="w-full ${fullUI.cls} rounded p-2 text-white text-xs"></div>`;
           }
 
           html += `</div>
             <div class="grid grid-cols-2 gap-4 mt-4">
               <div>
                 <label class="block text-[10px] text-gray-400 mb-1">Latitude (Editable / Draggable)</label>
-                <input type="number" step="any" id="lat_${i}" value="${n.lat}" oninput="syncMarkerFromInput(${i})" class="w-full bg-black/40 border border-white/10 rounded p-2 text-white text-xs" required>
+                <input type="number" step="any" id="lat_${i}" value="${esc(n.lat)}" oninput="syncMarkerFromInput(${i})" class="w-full bg-black/40 border border-white/10 rounded p-2 text-white text-xs" required>
               </div>
               <div>
                 <label class="block text-[10px] text-gray-400 mb-1">Longitude (Editable / Draggable)</label>
-                <input type="number" step="any" id="lon_${i}" value="${n.lon}" oninput="syncMarkerFromInput(${i})" class="w-full bg-black/40 border border-white/10 rounded p-2 text-white text-xs" required>
+                <input type="number" step="any" id="lon_${i}" value="${esc(n.lon)}" oninput="syncMarkerFromInput(${i})" class="w-full bg-black/40 border border-white/10 rounded p-2 text-white text-xs" required>
               </div>
             </div>
           </div>`;
